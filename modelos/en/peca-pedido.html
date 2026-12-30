@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pedido: ai request box</title>
+<meta name="description" content="The field changes color and example with each mode, and the button goes from microphone to arrow to stop.">
+<!--modelo {"g":"clica","nome":"Pedido","area":"ai request box","tipo":"component","ideia":"The field changes color and example with each mode, and the button goes from microphone to arrow to stop.","cores":{"fundo":"#e8efe9","texto":"#10231b","marca":"#0f7a55","detalhe":"#ff9b54","superficie":"#d8e0da"},"letra":"DM Sans 650","efeitos":["33"]}-->
+<link rel="alternate" hreflang="pt-BR" href="../peca-pedido.html">
+<link rel="stylesheet" href="../base/base.css">
+<style>
+:root{--f:#e8efe9;--t:#10231b;--m:#0f7a55;--s:#d8e0da;--l:#bdc6c0;--ts:#10231b;--sm:#ffffff;--mt:#0f7a55;--mm:#0d6949;--a:#ff9b54;--dis:DM,"Segoe UI",system-ui,sans-serif;--peso:650;--larg:100%;--caixa:none;--esp:-.045em;--alt:1;--esc:0.92;--esc3:1;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:26px;--rb:99px}
+/* Pedido */
+.pd{--q:var(--m);width:min(680px,100%);background:#fff;color:#10231b;border-radius:var(--r);padding:20px;box-shadow:0 0 0 2px var(--q),0 24px 60px -20px color-mix(in srgb,var(--q) 60%,#0000);transition:box-shadow .5s}.pd textarea{width:100%;border:0;outline:0;resize:none;font-size:20px;line-height:1.4;height:92px;background:none}.pd .b{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pd .b button{min-height:44px;padding:0 16px;border-radius:30px;font-weight:600;font-size:15px;transition:.3s}.pd .b [aria-pressed=true]{background:color-mix(in srgb,var(--q) 16%,#fff);color:color-mix(in srgb,var(--q) 70%,#000)}.pd .e{margin-left:auto;width:48px;padding:0!important;height:48px;border-radius:50%!important;background:var(--q);color:#fff;display:grid;place-items:center}.pd .e svg{grid-area:1/1;width:22px;transition:.35s;opacity:0;transform:scale(.4) rotate(-40deg)}.pd[data-e=voz] .e .v,.pd[data-e=ir] .e .i,.pd[data-e=anda] .e .p{opacity:1;transform:none}.pd output{display:block;min-height:26px;font-size:15px;padding-top:12px;opacity:.75}
+</style></head><body id="topo">
+<!-- 1. Pedido (effect 33) -->
+<main id="s1" class="pc"><h1 style="font-size:clamp(30px,4vw,54px);text-align:center">What is left to do today?</h1><form class="pd" data-e="voz"><label class="so-leitor" for="pd">Your request</label><textarea id="pd"></textarea><div class="b"><button type="button" data-c="#0f7a55" aria-pressed="true">Search</button><button type="button" data-c="#d1501f" aria-pressed="false">Draw</button><button type="button" data-c="#4a47c9" aria-pressed="false">Plan</button><button class="e" type="submit" aria-label="Send"><svg class="v" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 20V5M5 12l7-7 7 7"/></svg><svg class="p" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></button></div><output></output></form></main>
+<footer class="pe"><b>Pedido</b><span>Switch the mode and send</span><span class="nota-fim">Made-up brand for design study. <a href="../peca-pedido.html" hreflang="pt-BR" lang="pt-BR">Português</a></span></footer>
+<script src="../base/base.js"></script>
+<script>
+// Pedido
+{const f=$('.pd'),t=$('textarea',f),o=$('output',f),b=$$('[data-c]',f),E=[['A grocery store open now near here','Three stores open. The nearest closes at 10 pm.'],['A birthday invitation with capybaras','Four versions ready to choose from.'],['A week of lunches without an oven','Five recipes and a shopping list.']];let m=0,n=0,r;
+const dig=()=>{if(document.activeElement!==t&&!t.value){const s=E[m][0];t.placeholder=s.slice(0,n)+(n<s.length?'|':'');n=n>s.length+30?0:n+1}r=setTimeout(dig,calmo?4e3:55)};if(calmo)n=99;dig();
+b.forEach((k,i)=>k.onclick=()=>{m=i;n=calmo?99:0;f.style.setProperty('--q',k.dataset.c);b.forEach(z=>z.setAttribute('aria-pressed',z===k));o.textContent=''});t.oninput=()=>f.dataset.e=t.value?'ir':'voz';let a;
+f.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();if(f.dataset.e==='anda'){clearTimeout(a);f.dataset.e=t.value?'ir':'voz';o.textContent='Stopped.';return}if(!t.value)t.value=E[m][0];f.dataset.e='anda';o.textContent='Working…';a=setTimeout(()=>{o.textContent=E[m][1];t.value='';f.dataset.e='voz'},1900)},true)}
+</script>
+</body></html>

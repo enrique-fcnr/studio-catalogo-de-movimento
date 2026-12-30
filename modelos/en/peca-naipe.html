@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Naipe: fan of cards</title>
+<meta name="description" content="Cards in a hand that make room for the chosen one; dragging turns the whole fan.">
+<!--modelo {"g":"arrasta","nome":"Naipe","area":"fan of cards","tipo":"component","ideia":"Cards in a hand that make room for the chosen one; dragging turns the whole fan.","cores":{"fundo":"#0f3d2e","texto":"#f6efdc","marca":"#e4423a","detalhe":"#f2c14e","superficie":"#204a3b"},"letra":"EB Garamond 700","efeitos":["31"]}-->
+<link rel="alternate" hreflang="pt-BR" href="../peca-naipe.html">
+<link rel="stylesheet" href="../base/base.css">
+<style>
+:root{--f:#0f3d2e;--t:#f6efdc;--m:#e4423a;--s:#204a3b;--l:#3d6151;--ts:#f6efdc;--sm:#101014;--mt:#eb877b;--mm:#c43932;--a:#f2c14e;--dis:Garamond,Georgia,serif;--peso:700;--larg:100%;--caixa:none;--esp:-.035em;--alt:0.94;--esc:1.1;--esc3:1.14;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:16px;--rb:99px}
+/* Naipe */
+.na{position:relative;width:100%;height:min(66vh,560px);touch-action:pan-y;cursor:grab}.na a{position:absolute;left:50%;bottom:-6%;width:clamp(150px,19vw,236px);aspect-ratio:5/7.4;margin-left:calc(clamp(150px,19vw,236px)/-2);transform-origin:50% 190%;transform:rotate(calc(var(--g)*1deg)) translateY(calc(var(--u,0)*-46px)) scale(calc(1 + var(--u,0)*.08));transition:transform .5s cubic-bezier(.2,1,.3,1);border-radius:var(--r);overflow:hidden;background:var(--t);color:#1c1a14;padding:9px;text-decoration:none;box-shadow:0 10px 26px #0005;user-select:none}.na .cena{height:calc(100% - 46px);border-radius:10px}.na span{display:flex;justify-content:space-between;align-items:center;height:46px;padding:0 6px;font:700 20px var(--dis)}.na.pg a{transition:none}
+</style></head><body id="topo">
+<!-- 1. Naipe (effect 31) -->
+<main id="s1" class="pc"><h1 style="text-align:center">Pick your next card</h1><div class="na"><a href="#topo" draggable="false"><img class="cena" src="../arte/montanha-amanhecer.svg" alt="" draggable="false"><span>Hills<i style="font-style:normal;color:#1c1a14">♣</i></span></a><a href="#topo" draggable="false"><img class="cena" src="../arte/ilha-tarde.svg" alt="" draggable="false"><span>Lighthouse<i style="font-style:normal;color:#e4423a">♥</i></span></a><a href="#topo" draggable="false"><img class="cena" src="../arte/bairro-dia.svg" alt="" draggable="false"><span>Market<i style="font-style:normal;color:#1c1a14">♠</i></span></a><a href="#topo" draggable="false"><img class="cena" src="../arte/lago-mata.svg" alt="" draggable="false"><span>Lake<i style="font-style:normal;color:#e4423a">♦</i></span></a><a href="#topo" draggable="false"><img class="cena" src="../arte/deserto-tarde.svg" alt="" draggable="false"><span>Dune<i style="font-style:normal;color:#1c1a14">♣</i></span></a><a href="#topo" draggable="false"><img class="cena" src="../arte/neve-aurora.svg" alt="" draggable="false"><span>Snow<i style="font-style:normal;color:#e4423a">♥</i></span></a><a href="#topo" draggable="false"><img class="cena" src="../arte/porto-noite.svg" alt="" draggable="false"><span>Harbor<i style="font-style:normal;color:#1c1a14">♠</i></span></a></div></main>
+<footer class="pe"><b>Naipe</b><span>Hover or drag</span><span class="nota-fim">Made-up brand for design study. <a href="../peca-naipe.html" hreflang="pt-BR" lang="pt-BR">Português</a></span></footer>
+<script src="../base/base.js"></script>
+<script>
+// Naipe
+{const e=$('.na'),a=$$('a',e),n=a.length;let g=0,g0=0,s=-1;const f=()=>a.forEach((c,i)=>{const d=i-s,b=(i-(n-1)/2)*8.5+g+(s<0||!d?0:Math.sign(d)*7/Math.abs(d));c.style.setProperty('--g',b);c.style.setProperty('--u',d?0:1);c.style.zIndex=i});a.forEach((c,i)=>{c.onpointerenter=c.onfocus=()=>{if(!e.classList.contains('pg')){s=i;f()}};c.onclick=v=>v.preventDefault()});e.onpointerleave=()=>{s=-1;f()};arrasta(e,{pega(){g0=g},move(x){if(Math.abs(x)>6){e.classList.add('pg');s=-1;g=g0+x*.06;f()}},solta(){e.classList.remove('pg');g=lim(g,-22,22);f()}});f()}
+</script>
+</body></html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Escala: globe with photos</title>
+<meta name="description" content="Dot globe with photos pinned to cities; the ones at the back vanish behind the curve.">
+<!--modelo {"g":"arrasta","nome":"Escala","area":"globe with photos","tipo":"component","ideia":"Dot globe with photos pinned to cities; the ones at the back vanish behind the curve.","cores":{"fundo":"#101319","texto":"#eef2f7","marca":"#6fd3ff","detalhe":"#ffb347","superficie":"#21242a"},"letra":"Host Grotesk 500","efeitos":["42"]}-->
+<link rel="alternate" hreflang="pt-BR" href="../peca-escala.html">
+<link rel="stylesheet" href="../base/base.css">
+<style>
+:root{--f:#101319;--t:#eef2f7;--m:#6fd3ff;--s:#21242a;--l:#3c4045;--ts:#eef2f7;--sm:#101319;--mt:#6fd3ff;--mm:#5fb5db;--a:#ffb347;--dis:Host,"Segoe UI",system-ui,sans-serif;--peso:500;--larg:100%;--caixa:none;--esp:-.045em;--alt:1;--esc:0.92;--esc3:1;--corpo:Host,"Segoe UI",system-ui,sans-serif;--r:12px;--rb:99px}
+/* Escala */
+.es{position:relative;width:min(78vh,88vw);aspect-ratio:1;cursor:grab;touch-action:pan-y}.es canvas{width:100%;height:100%}.es figure{position:absolute;left:0;top:0;width:92px;text-align:center;font-size:13px;font-weight:600;will-change:transform}.es .cena{width:92px;height:64px;border-radius:10px;border:3px solid var(--t)}.es figcaption{margin-top:5px;white-space:nowrap}
+</style></head><body id="topo">
+<!-- 1. Escala (effect 42) -->
+<main id="s1" class="pc"><div class="es"><canvas></canvas><figure data-a="38.7" data-b="-9.1"><img class="cena" src="../arte/bairro-tarde.svg" alt="" draggable="false"><figcaption>Lisbon</figcaption></figure><figure data-a="-8" data-b="-34.9"><img class="cena" src="../arte/praia-dia.svg" alt="" draggable="false"><figcaption>Recife</figcaption></figure><figure data-a="35" data-b="135.7"><img class="cena" src="../arte/jardim-rosa.svg" alt="" draggable="false"><figcaption>Kyoto</figcaption></figure><figure data-a="-1.3" data-b="36.8"><img class="cena" src="../arte/colina-amanhecer.svg" alt="" draggable="false"><figcaption>Nairobi</figcaption></figure><figure data-a="59.9" data-b="10.7"><img class="cena" src="../arte/neve-aurora.svg" alt="" draggable="false"><figcaption>Oslo</figcaption></figure><figure data-a="-33" data-b="-71.6"><img class="cena" src="../arte/porto-tarde.svg" alt="" draggable="false"><figcaption>Valparaíso</figcaption></figure><figure data-a="-33.8" data-b="151.2"><img class="cena" src="../arte/mar-dia.svg" alt="" draggable="false"><figcaption>Sydney</figcaption></figure><figure data-a="45.5" data-b="-73.6"><img class="cena" src="../arte/cidade-noite.svg" alt="" draggable="false"><figcaption>Montreal</figcaption></figure></div></main>
+<footer class="pe"><b>Escala</b><span>Drag the globe</span><span class="nota-fim">Made-up brand for design study. <a href="../peca-escala.html" hreflang="pt-BR" lang="pt-BR">Português</a></span></footer>
+<script src="../base/base.js"></script>
+<script>
+// Escala
+{const e=$('.es'),q=$$('figure',e).map(f=>({f,a:f.dataset.a*Math.PI/180,b:f.dataset.b*Math.PI/180}));let g=.6,v=.0022,g0=0,i=.32;const P=[];for(let k=0;k<1500;k++){const y=1-2*(k+.5)/1500,r=Math.sqrt(1-y*y),t=k*2.39996;P.push([Math.cos(t)*r,y,Math.sin(t)*r])}
+const gira=(x,y,z)=>{const X=x*Math.cos(g)+z*Math.sin(g),Z=z*Math.cos(g)-x*Math.sin(g);return [X,y*Math.cos(i)-Z*Math.sin(i),y*Math.sin(i)+Z*Math.cos(i)]};let preso=false;const cs=getComputedStyle(document.documentElement);
+arrasta(e,{pega(){g0=g;preso=true},move(x){const n=g0+x/240;v=(n-g)*.6;g=n},solta(){preso=false}});
+tela($('canvas',e),(c,w,h)=>{if(!preso){g+=v;v=mix(v,.0022,.03)}const R=w*.42;c.clearRect(0,0,w,h);const l=c.createRadialGradient(w*.4,h*.34,R*.1,w/2,h/2,R);l.addColorStop(0,'#2b3a4c');l.addColorStop(1,'#141b25');c.fillStyle=l;c.beginPath();c.arc(w/2,h/2,R,0,7);c.fill();c.fillStyle=cs.getPropertyValue('--m');for(const p of P){const [x,y,z]=gira(...p);if(z<0)continue;c.globalAlpha=.2+z*.6;c.beginPath();c.arc(w/2+x*R,h/2-y*R,.7+z*1.1,0,7);c.fill()}c.globalAlpha=1;
+q.forEach(o=>{const [x,y,z]=gira(Math.cos(o.a)*Math.sin(o.b),Math.sin(o.a),Math.cos(o.a)*Math.cos(o.b)),s=.55+Math.max(0,z)*.5;o.f.style.transform='translate('+(w/2+x*R*1.06-46)+'px,'+(h/2-y*R*1.06-44)+'px) scale('+s+')';o.f.style.opacity=faixa(z,-.02,.22);o.f.style.zIndex=Math.round(z*50)+50})})}
+</script>
+</body></html>

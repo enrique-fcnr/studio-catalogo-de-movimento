@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Draggable deck</title>
+<!--efeito {"n":"Draggable deck","g":"Interface","t":["baralho","arrastar"],"a":"arrasta","q":"Testimonials or photos on the phone: one at a time, with a finger.","c":"The front card follows the finger and turns a little. Thrown far or fast, it goes around and slips behind the pile; the others move up one place."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#13294b;min-height:100vh;display:grid;place-items:center;overflow:hidden}.p{position:relative;width:min(74vw,340px);height:440px}.p article{position:absolute;inset:0;border-radius:26px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;font:600 clamp(22px,3vw,30px)/1.15 var(--sans);letter-spacing:-.03em;color:#13294b;cursor:grab;touch-action:pan-y;user-select:none;box-shadow:0 20px 50px #0004;transition:transform .5s cubic-bezier(.2,1.2,.3,1)}.p small{font:500 15px var(--sans);letter-spacing:0}
+</style></head><body>
+<div class="p"></div>
+<script>
+// shared helpers
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const D=[['I closed the month over a coffee.','Cris, bakery','#ffd166'],['My client thought I had a team.','Davi, studio','#9be7c4'],['I stopped losing quotes in my email.','Rosa, woodshop','#ffa69e'],['I use it on my phone, between classes.','Teo, teacher','#c7ceff']],p=$('.p');
+p.innerHTML=D.map(d=>`<article style="background:${d[2]}">${d[0]}<small>${d[1]}</small></article>`).join('');let o=$$('article',p);
+const arruma=()=>o.forEach((e,i)=>{e.style.zIndex=9-i;e.style.transform=`translateY(${i*-16}px) scale(${1-i*.06}) rotate(${i?[0,4,-3,2][i]:0}deg)`});arruma();
+let x0,y0,t0,dx=0,a=null;p.onpointerdown=e=>{a=o[0];if(!a.contains(e.target))return a=null;x0=e.clientX;y0=e.clientY;t0=e.timeStamp;dx=0;a.setPointerCapture(e.pointerId);a.style.transition='none'};
+p.onpointermove=e=>{if(!a)return;dx=e.clientX-x0;a.style.transform=`translate(${dx}px,${(e.clientY-y0)*.4}px) rotate(${dx/16}deg)`};
+p.onpointerup=p.onpointercancel=e=>{if(!a)return;const c=a,v=dx/(e.timeStamp-t0||1);a=null;c.style.transition='';if(Math.abs(dx)>90||Math.abs(v)>.6){c.style.transform=`translate(${Math.sign(dx)*115}%,-20px) rotate(${Math.sign(dx)*16}deg)`;setTimeout(()=>{o.push(o.shift());arruma()},220)}else arruma()};
+</script>
+</body></html>

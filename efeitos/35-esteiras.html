@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Esteiras que sentem a rolagem</title>
+<!--efeito {"n":"Esteiras que sentem a rolagem","g":"Interface","t":["marquee","faixa-inclinada","colunas-opostas"],"a":"rola","q":"Clientes, serviços ou sabores, entre duas seções. Uma vez por página.","c":"Duas faixas andam sozinhas em sentidos opostos. A velocidade da rolagem acelera, inverte e inclina um pouco. Para sob o cursor e para quem pede menos movimento."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#e6ff4d;color:#0f1405}.s{height:100vh;display:grid;place-content:center;gap:2.4vh;position:sticky;top:0;overflow:hidden}.f{display:flex;width:max-content;font:900 clamp(40px,10vw,150px)/1.05 var(--pesada);letter-spacing:-.06em;will-change:transform;padding:.06em 0}.f span{padding-right:.5em}.f span::after{content:"✳";margin-left:.5em}.f:nth-child(2){background:#0f1405;color:#e6ff4d;rotate:-2deg}
+</style></head><body>
+<div style="height:340vh"><div class="s"><div class="f"></div><div class="f"></div><div class="f"></div></div></div>
+<script>
+// base comum
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const T=['Sites que andam','Marca com voz','Café por conta'],F=$$('.f').map((e,i)=>{e.innerHTML=`<span>${T[i]}</span>`;const w=e.firstChild.offsetWidth,n=Math.ceil(innerWidth/w)+2;e.innerHTML=e.innerHTML.repeat(n);[...e.children].slice(1).forEach(c=>c.setAttribute('aria-hidden',true));return{e,w,x:0,d:i%2?1:-1,p:0}});
+let y=scrollY,v=0;F.forEach(f=>{f.e.onpointerenter=()=>f.p=1;f.e.onpointerleave=()=>f.p=0});
+(function g(){const d=scrollY-y;y=scrollY;v+=(lim(d,-60,60)-v)*.1;for(const f of F){if(!calmo&&!f.p)f.x+=f.d*(1.6+Math.abs(v)*.5)*(v<-1?-1:1);f.x=((f.x%f.w)-f.w)%f.w;f.e.style.transform=`translateX(${f.x}px) skewX(${lim(v*-.25*f.d,-9,9)}deg)`}requestAnimationFrame(g)})();
+</script>
+</body></html>

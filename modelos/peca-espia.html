@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Espia: entrada com mascote</title>
+<meta name="description" content="Uma coruja segue o cursor e o texto, fecha as asas nos olhos na hora da senha e comemora no fim.">
+<!--modelo {"g":"mexe","nome":"Espia","area":"entrada com mascote","tipo":"componente","ideia":"Uma coruja segue o cursor e o texto, fecha as asas nos olhos na hora da senha e comemora no fim.","cores":{"fundo":"#2b2140","texto":"#fff4e0","marca":"#ffb52e","detalhe":"#8f7bff","superficie":"#3b314c"},"letra":"DM Sans 900","efeitos":["25"]}-->
+<link rel="alternate" hreflang="en" href="en/peca-espia.html">
+<link rel="stylesheet" href="base/base.css">
+<style>
+:root{--f:#2b2140;--t:#fff4e0;--m:#ffb52e;--s:#3b314c;--l:#554b60;--ts:#fff4e0;--sm:#2b2140;--mt:#ffb52e;--mm:#db9c28;--a:#8f7bff;--dis:DM,"Segoe UI",system-ui,sans-serif;--peso:900;--larg:100%;--caixa:none;--esp:-.055em;--alt:0.94;--esc:0.96;--esc3:1.02;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:24px;--rb:99px}
+/* Espia */
+.ep{width:min(400px,100%);display:grid;justify-items:center}.ep svg{width:250px;overflow:visible;margin-bottom:-26px}.ep form{width:100%;background:#fff4e0;color:#2b2140;border-radius:var(--r);padding:44px 26px 26px;display:grid;gap:12px;position:relative}.ep label{font-weight:650;font-size:15px;display:grid;gap:6px}.ep input{min-height:52px;border-radius:14px;border:2px solid #2b214033;background:#fff;padding:0 16px;font-size:18px}.ep .bt{margin-top:6px}.ep .as{transition:transform .5s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box}.ep .ae{transform-origin:20% 20%}.ep .ad{transform-origin:80% 20%}.ep.se2 .ae{transform:translate(50px,-52px) rotate(-138deg)}.ep.se2 .ad{transform:translate(-50px,-52px) rotate(138deg)}.ep.vi svg{animation:vi .5s 3 cubic-bezier(.3,0,.5,1)}@keyframes vi{50%{transform:translateY(-34px) scale(1.04,1.06)}}.ep.vi .ae{transform:rotate(80deg)}.ep.vi .ad{transform:rotate(-80deg)}
+</style></head><body id="topo">
+<!-- 1. Espia (efeito 25) -->
+<main id="s1" class="pc"><div class="ep"><svg viewBox="0 0 220 190" aria-hidden="true"><path d="M40 60L52 14l34 24h48l34-24 12 46v70q0 60-70 60t-70-60z" fill="#8f7bff"/><path d="M66 118q44-30 88 0v40q-10 32-44 32t-44-32z" fill="#cbbfff"/><g class="ol"><circle cx="80" cy="78" r="29" fill="#fff"/><circle cx="140" cy="78" r="29" fill="#fff"/><circle class="pu" cx="80" cy="78" r="13" fill="#2b2140"/><circle class="pu" cx="140" cy="78" r="13" fill="#2b2140"/></g><path d="M100 96h20l-10 18z" fill="#ffb52e"/><path class="as ae" d="M44 92q-32 30-18 74 34-10 36-62z" fill="#6d57e0"/><path class="as ad" d="M176 92q32 30 18 74-34-10-36-62z" fill="#6d57e0"/></svg><form><h1 style="font-size:32px;text-align:center">Quem vem lá?</h1><label>Apelido<input class="u" autocomplete="off"></label><label>Palavra secreta<input class="s" type="password" autocomplete="off"></label><button class="bt" type="submit" data-ok="Pode passar">Entrar</button></form></div></main>
+<footer class="pe"><b>Espia</b><span>Mova o mouse e escreva. Nada é enviado</span><span class="nota-fim">Marca inventada para estudo de design. <a href="en/peca-espia.html" hreflang="en" lang="en">English</a></span></footer>
+<script src="base/base.js"></script>
+<script>
+// Espia
+{const e=$('.ep'),p=$$('.pu',e),v=(x,y)=>p.forEach(c=>c.setAttribute('transform','translate('+x+' '+y+')')),u=$('.u',e),s=$('.s',e);addEventListener('pointermove',m=>{if(document.activeElement===u||e.classList.contains('se2'))return;const r=$('.ol',e).getBoundingClientRect(),a=Math.atan2(m.clientY-r.top-r.height/2,m.clientX-r.left-r.width/2);v(Math.cos(a)*13,Math.sin(a)*13)});u.oninput=u.onfocus=()=>v(lim(u.value.length-9,-9,9)*1.3,12);s.onfocus=()=>e.classList.add('se2');s.onblur=()=>e.classList.remove('se2');$('form',e).addEventListener('submit',()=>{document.activeElement.blur();setTimeout(()=>{v(0,-6);e.classList.add('vi')},900);setTimeout(()=>e.classList.remove('vi'),3000)})}
+</script>
+</body></html>

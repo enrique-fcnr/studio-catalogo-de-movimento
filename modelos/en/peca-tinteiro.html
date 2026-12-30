@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tinteiro: moving ink background</title>
+<meta name="description" content="Inks of different colors fold without mixing, like marbled paper, and turn with the cursor.">
+<!--modelo {"g":"mexe","nome":"Tinteiro","area":"moving ink background","tipo":"component","ideia":"Inks of different colors fold without mixing, like marbled paper, and turn with the cursor.","cores":{"fundo":"#12222b","texto":"#fff7ea","marca":"#f25c3b","detalhe":"#f4c95d","superficie":"#243239"},"letra":"EB Garamond regular","efeitos":["39"]}-->
+<link rel="alternate" hreflang="pt-BR" href="../peca-tinteiro.html">
+<link rel="stylesheet" href="../base/base.css">
+<style>
+:root{--f:#12222b;--t:#fff7ea;--m:#f25c3b;--s:#243239;--l:#414d51;--ts:#fff7ea;--sm:#12222b;--mt:#f25c3b;--mm:#d04f33;--a:#f4c95d;--dis:Garamond,Georgia,serif;--peso:400;--larg:100%;--caixa:none;--esp:-.03em;--alt:0.98;--esc:1.12;--esc3:1.16;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:0px;--rb:0px}
+/* Tinteiro */
+.ti{max-width:760px;text-align:center;background:var(--f);padding:clamp(24px,4vw,54px);display:grid;gap:14px;justify-items:center}
+</style></head><body id="topo">
+<!-- 1. Tinteiro (effect 39) -->
+<main id="s1" class="pc"><canvas class="tudo" style="background:linear-gradient(120deg,#12222b,#f25c3b,#f4c95d)"></canvas><div class="ti"><h1 style="font-size:clamp(40px,6vw,84px)">Books that stain your fingers</h1><p class="gde">A press of paper, ink and patience.</p></div></main>
+<footer class="pe"><b>Tinteiro</b><span>Stir the ink</span><span class="nota-fim">Made-up brand for design study. <a href="../peca-tinteiro.html" hreflang="pt-BR" lang="pt-BR">Português</a></span></footer>
+<script src="../base/base.js"></script>
+<script>
+// Tinteiro
+{const cv=$('.pc canvas'),g=cv.getContext('webgl',{antialias:false});if(g){const s=(t,c)=>{const h=g.createShader(t);g.shaderSource(h,c);g.compileShader(h);return h},p=g.createProgram();g.attachShader(p,s(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));g.attachShader(p,s(g.FRAGMENT_SHADER,'precision highp float;uniform vec2 r,m;uniform float t;float n(vec2 p){return sin(p.x)*cos(p.y*1.3+p.x*.4);}void main(){vec2 u=(gl_FragCoord.xy-.5*r)/r.y;vec2 q=u-m;float d=length(q),a=1.7*exp(-d*3.2);float c=cos(a),s=sin(a);u=m+mat2(c,-s,s,c)*q;vec2 p=u*2.1;for(int i=0;i<5;i++){float f=float(i)+1.;p+=.62*vec2(n(p.yx*1.15+t*.11+f*1.7),n(p*1.05-t*.09+f*2.3));}float v=sin(p.x*2.2+p.y*1.6)*.5+.5,w=sin(p.y*3.1-p.x*1.2)*.5+.5;vec3 A=vec3(.07,.13,.17),B=vec3(.95,.36,.23),C=vec3(.96,.79,.36),D=vec3(1.,.97,.92),E=vec3(.11,.44,.47);vec3 k=mix(A,E,smoothstep(.30,.33,v));k=mix(k,B,smoothstep(.52,.55,v));k=mix(k,C,smoothstep(.74,.76,v));k=mix(k,D,smoothstep(.90,.92,w)*step(.3,v));gl_FragColor=vec4(k,1.);}'));g.linkProgram(p);g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(p,0,'a');const l=g.getAttribLocation(p,'a');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);const U=n=>g.getUniformLocation(p,n),ur=U('r'),um=U('m'),ut=U('t'),m=cursor($('.pc'));const f=t=>{const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(1.5,devicePixelRatio||1);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);g.viewport(0,0,cv.width,cv.height)}m.anda(.05);const x=mix(Math.sin(t/3800)*.5,(m.x-w/2)/h,m.on),y=mix(Math.cos(t/4600)*.3,-(m.y-h/2)/h,m.on);g.uniform2f(ur,cv.width,cv.height);g.uniform2f(um,x,y);g.uniform1f(ut,calmo?4:t/1000);g.drawArrays(g.TRIANGLES,0,3)};if(calmo){f(0);addEventListener('resize',()=>f(0))}else laco(cv,f)}}
+</script>
+</body></html>

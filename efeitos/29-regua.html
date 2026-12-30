@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Régua com embalo</title>
+<!--efeito {"n":"Régua com embalo","g":"Interface","t":["medidor","arrastar","configurador"],"a":"arrasta","q":"Escolher um valor contínuo: economia por mês, tamanho, prazo. Melhor que um campo de número.","c":"A régua corre sob uma agulha parada. Ao soltar, segue no embalo e encaixa no traço mais perto. O campo de verdade é um range escondido, então teclado e leitor de tela funcionam."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#fff;color:#0d0d0d;min-height:100vh;display:grid;place-items:center;font-family:var(--sans);text-align:center}h2{font:700 clamp(24px,4.4vw,46px)/1.1 var(--sans);letter-spacing:-.04em}.r{position:relative;width:min(92vw,680px);height:190px;margin:26px auto 0;touch-action:pan-y;cursor:grab;-webkit-mask:linear-gradient(90deg,#0000,#000 25% 75%,#0000);mask:linear-gradient(90deg,#0000,#000 25% 75%,#0000)}canvas{position:absolute;inset:0;width:100%;height:100%}.a{position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:1;pointer-events:none}.a b{display:block;background:#0d0d0d;color:#fff;border-radius:99px;padding:12px 24px;font:700 26px var(--sans);font-variant-numeric:tabular-nums}.a::after{content:"";display:block;width:3px;height:82px;margin:0 auto;background:#0d0d0d}input{position:absolute;opacity:0;inset:0;width:100%;pointer-events:none}input:focus-visible~.z{outline:3px solid #2b5bff}
+</style></head><body>
+<div><h2>Quanto dá para guardar por mês?</h2><div class="r"><div class="a"><b></b></div><canvas></canvas><input type="range" min="0" max="3000" step="50" value="600" aria-label="Valor por mês"></div><p>Em um ano: <b id="t"></b></p></div>
+<script>
+// base comum
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const r=$('.r'),c=$('canvas'),g=c.getContext('2d'),i=$('input'),P=14;let x=12,v=0,mao=0,ux=0;const N=60,R=n=>'R$ '+n.toLocaleString('pt-BR');
+function pinta(){const d=devicePixelRatio,W=r.clientWidth,H=r.clientHeight;if(c.width!==W*d){c.width=W*d;c.height=H*d}g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);g.textAlign='center';g.font='500 15px Segoe UI,sans-serif';for(let n=Math.max(0,Math.ceil(x-W/2/P));n<=Math.min(N,x+W/2/P);n++){const X=W/2+(n-x)*P,m=n%10===0;g.fillStyle=m?'#0d0d0d':'#0d0d0d55';g.fillRect(X-1,m?96:108,m?2:1.5,m?40:28);if(m)g.fillText(n*50,X,164)}const n=lim(Math.round(x),0,N)*50;$('.a b').textContent=R(n);$('#t').textContent=R(n*12)}
+r.onpointerdown=e=>{mao=1;ux=e.clientX;v=0;r.setPointerCapture(e.pointerId)};r.onpointermove=e=>{if(!mao)return;const d=(ux-e.clientX)/P;ux=e.clientX;x=lim(x+d,-.8,N+.8);v=d};r.onpointerup=()=>{mao=0;i.value=Math.round(lim(x+v*9,0,N))*50};i.oninput=()=>{x=i.value/50;v=0};
+(function f(){if(!mao){v*=.93;x+=v;if(Math.abs(v)<.12||calmo){v=0;x+=(lim(Math.round(x),0,N)-x)*.2}if(x<0||x>N)v=0}pinta();requestAnimationFrame(f)})();
+</script>
+</body></html>

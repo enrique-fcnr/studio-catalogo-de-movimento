@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dial: régua de sintonia</title>
+<meta name="description" content="A régua corre sob a agulha parada como num rádio, com embalo, e gruda perto de cada estação.">
+<!--modelo {"g":"arrasta","nome":"Dial","area":"régua de sintonia","tipo":"componente","ideia":"A régua corre sob a agulha parada como num rádio, com embalo, e gruda perto de cada estação.","cores":{"fundo":"#3a1f16","texto":"#ffe7c7","marca":"#ff6a2b","detalhe":"#ffc45e","superficie":"#492e23"},"letra":"Host Grotesk 500","efeitos":["29"]}-->
+<link rel="alternate" hreflang="en" href="en/peca-dial.html">
+<link rel="stylesheet" href="base/base.css">
+<style>
+:root{--f:#3a1f16;--t:#ffe7c7;--m:#ff6a2b;--s:#492e23;--l:#614739;--ts:#ffe7c7;--sm:#3a1f16;--mt:#ff6a2b;--mm:#db5b25;--a:#ffc45e;--dis:Host,"Segoe UI",system-ui,sans-serif;--peso:500;--larg:100%;--caixa:none;--esp:-.045em;--alt:1;--esc:0.92;--esc3:1;--corpo:Host,"Segoe UI",system-ui,sans-serif;--r:20px;--rb:99px}
+/* Dial */
+.di{width:min(860px,100%);text-align:center;display:grid;gap:18px}.di .n{font-size:clamp(84px,16vw,190px);font-weight:500;letter-spacing:-.06em;line-height:.9;font-variant-numeric:tabular-nums}.di .e{font-size:22px;min-height:34px;font-weight:600;color:#ffc45e;transition:opacity .3s}.di .v{position:relative;height:150px;border-radius:var(--r);background:#ffe7c7;color:#3a1f16;overflow:hidden;cursor:grab;touch-action:pan-y;outline-offset:6px}.di canvas{width:100%;height:100%}.di .v::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#ff6a2b}
+</style></head><body id="topo">
+<!-- 1. Dial (efeito 29) -->
+<main id="s1" class="pc"><div class="di"><h1 class="so-leitor">Dial</h1><div class="n">94,1</div><div class="e" aria-live="polite"></div><div class="v" role="slider" tabindex="0" aria-label="Estação" aria-valuemin="88" aria-valuemax="108"><canvas></canvas></div></div></main>
+<footer class="pe"><b>Dial</b><span>Arraste a régua</span><span class="nota-fim">Marca inventada para estudo de design. <a href="en/peca-dial.html" hreflang="en" lang="en">English</a></span></footer>
+<script src="base/base.js"></script>
+<script>
+// Dial
+{const d=$('.di'),r=$('.v',d),E=[[89.3,'Rádio Quintal, só viola'],[92.7,'Voz do Porto, notícias'],[96.5,'Vinil 96, lado B'],[101.1,'Rádio Neblina, para dormir'],[105.7,'Forró sem Fim']],S=92;let v=94.1,a=v,vel=0,pg=false,v0,ul=0;arrasta(r,{pega(){pg=true;v0=a;vel=0},move(x){const n=lim(v0-x/S,88,108);vel=(n-a)*.6+vel*.4;a=n},solta(){pg=false}});r.onkeydown=e=>{const k={ArrowRight:.1,ArrowLeft:-.1,PageUp:1,PageDown:-1}[e.key];if(k){e.preventDefault();a=lim(Math.round((a+k)*10)/10,88,108);vel=0}};tela($('canvas',r),(c,w,h)=>{if(!pg){if(!calmo){a+=vel;vel*=.94}const p=E.find(e=>Math.abs(e[0]-a)<.32);if(p&&Math.abs(vel)<.05)a+=(p[0]-a)*.14;a=lim(a,88,108)}v+=(a-v)*(calmo?1:.35);c.clearRect(0,0,w,h);c.textAlign='center';c.font='600 17px Host,sans-serif';const i0=Math.floor((v-w/2/S)*10),i1=Math.ceil((v+w/2/S)*10);for(let i=Math.max(880,i0);i<=Math.min(1080,i1);i++){const x=w/2+(i/10-v)*S,g=i%10===0,m=i%5===0;c.fillStyle='#3a1f16';c.globalAlpha=g?1:m?.7:.35;c.fillRect(x-1,0,2,g?64:m?44:28);if(g)c.fillText(i/10,x,92)}c.globalAlpha=1;E.forEach(e=>{const x=w/2+(e[0]-v)*S;c.fillStyle='#ff6a2b';c.beginPath();c.arc(x,h-24,8,0,7);c.fill()});const t=v.toFixed(1).replace('.',',');if(t!==ul){ul=t;$('.n',d).textContent=t;r.setAttribute('aria-valuenow',v.toFixed(1));const e=E.find(e=>Math.abs(e[0]-v)<.2);$('.e',d).textContent=e?e[1]:'chiado';$('.e',d).style.opacity=e?1:.8}})}
+</script>
+</body></html>

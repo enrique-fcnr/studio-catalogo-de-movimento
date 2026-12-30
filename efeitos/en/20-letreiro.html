@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scrambling flip board</title>
+<!--efeito {"n":"Scrambling flip board","g":"Text","t":["letras-embaralham","letra-aeroporto"],"a":"passa","q":"Data, travel, technology: names, times and statuses that change.","c":"Each position goes through random signs before stopping at the right letter, from left to right. The fixed font width avoids jitter."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#101114;color:#ffcc4d;min-height:100vh;display:grid;place-items:center}table{font:600 clamp(18px,3vw,40px)/1 Consolas,"Courier New",monospace;border-collapse:collapse}td{padding:.55em .7em;border-top:1px solid #ffffff1f;white-space:pre}tr{cursor:default}tr:hover td{background:#ffcc4d;color:#101114}
+</style></head><body>
+<table></table>
+<script>
+// shared helpers
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const V=[['07:40','LISBON  ','BOARDING'],['08:15','RECIFE  ','GATE 12 '],['09:05','BOGOTA  ','DELAYED '],['10:20','PORTO   ','GATE 12 ']],S='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&';
+$('table').innerHTML=V.map(l=>`<tr>${l.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+function gira(el){if(calmo)return;const fim=el.dataset.t||(el.dataset.t=el.textContent),t0=performance.now();cancelAnimationFrame(el._r);(function f(t){const k=(t-t0)/45;el.textContent=[...fim].map((l,i)=>k>i*1.6+8||l===' '?l:S[Math.random()*S.length|0]).join('');if(k<fim.length*1.6+9)el._r=requestAnimationFrame(f)})(t0)}
+$$('td').forEach((c,i)=>setTimeout(gira,i*60,c));$$('tr').forEach(r=>r.onpointerenter=()=>$$('td',r).forEach(gira));
+</script>
+</body></html>

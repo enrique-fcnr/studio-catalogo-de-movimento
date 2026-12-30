@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rolling numbers</title>
+<!--efeito {"n":"Rolling numbers","g":"Text","t":["odometro","numeros","medidor"],"a":"clica","q":"Results, a changing price, a count. Only with real numbers.","c":"Each digit is a column from 0 to 9 that slides. The ones on the right take a little longer to stop, about 1 s in total."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#fffaf0;color:#17120a;min-height:100vh;display:grid;place-items:center;cursor:pointer}.g{display:grid;gap:4vh}.l{display:flex;align-items:baseline;gap:.3em;font:700 clamp(40px,10vw,150px)/1 var(--sans);letter-spacing:-.05em;font-variant-numeric:tabular-nums;border-bottom:1px solid #17120a22;padding-bottom:2vh}.l small{font:500 17px var(--sans);letter-spacing:0;margin-left:auto}.d{display:inline-block;height:1em;overflow:hidden}.d u{display:block;text-decoration:none;transition:transform var(--t) cubic-bezier(.15,.85,.25,1)}.d s{display:block;height:1em;text-decoration:none}
+</style></head><body>
+<div class="g"><div class="l" data-v="1,284"><span></span><small>visits a day</small></div><div class="l" data-v="0.4 s"><span></span><small>to open</small></div><div class="l" data-v="99.8%"><span></span><small>uptime</small></div></div>
+<script>
+// shared helpers
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// aoVer(el,fn): runs once when the element enters the screen
+const aoVer=(el,fn)=>new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();fn()}},{threshold:.3}).observe(el);
+
+function monta(l){const v=l.dataset.v;l.firstChild.innerHTML=`<span class="so-leitor">${v}</span>`+[...v].map((c,i)=>/\d/.test(c)?`<span class="d" aria-hidden="true"><u style="--t:${.7+i*.12}s" data-n="${c}">${[...'0123456789'].map(n=>`<s>${n}</s>`).join('')}</u></span>`:`<span aria-hidden="true">${c}</span>`).join('')}
+const anda=(l,z)=>$$('u',l).forEach(u=>{if(z)u.style.transition='none';u.style.transform=`translateY(${z?0:-u.dataset.n}em)`;u.offsetWidth;u.style.transition=''});
+$$('.l').forEach(l=>{monta(l);aoVer(l,()=>anda(l))});document.body.onclick=()=>$$('.l').forEach(l=>{anda(l,1);requestAnimationFrame(()=>anda(l))});
+</script>
+</body></html>

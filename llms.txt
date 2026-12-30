@@ -1,0 +1,257 @@
+# Catálogo de movimento, Enrique Fernandes (motion catalog)
+
+> 69 web effects with ready-to-copy code and 169 invented site models (98 pages, 61 components, 10 videos), each with a text sheet. Built from scratch as inspiration for people and AI agents. Everything exists in Portuguese and English.
+
+Start with the instructions for agents: https://studio.enriquefernandes.com/AGENTS.en.md (English) or https://studio.enriquefernandes.com/AGENTS.md (Português).
+Machine-readable index: https://studio.enriquefernandes.com/dados/catalogo.json
+Portuguese sheets are at https://studio.enriquefernandes.com/fichas/<slug>.md and Portuguese effects at https://studio.enriquefernandes.com/efeitos/<file>.
+
+## Effects
+
+- [01 Text that lights up](https://studio.enriquefernandes.com/efeitos/en/01-texto-acende.html): A manifesto or long sentence you want people to read to the end. One per page.
+- [02 Scroll-driven video with chapters](https://studio.enriquefernandes.com/efeitos/en/02-video-na-rolagem.html): Product, property, car, travel: when one continuous camera move tells the story by itself.
+- [03 Window that grows to full screen](https://studio.enriquefernandes.com/efeitos/en/03-mascara-que-cresce.html): Going from the title to the scene without a cut: the little window becomes the page.
+- [04 Through the letter](https://studio.enriquefernandes.com/efeitos/en/04-letra-janela.html): A short, heavy brand name. People enter the photo through the name.
+- [05 Hero that shrinks into a card](https://studio.enriquefernandes.com/efeitos/en/05-hero-encolhe.html): Linking the main photo to the catalog: the big image becomes one of the products.
+- [06 Stacking cards](https://studio.enriquefernandes.com/efeitos/en/06-cartoes-empilham.html): Work, services or steps: 3 to 6 blocks of equal weight.
+- [07 Sideways scroll](https://studio.enriquefernandes.com/efeitos/en/07-rolagem-lateral.html): Timeline, gallery or process with a clear order. On phones, switch to a finger swipe.
+- [08 Object that crosses the page](https://studio.enriquefernandes.com/efeitos/en/08-objeto-atravessa.html): A single product, the hero of the page. It becomes the thread that ties the sections together.
+- [09 Pinned scene with steps](https://studio.enriquefernandes.com/efeitos/en/09-cena-presa.html): Services or steps where text and image change together.
+- [10 Line that draws itself and guides](https://studio.enriquefernandes.com/efeitos/en/10-linha-que-desenha.html): Process, route, story: a single line connects sections that feel loose today.
+- [11 Product that opens into layers](https://studio.enriquefernandes.com/efeitos/en/11-camadas-explodidas.html): Showing what the product (or the system) is made of.
+- [12 Panel that rises from behind the hill](https://studio.enriquefernandes.com/efeitos/en/12-painel-atras-do-morro.html): A software site that wants to feel calm: the interface comes out of the landscape.
+- [13 Photo tunnel](https://studio.enriquefernandes.com/efeitos/en/13-tunel-de-fotos.html): A large portfolio or archive: gives a sense of quantity before showing one by one.
+- [14 Same scene behind everything](https://studio.enriquefernandes.com/efeitos/en/14-janela-fixa.html): A strong image or video that deserves to come back several times on the page.
+- [15 Beam that transforms](https://studio.enriquefernandes.com/efeitos/en/15-varredura.html): Before and after, draft and final, rough and polished.
+- [16 Footer with the giant name](https://studio.enriquefernandes.com/efeitos/en/16-rodape-gigante.html): Almost every site. It is the most repeated effect in this catalog: it closes the page like a poster.
+- [17 Text that comes out of blur](https://studio.enriquefernandes.com/efeitos/en/17-texto-do-desfoque.html): Titles on calm or luxury sites. Replaces the "slide up" everyone uses.
+- [18 Name behind the product, with flavor switch](https://studio.enriquefernandes.com/efeitos/en/18-nome-atras.html): Drinks, food, fashion, cars: a product with variations.
+- [19 Scattered letters that come together](https://studio.enriquefernandes.com/efeitos/en/19-letras-espalhadas.html): A section title for a brand with attitude. One short word.
+- [20 Scrambling flip board](https://studio.enriquefernandes.com/efeitos/en/20-letreiro.html): Data, travel, technology: names, times and statuses that change.
+- [21 Rolling numbers](https://studio.enriquefernandes.com/efeitos/en/21-odometro.html): Results, a changing price, a count. Only with real numbers.
+- [22 Cursor that reveals the other version](https://studio.enriquefernandes.com/efeitos/en/22-cursor-revela.html): A hero with a secret: draft and final, outside and inside, day and night.
+- [23 Big list with a photo on the cursor](https://studio.enriquefernandes.com/efeitos/en/23-lista-com-foto.html): Many projects, services or cities: the list stays clean and the photo appears when it matters.
+- [24 Card that tilts and shines](https://studio.enriquefernandes.com/efeitos/en/24-cartao-holografico.html): Pass, membership card, premium product, achievement.
+- [25 Mascot that watches and covers its eyes](https://studio.enriquefernandes.com/efeitos/en/25-mascote-no-login.html): Login, sign-up, error page: a dull moment that gains charm.
+- [26 Bar that grows near the cursor](https://studio.enriquefernandes.com/efeitos/en/26-dock.html): A fixed bottom menu with 4 to 8 destinations.
+- [27 Button that narrates the submission](https://studio.enriquefernandes.com/efeitos/en/27-botao-que-conta.html): Form, purchase, sign-up: the answer shows up in the button itself.
+- [28 Drag to confirm](https://studio.enriquefernandes.com/efeitos/en/28-arraste-para-confirmar.html): An action that cannot happen by accident: booking, paying, deleting.
+- [29 Ruler with momentum](https://studio.enriquefernandes.com/efeitos/en/29-regua.html): Choosing a continuous value: savings per month, size, term. Better than a number field.
+- [30 Photo strip that opens](https://studio.enriquefernandes.com/efeitos/en/30-faixa-de-fotos.html): 4 to 6 options with a photo: rooms, team, plans, destinations.
+- [31 Fanned cards](https://studio.enriquefernandes.com/efeitos/en/31-leque.html): A few visual options with a deck-of-cards mood: products, team, testimonials.
+- [32 Draggable deck](https://studio.enriquefernandes.com/efeitos/en/32-baralho.html): Testimonials or photos on the phone: one at a time, with a finger.
+- [33 Product interface at work](https://studio.enriquefernandes.com/efeitos/en/33-interface-viva.html): Software and digital services. Shows the use instead of explaining it.
+- [34 Day and night with a landscape](https://studio.enriquefernandes.com/efeitos/en/34-dia-e-noite.html): A theme button people want to press.
+- [35 Marquees that feel the scroll](https://studio.enriquefernandes.com/efeitos/en/35-esteiras.html): Clients, services or flavors, between two sections. Once per page.
+- [36 Particles that become shapes](https://studio.enriquefernandes.com/efeitos/en/36-particulas.html): Technology, health, AI: an abstract idea that needs a body. One use per site.
+- [37 Name in halftone dots](https://studio.enriquefernandes.com/efeitos/en/37-reticula.html): Footer or opening for a studio, music, editorial.
+- [38 Page change in squares](https://studio.enriquefernandes.com/efeitos/en/38-troca-em-quadrados.html): Going from the list to the product without a hard cut.
+- [39 Living light with grain](https://studio.enriquefernandes.com/efeitos/en/39-luz-com-grao.html): A hero background when there is no photo. One warm color and one cool are enough.
+- [40 Word in liquid chrome](https://studio.enriquefernandes.com/efeitos/en/40-cromo-liquido.html): A music, fashion or technology brand. One short word.
+- [41 Glass that bends the background](https://studio.enriquefernandes.com/efeitos/en/41-vidro-liquido.html): A button or bar over a photo or video. Few pieces per screen.
+- [42 Dot globe](https://studio.enriquefernandes.com/efeitos/en/42-globo-de-pontos.html): Reach, deliveries, clients in many places. Only if it is true.
+- [43 Pieces that fall and pile up](https://studio.enriquefernandes.com/efeitos/en/43-pecas-que-caem.html): A playful footer: skills, flavors, brand stickers.
+- [44 Scroll scene in CSS only](https://studio.enriquefernandes.com/efeitos/en/44-rolagem-so-css.html): Any simple pinned scene. It is the lightest way: it runs outside JavaScript, so it does not stutter when the page is busy.
+- [45 Photo that becomes the page](https://studio.enriquefernandes.com/efeitos/en/45-foto-vira-pagina.html): A list of work, products or properties that opens a detail. It links both screens and shows where the person came from.
+- [46 Living matter in 3D](https://studio.enriquefernandes.com/efeitos/en/46-materia-viva-3d.html): The main scene of an immersive site with no ready model: technology, perfume, music, energy, AI. One per site.
+- [47 Page built live](https://studio.enriquefernandes.com/efeitos/en/47-pagina-montada.html): Agency, creative tool or design portfolio: the opening shows the work being made.
+- [48 Stickers that dodge the cursor](https://studio.enriquefernandes.com/efeitos/en/48-adesivos-que-fogem.html): Playful opening for food, parties, kids or a studio. Objects float around the name and never cover it.
+- [49 Title that opens up](https://studio.enriquefernandes.com/efeitos/en/49-titulo-que-se-abre.html): A two-part sentence with a product hidden in the middle. The visitor opens the sentence to see it.
+- [50 Wheel of cards](https://studio.enriquefernandes.com/efeitos/en/50-roda-de-cartoes.html): 6 to 12 items of equal weight: dishes, collections, cities. Scrolling picks one and the name changes below.
+- [51 Object that drops and squashes the name](https://studio.enriquefernandes.com/efeitos/en/51-objeto-esmaga-nome.html): A brand with weight or humour: gym, fighting, food, tools. One short word.
+- [52 Loader that becomes the opening](https://studio.enriquefernandes.com/efeitos/en/52-carregamento-vira-abertura.html): Pages with heavy images: the wait is already the first scene, with no cut between the counter and the site.
+- [53 Blinds that change the scene](https://studio.enriquefernandes.com/efeitos/en/53-persiana.html): Switch project, room or collection in a full-screen opening, with a window feel.
+- [54 Image inside the title](https://studio.enriquefernandes.com/efeitos/en/54-imagem-no-titulo.html): A long title for a studio, magazine or school: the photo comes in as if it were a word.
+- [55 TV that changes channel](https://studio.enriquefernandes.com/efeitos/en/55-televisao.html): Production company, band, event or retro shop: the works become channels.
+- [56 Loose photos to drag](https://studio.enriquefernandes.com/efeitos/en/56-fotos-soltas.html): Behind the scenes, travel, weddings, team: many photos in no set order.
+- [57 A day by the hour](https://studio.enriquefernandes.com/efeitos/en/57-um-dia-em-horarios.html): Tell the routine of a place: café, hotel, school, clinic, party.
+- [58 Build your own](https://studio.enriquefernandes.com/efeitos/en/58-monte-o-seu.html): A product with options: ice cream, bike, bouquet, furniture, plan. The visitor sees the result before ordering.
+- [59 Questions as a chat](https://studio.enriquefernandes.com/efeitos/en/59-perguntas-em-conversa.html): Questions for a clinic, school, shop or service, instead of the list that opens and closes.
+- [60 Items in orbit](https://studio.enriquefernandes.com/efeitos/en/60-orbita-de-itens.html): One centre with many links: product and integrations, city and neighbourhoods, brand and services.
+- [61 Drum of images](https://studio.enriquefernandes.com/efeitos/en/61-tambor-de-imagens.html): A collection of covers, films or works. The camera starts from above and comes down to face it.
+- [62 Carousel with focus](https://studio.enriquefernandes.com/efeitos/en/62-carrossel-com-foco.html): Testimonials, dishes or rooms: one sharp item at a time, with the neighbours inviting.
+- [63 Facts around the object](https://studio.enriquefernandes.com/efeitos/en/63-ficha-em-volta.html): Technical product: sneaker, headphones, bike, tool. Each fact points to the part it explains.
+- [64 Circle that swallows the page](https://studio.enriquefernandes.com/efeitos/en/64-circulo-que-engole.html): A change of mood between two parts: problem and solution, day and night, light and dark section.
+- [65 Tear-off coupon](https://studio.enriquefernandes.com/efeitos/en/65-cupom-que-destaca.html): Discount, ticket or invitation: the gesture of tearing beats copying a code.
+- [66 Record player that plays](https://studio.enriquefernandes.com/efeitos/en/66-vitrola.html): Band, bar, record shop, podcast. Sound only starts when the visitor asks.
+- [67 Page that answers the keyboard](https://studio.enriquefernandes.com/efeitos/en/67-teclado.html): Studio, coding course, typeface, game. A surprise for those who play around.
+- [68 Paper that tears](https://studio.enriquefernandes.com/efeitos/en/68-papel-rasgado.html): Magazine, gig, street fair, campaign. A strong passage between two parts.
+- [69 End that returns to the start](https://studio.enriquefernandes.com/efeitos/en/69-fim-volta-ao-comeco.html): Portfolio, collection or circular story: whoever reaches the end sees the first screen again and keeps going.
+
+## Pages
+
+- [Manso](https://studio.enriquefernandes.com/fichas/en/cervejaria-manso.md): craft brewery. Three beers, three screen colors. The can switches in the center and each flavor gets its own place.
+- [Rumo](https://studio.enriquefernandes.com/fichas/en/viagem-rumo.md): travel agency. The airplane window grows until it becomes the destination. Then a globe with routes and the itinerary in hand.
+- [Alcance](https://studio.enriquefernandes.com/fichas/en/provedor-alcance.md): internet provider. Dots become an antenna, a house and a plant: internet that arrives where other cables stop.
+- [Raiz](https://studio.enriquefernandes.com/fichas/en/implantes-raiz.md): dental implant clinic. The tooth opens into parts and explains the treatment without scaring anyone.
+- [Vigia](https://studio.enriquefernandes.com/fichas/en/predio-vigia.md): real estate launch. A tower at night: each floor is a strip of light that opens into an apartment.
+- [Esquina](https://studio.enriquefernandes.com/fichas/en/streetwear-esquina.md): streetwear fashion. A dry shop: large clothes on screen, thin type and nothing competing with the piece.
+- [Nascente](https://studio.enriquefernandes.com/fichas/en/pousada-nascente.md): forest lodge. One single flight: leaves the bedroom, passes the pool and rises to the forest.
+- [Dobra](https://studio.enriquefernandes.com/fichas/en/estudio-dobra.md): design studio. A stepped title with images inside the words. The work shows up before the explanation.
+- [Esteio](https://studio.enriquefernandes.com/fichas/en/software-esteio.md): custom software. The system splits into layers and each one says what it does.
+- [Canal](https://studio.enriquefernandes.com/fichas/en/sites-canal.md): website design. An old TV changes channels and shows a website on each one.
+- [Compasso](https://studio.enriquefernandes.com/fichas/en/danca-compasso.md): dance school. Rolling words, a class grid by day and a stage that lights up.
+- [Bigorna](https://studio.enriquefernandes.com/fichas/en/hamburguer-bigorna.md): burger house. The burger drops, crushes the name and the screen bursts into color.
+- [Subsolo](https://studio.enriquefernandes.com/fichas/en/perfume-subsolo.md): perfumery. The page goes down through the soil following a root to the bottle.
+- [Mordida](https://studio.enriquefernandes.com/fichas/en/lanchonete-mordida.md): snack bar. Food stickers that run from the cursor, torn paper and a combo you build.
+- [Prosa](https://studio.enriquefernandes.com/fichas/en/ia-prosa.md): artificial intelligence platform. A landscape made of dots and a request box that types itself.
+- [Glacê](https://studio.enriquefernandes.com/fichas/en/confeitaria-glace.md): pastry shop. Sweets become stickers that run from the cursor, and the box fills up with each click.
+- [Chiado](https://studio.enriquefernandes.com/fichas/en/gravadora-chiado.md): record label. The record spins and really plays. Thick-stroke lettering, small-label mood.
+- [Viveiro](https://studio.enriquefernandes.com/fichas/en/curso-viveiro.md): online course. The garden wakes, falls asleep and keeps a class in each bed.
+- [Varanda](https://studio.enriquefernandes.com/fichas/en/casas-varanda.md): housing development. The camera flies in, crosses the living room and leaves through the porch.
+- [Farol](https://studio.enriquefernandes.com/fichas/en/carro-farol.md): luxury cars. Black screen; a round headlight opens like an iris and reveals the car.
+- [Rubrica](https://studio.enriquefernandes.com/fichas/en/advocacia-rubrica.md): business law. Black, white, and red only where the contract was corrected.
+- [Respiro](https://studio.enriquefernandes.com/fichas/en/psicologia-respiro.md): online therapy. Layered landscape: the video call rises from the hill and the sky darkens to the end.
+- [Escape](https://studio.enriquefernandes.com/fichas/en/relogio-escape.md): watchmaking. Pure black. The watch opens in layers and each part says its name.
+- [Recado](https://studio.enriquefernandes.com/fichas/en/atendimento-recado.md): ai customer service. The phone answers live, and each tab shows a kind of conversation.
+- [Cerne](https://studio.enriquefernandes.com/fichas/en/marcenaria-cerne.md): woodworking. The armchair stands in front of the name and switches wood and fabric.
+- [Marfim](https://studio.enriquefernandes.com/fichas/en/dentista-marfim.md): dental practice. A title with images inside and an appointment explained as a chat.
+- [Verniz](https://studio.enriquefernandes.com/fichas/en/esmalteria-verniz.md): nail bar. A fan of colors that opens in your hand and one bottle for each mood.
+- [Lenha](https://studio.enriquefernandes.com/fichas/en/pizzaria-lenha.md): pizzeria. The pizza turns in the center, changes flavor and ends as a receipt.
+- [Saldo](https://studio.enriquefernandes.com/fichas/en/contabilidade-saldo.md): accounting. Numbers roll on a night-blue screen and the panel shows the month closed.
+- [Rasante](https://studio.enriquefernandes.com/fichas/en/drone-rasante.md): drones. The drone takes off from the dune and opens into parts on the way.
+- [Nítida](https://studio.enriquefernandes.com/fichas/en/otica-nitida.md): eyewear shop. The screen starts out of focus; inside the lens, everything is sharp.
+- [Coado](https://studio.enriquefernandes.com/fichas/en/cafeteria-coado.md): coffee shop. The day goes by in four cups, and each hour paints the screen.
+- [Alarde](https://studio.enriquefernandes.com/fichas/en/agencia-alarde.md): marketing agency. Huge type, red, and a tunnel of posters coming at you.
+- [Ravi](https://studio.enriquefernandes.com/fichas/en/portfolio-ravi.md): developer portfolio. Two cursors build the page in front of you: they select, fill and type.
+- [Nino](https://studio.enriquefernandes.com/fichas/en/portfolio-nino.md): character design portfolio. The character follows the cursor, talks to you and changes jobs with each project.
+- [Carga](https://studio.enriquefernandes.com/fichas/en/academia-carga.md): gym. A weight drops, shakes the name, and the ruler works out your plates.
+- [Giz](https://studio.enriquefernandes.com/fichas/en/escola-giz.md): school. Blackboard, chalk colors and notebooks that stack.
+- [Contraluz](https://studio.enriquefernandes.com/fichas/en/fotografia-contraluz.md): photography portfolio. The lens opens, the portrait stands against the sun and the photos slide on the table.
+- [Quilate](https://studio.enriquefernandes.com/fichas/en/banco-quilate.md): digital bank. The name turns to liquid metal and the reflection follows the cursor.
+- [Bancada](https://studio.enriquefernandes.com/fichas/en/cozinhas-bancada.md): custom kitchens. The sketch becomes a finished kitchen as you drag the line.
+- [Filão](https://studio.enriquefernandes.com/fichas/en/gestao-filao.md): financial management. A beam of light sweeps the rock and reveals the business dashboard.
+- [Eclipse](https://studio.enriquefernandes.com/fichas/en/observatorio-eclipse.md): astronomical observatory. The cursor is the moon: wherever it passes, day becomes night.
+- [Claquete](https://studio.enriquefernandes.com/fichas/en/produtora-claquete.md): film production. The screen is the set: film countdown, clapperboard and scenes with no cut.
+- [Torque](https://studio.enriquefernandes.com/fichas/en/carro-torque.md): sports car. The car sits in front of the name and changes color; the numbers run like an odometer.
+- [Vitral](https://studio.enriquefernandes.com/fichas/en/portfolio-vitral.md): web designer portfolio. Pages around the title like pieces of stained glass, turning as you scroll.
+- [Mirante](https://studio.enriquefernandes.com/fichas/en/imoveis-mirante.md): high-end real estate. An arch frames the sunset and grows until it fills the screen.
+- [Dalva](https://studio.enriquefernandes.com/fichas/en/cantora-dalva.md): singer page. Sky, stroke lettering and a turntable that plays the new record.
+- [Feira](https://studio.enriquefernandes.com/fichas/en/estudio-feira.md): creative studio. A tunnel of labels opens the page and you build your package like picking fruit.
+- [Burburinho](https://studio.enriquefernandes.com/fichas/en/marketing-burburinho.md): content marketing. Images slip into the sentence and a wheel of words never stops talking.
+- [Engrena](https://studio.enriquefernandes.com/fichas/en/plataforma-engrena.md): ai platform for companies. A request field types itself and the finished dashboard appears right below.
+- [Focinho](https://studio.enriquefernandes.com/fichas/en/veterinaria-focinho.md): veterinary clinic. The pet looks at the cursor, talks to its owner and the chart looks like a toy.
+- [Agulha](https://studio.enriquefernandes.com/fichas/en/tatuagem-agulha.md): tattoo studio. A thin line crosses the whole page and becomes a drawing.
+- [Nevasca](https://studio.enriquefernandes.com/fichas/en/inverno-nevasca.md): winter clothing. The jacket sits in front of the name and a cold ruler tells how much warmth you need.
+- [Veredito](https://studio.enriquefernandes.com/fichas/en/advogado-veredito.md): trial law. Blank sheets and one word at a time, as in a trial.
+- [Vão](https://studio.enriquefernandes.com/fichas/en/arquitetura-vao.md): architecture office. A door opens in the white wall; behind it, the finished house.
+- [Abrigo](https://studio.enriquefernandes.com/fichas/en/hospedagem-abrigo.md): web hosting. Hills and woods instead of a server room, with a keyboard that answers yours.
+- [Carimbo](https://studio.enriquefernandes.com/fichas/en/boletos-carimbo.md): billing and invoices. The bill prints out as the page goes down and ends with the total paid.
+- [Estalo](https://studio.enriquefernandes.com/fichas/en/software-estalo.md): software development. Particles gather into a system, a rocket and a handshake.
+- [Esfinge](https://studio.enriquefernandes.com/fichas/en/plataforma-esfinge.md): ai research tool. A marble bust opens the page and the chat only answers after you ask.
+- [Polido](https://studio.enriquefernandes.com/fichas/en/detalhamento-polido.md): car detailing. A cloth of light moves over the bodywork and the scratch is gone.
+- [Parafuso](https://studio.enriquefernandes.com/fichas/en/conserto-parafuso.md): phone repair. The phone comes apart on screen, screw by screw, and returns whole.
+- [Portaria](https://studio.enriquefernandes.com/fichas/en/condominio-portaria.md): residents app. The phone stays still in the center and each tab lights up one building feature.
+- [Bolota](https://studio.enriquefernandes.com/fichas/en/petshop-bolota.md): pet shop. The ball drops, squashes the brand name and the shop appears right after.
+- [Navalha](https://studio.enriquefernandes.com/fichas/en/barbearia-navalha.md): barbershop. The name splits in two, the tool shows up in the cut and torn paper divides the sections.
+- [Radar](https://studio.enriquefernandes.com/fichas/en/rastreio-radar.md): vehicle tracking. A dot of light runs across the map and the page follows the truck to its destination.
+- [Caroço](https://studio.enriquefernandes.com/fichas/en/sucos-caroco.md): fresh juices. The bottle changes fruit and the whole screen changes color with it.
+- [Colheita](https://studio.enriquefernandes.com/fichas/en/financas-colheita.md): simple investing. A ruler shows how much each month’s savings grow by harvest time.
+- [Arara](https://studio.enriquefernandes.com/fichas/en/streetwear-arara.md): street fashion. Pieces run between the words and the showcase stops at one at a time.
+- [Escuna](https://studio.enriquefernandes.com/fichas/en/nautica-escuna.md): boat trips. The camera crosses different seas and the route draws itself from island to island.
+- [Alicerce](https://studio.enriquefernandes.com/fichas/en/construtora-alicerce.md): construction company. The site fills the screen, shrinks into a card and moves on in stages with a pinned scene.
+- [Cuia](https://studio.enriquefernandes.com/fichas/en/acai-cuia.md): açaí shop. The bowl spins in the middle of the page and takes whatever toppings you choose.
+- [Giro](https://studio.enriquefernandes.com/fichas/en/oficina-giro.md): auto repair shop. The garage door rolls up like a shutter and the rev counter explains each dashboard warning.
+- [Doca](https://studio.enriquefernandes.com/fichas/en/cargas-doca.md): freight transport. Truck, road and box slip into the headline, and the route draws itself to the delivery.
+- [Casquinha](https://studio.enriquefernandes.com/fichas/en/sorveteria-casquinha.md): ice cream shop. Change the flavor and the whole page changes color, with the ice cream in front of the name.
+- [Cunho](https://studio.enriquefernandes.com/fichas/en/cripto-cunho.md): digital coin wallet. The coin drops on the name, squashes the letters and then opens into layers.
+- [Âmbar](https://studio.enriquefernandes.com/fichas/en/perfume-ambar.md): niche perfumery. Warm moving light in the background and the scent notes orbiting the bottle.
+- [Madeixa](https://studio.enriquefernandes.com/fichas/en/salao-madeixa.md): hair salon. A drum of wishes spins inside the sentence and the color swatches open like a fan.
+- [Hashi](https://studio.enriquefernandes.com/fichas/en/japones-hashi.md): japanese restaurant. Plates priced by color: take up to six and the bill adds itself up.
+- [Grão](https://studio.enriquefernandes.com/fichas/en/estudio-ia-grao.md): ai image studio. The landscape is printed in dots and a typed line becomes three images.
+- [Ponteiro](https://studio.enriquefernandes.com/fichas/en/relogio-ponteiro.md): wristwatches. You pass through the letter into the sky, and each hour changes the light of the page.
+- [Restinga](https://studio.enriquefernandes.com/fichas/en/lancamento-restinga.md): beachfront launch. The camera goes from the sea to the bedroom with no cuts, and the plan list shows each picture at the cursor.
+- [Estouro](https://studio.enriquefernandes.com/fichas/en/agencia-estouro.md): events agency. A count to one hundred opens the stage, and party stickers run from the cursor.
+- [Poeira](https://studio.enriquefernandes.com/fichas/en/carro-poeira.md): off-road launch. The off-roader changes color in front of the name and you choose what goes on the roof.
+- [Orvalho](https://studio.enriquefernandes.com/fichas/en/cha-orvalho.md): iced tea. The can drops on the name and the ingredients orbit around it.
+- [Alambique](https://studio.enriquefernandes.com/fichas/en/cachaca-alambique.md): cachaça distillery. A line runs down like a drop, from cane to barrel, and links the stages.
+- [Pilares](https://studio.enriquefernandes.com/fichas/en/advocacia-pilares.md): law firm. A stone column opens into four parts, one for each practice area.
+- [Toque](https://studio.enriquefernandes.com/fichas/en/teclado-toque.md): mechanical keyboard. The keyboard on screen answers yours: each key sinks and makes a sound.
+- [Derme](https://studio.enriquefernandes.com/fichas/en/clinica-derme.md): skin clinic. An arch grows into the room, with frank words instead of promises.
+- [Fervura](https://studio.enriquefernandes.com/fichas/en/cafe-fervura.md): coffee house. The blinds go up, the café appears and an old TV shows the house channels.
+- [Decalque](https://studio.enriquefernandes.com/fichas/en/tatuagem-decalque.md): color tattoo. Stickers run from the cursor at the top, then become photos to drag into your own sheet.
+- [Correnteza](https://studio.enriquefernandes.com/fichas/en/automacao-correnteza.md): ai automation. Moving light in the background, a sentence that lights up and services orbiting a single flow.
+- [Subida](https://studio.enriquefernandes.com/fichas/en/carreira-subida.md): career platform. The mountain sits behind the title and the trail draws itself week by week.
+- [Barrica](https://studio.enriquefernandes.com/fichas/en/vinicola-barrica.md): winery. The cellar opens as an arch and each month of the grape changes the screen color.
+- [Gema](https://studio.enriquefernandes.com/fichas/en/joalheria-gema.md): jewelry. Loose dots form the stone and then the ring; the stone opens into named parts.
+- [Soleira](https://studio.enriquefernandes.com/fichas/en/imobiliaria-soleira.md): neighborhood real estate. Each home is a door: open it, step in and see the street from inside.
+- [Beca](https://studio.enriquefernandes.com/fichas/en/faculdade-beca.md): college. The word splits and the cap appears in between; at the end, caps rain on the name.
+- [Capuz](https://studio.enriquefernandes.com/fichas/en/moda-capuz.md): hoodie brand. One hoodie, three colors, and the piece opens into hood, chest, pocket and cuff.
+- [Girassol](https://studio.enriquefernandes.com/fichas/en/solar-girassol.md): solar energy. A ruler shows the bill shrink and the screen follows the sun from morning to night.
+
+## Components
+
+- [Escala](https://studio.enriquefernandes.com/fichas/en/peca-escala.md): globe with photos. Dot globe with photos pinned to cities; the ones at the back vanish behind the curve.
+- [Plateia](https://studio.enriquefernandes.com/fichas/en/peca-plateia.md): testimonial wall. A tilted wall of quotes in columns running in opposite directions; hovering dims the neighbors.
+- [Pedido](https://studio.enriquefernandes.com/fichas/en/peca-pedido.md): ai request box. The field changes color and example with each mode, and the button goes from microphone to arrow to stop.
+- [Soma](https://studio.enriquefernandes.com/fichas/en/peca-soma.md): price with add-ons. Each add-on turned on makes the digits of the total spin like an odometer.
+- [Pastilha](https://studio.enriquefernandes.com/fichas/en/peca-pastilha.md): mosaic portrait. A portrait turns into tiles; a wave of light crosses diagonally and the cursor lifts the pieces.
+- [Enredo](https://studio.enriquefernandes.com/fichas/en/peca-enredo.md): image made of text. The whole portrait is written with the letters of a story; the lens shows the words.
+- [Brisa](https://studio.enriquefernandes.com/fichas/en/peca-brisa.md): line background. Threads of light ripple and give way to the cursor like a curtain by an open window.
+- [Turma](https://studio.enriquefernandes.com/fichas/en/peca-turma.md): group of people. The face under the mouse grows, makes room and says who it is; the others lean its way.
+- [Pomar](https://studio.enriquefernandes.com/fichas/en/peca-pomar.md): object as a letter. The orange plays the letter O; printed in dots until the cursor passes and shows the fruit.
+- [Poente](https://studio.enriquefernandes.com/fichas/en/peca-poente.md): footer with reflection. The name in warm metal rests on the horizon and its reflection ripples in the water.
+- [Naipe](https://studio.enriquefernandes.com/fichas/en/peca-naipe.md): fan of cards. Cards in a hand that make room for the chosen one; dragging turns the whole fan.
+- [Bússola](https://studio.enriquefernandes.com/fichas/en/peca-bussola.md): circular menu. The menu opens around a compass and the needle points at the chosen item.
+- [Cabide](https://studio.enriquefernandes.com/fichas/en/peca-cabide.md): clothes rail. Pieces hang sideways on the rail; the one the mouse touches turns to face you and pushes the others.
+- [Meridiano](https://studio.enriquefernandes.com/fichas/en/peca-meridiano.md): globe with arcs. Pick a city from the list: the globe turns to it and arcs leave from there.
+- [Viva](https://studio.enriquefernandes.com/fichas/en/peca-viva.md): celebrating button. The button shrinks to three dots, bursts confetti and shows a tick; with no email, it shakes its head.
+- [Dupla](https://studio.enriquefernandes.com/fichas/en/peca-dupla.md): pair of buttons. A solid button where the arrow swaps sides and a glass one with light following the mouse inside.
+- [Fundição](https://studio.enriquefernandes.com/fichas/en/peca-fundicao.md): melting word. The word is still-hot metal: it drips in thick drops and cools away from the cursor.
+- [Gaveta](https://studio.enriquefernandes.com/fichas/en/peca-gaveta.md): app sidebar. A sidebar with groups that open like drawers, filtering search and an icon-only mode.
+- [Turno](https://studio.enriquefernandes.com/fichas/en/peca-turno.md): light and dark switch. The switch is a little house: the sun goes round, the moon arrives and the window lights up; the page follows.
+- [Motoca](https://studio.enriquefernandes.com/fichas/en/peca-motoca.md): delivery button. The order drops on the back seat, the motorbike speeds out of the button and comes back with a message.
+- [Rabisco](https://studio.enriquefernandes.com/fichas/en/peca-rabisco.md): footer with doodles. Hand-drawn creatures live on top of the letters, follow the cursor with their eyes, and the mouse scribbles on the paper.
+- [Encaixe](https://studio.enriquefernandes.com/fichas/en/peca-encaixe.md): rearrangeable dashboard. Blocks that swap places while you drag, with neighbors making room.
+- [Vaivém](https://studio.enriquefernandes.com/fichas/en/peca-vaivem.md): two opposite belts. Two rows run in opposite directions and scrolling pushes, brakes and reverses them.
+- [Troco](https://studio.enriquefernandes.com/fichas/en/peca-troco.md): finance in color blocks. One slider of days changes every number and chart in the blocks at once.
+- [Onda](https://studio.enriquefernandes.com/fichas/en/peca-onda.md): shortcut bar. Objects rise in a wave that follows the cursor and the name shows at the crest.
+- [Tinteiro](https://studio.enriquefernandes.com/fichas/en/peca-tinteiro.md): moving ink background. Inks of different colors fold without mixing, like marbled paper, and turn with the cursor.
+- [Dossiê](https://studio.enriquefernandes.com/fichas/en/peca-dossie.md): opening folder. The folder opens its flap, papers rise in a fan and each comes forward on touch.
+- [Sessão](https://studio.enriquefernandes.com/fichas/en/peca-sessao.md): poster carousel. Posters in perspective; the one in the center opens its scene with cinema bars.
+- [Fagulha](https://studio.enriquefernandes.com/fichas/en/peca-fagulha.md): button with a thread of light. A spark runs along the border; on click the button sinks and throws sparks from the point you touched.
+- [Serigrafia](https://studio.enriquefernandes.com/fichas/en/peca-serigrafia.md): name in two inks. The name is printed in dots of two misregistered colors; the cursor pushes the dots and a click sends a wave.
+- [Trança](https://studio.enriquefernandes.com/fichas/en/peca-tranca.md): ribbons of light. Three ribbons braid vertically, pass behind one another and loosen near the cursor.
+- [Crachá](https://studio.enriquefernandes.com/fichas/en/peca-cracha.md): hanging badge. The badge swings from its lanyard with real weight and the foil shines as it tilts.
+- [Figurinha](https://studio.enriquefernandes.com/fichas/en/peca-figurinha.md): collectible card. The sticker tilts, the foil changes color with the angle and the back shows the stats.
+- [Pregão](https://studio.enriquefernandes.com/fichas/en/peca-pregao.md): charts on one axis. Three panels share the same timeline and one cursor reads all of them; changing the period redraws the lines.
+- [Sanfona](https://studio.enriquefernandes.com/fichas/en/peca-sanfona.md): folded photos. Photos sit folded like bellows; the chosen one unfolds and the others close tighter.
+- [Pingo](https://studio.enriquefernandes.com/fichas/en/peca-pingo.md): drop loader. A drop falls, opens ripples and the brand color spreads until it becomes the page.
+- [Ímã](https://studio.enriquefernandes.com/fichas/en/peca-ima.md): magnetic field. Thousands of needles align with the field of two magnets; the cursor is a third one.
+- [Aquário](https://studio.enriquefernandes.com/fichas/en/peca-aquario.md): glass button. The button is a slab of thick glass: fish swimming behind it bend at the edges.
+- [Redoma](https://studio.enriquefernandes.com/fichas/en/peca-redoma.md): glass bar. A glass bar covers the landscape and a bubble slides to the chosen item, changing the scene.
+- [Bichos](https://studio.enriquefernandes.com/fichas/en/peca-bichos.md): card stack. Each card has an animal; dragging throws the front one to the back of the pile.
+- [Espia](https://studio.enriquefernandes.com/fichas/en/peca-espia.md): sign-in with a mascot. An owl follows the cursor and the text, covers its eyes with its wings for the password and celebrates at the end.
+- [Argola](https://studio.enriquefernandes.com/fichas/en/peca-argola.md): metal ring button. The ring of the button is polished metal: its reflection turns toward the cursor.
+- [Rescaldo](https://studio.enriquefernandes.com/fichas/en/peca-rescaldo.md): light on the edges. Only the edges of the screen glow, with ember grain, and the heat runs toward the cursor.
+- [Neblina](https://studio.enriquefernandes.com/fichas/en/peca-neblina.md): grainy patches of light. Two pale masses of color breathe in opposite corners and swap places very slowly.
+- [Funil](https://studio.enriquefernandes.com/fichas/en/peca-funil.md): tunnel of cards. Cards line the four walls of a corridor and run toward you; the cursor turns your head.
+- [Varal](https://studio.enriquefernandes.com/fichas/en/peca-varal.md): photos on a line. The line sags under the weight of the photos and everything swings with the strength of the pull.
+- [Granito](https://studio.enriquefernandes.com/fichas/en/peca-granito.md): dithered and smooth sphere. A sphere drawn only in black and white, in stone grain; the lens shows the same shape polished.
+- [Mostruário](https://studio.enriquefernandes.com/fichas/en/peca-mostruario.md): features at work in blocks. Five tiny screens run by themselves inside the blocks and the product color changes by tab.
+- [Placar](https://studio.enriquefernandes.com/fichas/en/peca-placar.md): metric card with a curve. The huge number changes with the day touched on the curve, and the balloon moves along.
+- [Bruma](https://studio.enriquefernandes.com/fichas/en/peca-bruma.md): photo with a blurred foot. The photo gradually loses focus toward the text, with no dark band; on hover, focus returns.
+- [Maquete](https://studio.enriquefernandes.com/fichas/en/peca-maquete.md): panel assembled in layers. The pieces of the screen drop in one by one at different heights; the cursor reveals the gap between them.
+- [Dial](https://studio.enriquefernandes.com/fichas/en/peca-dial.md): tuning ruler. The ruler runs under a still needle like a radio, with momentum, and sticks near each station.
+- [Entrada](https://studio.enriquefernandes.com/fichas/en/peca-entrada.md): sign-in screen. Half form, half place: the scene changes with each line from someone who already uses it.
+- [Ferrolho](https://studio.enriquefernandes.com/fichas/en/peca-ferrolho.md): slide to open. The bolt slides along the track with the resistance of iron; at the end, the door opens onto the scene.
+- [Pilha](https://studio.enriquefernandes.com/fichas/en/peca-pilha.md): stacking work cards. Each project covers the previous one, which steps back, darkens and leaves its spine showing.
+- [Cola](https://studio.enriquefernandes.com/fichas/en/peca-cola.md): footer with stickers. The name writes itself and stickers slap onto the page one by one; you can peel them and place them elsewhere.
+- [Rodízio](https://studio.enriquefernandes.com/fichas/en/peca-rodizio.md): oval belt of plates. Plates go around the oval table; the one you look at stops and rises, and a click adds it to the bill.
+- [Fumaça](https://studio.enriquefernandes.com/fichas/en/peca-fumaca.md): smoke of letters. The steam from the cup is made of letters and signs; the cursor opens a hole and scrambles the nearby ones.
+- [Serra](https://studio.enriquefernandes.com/fichas/en/peca-serra.md): contour lines. The whole map is made of contour lines and the cursor raises a hill wherever it goes.
+- [Cofre](https://studio.enriquefernandes.com/fichas/en/peca-cofre.md): wallet in live blocks. Each block has a different chart that moves with the chosen month: ring, calendar, line and bars.
+- [Tambor](https://studio.enriquefernandes.com/fichas/en/peca-tambor.md): 3d ring of works. The works form a ring seen from above that tips over, becomes a drum and spins with the scroll.
+
+## Videos
+
+- [Manivela](https://studio.enriquefernandes.com/fichas/en/filme-manivela.md): animation software. A crank sets the screen in motion: a pixel creature, an arc of light, a timeline and formats.
+- [Sussurro](https://studio.enriquefernandes.com/fichas/en/filme-sussurro.md): voice dictation. Slow typing gives way to speech; the word turns into particles and the particles become the brand.
+- [Semente](https://studio.enriquefernandes.com/fichas/en/filme-semente.md): site builder. A typed request becomes a page, the page grows with each new request and ends up as a garden of sites.
+- [Vagalume](https://studio.enriquefernandes.com/fichas/en/filme-vagalume.md): note-taking assistant. A point of light tells the whole story: it erases words, bounces, becomes a cursor, becomes a lantern and returns to the jar.
+- [Largada](https://studio.enriquefernandes.com/fichas/en/filme-largada.md): race sign-up. A countdown, letters falling into place and a giant cursor showing the sign-up with the camera glued to it.
+- [Ateliê](https://studio.enriquefernandes.com/fichas/en/filme-atelie.md): image editor. The photo steps back and becomes a picture, the word gets handles, images enter the sentence and the process shows up as linked blocks.
+- [Cofrinho](https://studio.enriquefernandes.com/fichas/en/filme-cofrinho.md): savings app. A word with echoes, a price tag, a falling coin, a percentage, a pace and a padlock: each function in one short scene.
+- [Bagagem](https://studio.enriquefernandes.com/fichas/en/filme-bagagem.md): trip planner. A search turns into dozens of tabs, the tabs fit into a single suitcase and the suitcase becomes an itinerary on the phone.
+- [Planador](https://studio.enriquefernandes.com/fichas/en/filme-planador.md): tour of a website. A whole page lying on the ground and the camera flying from top to footer, stopping at each section.
+- [Cuco](https://studio.enriquefernandes.com/fichas/en/filme-cuco.md): household reminders. Color blinds, a pixel phone, questions on a wheel and a cuckoo that leaves its little house on time.

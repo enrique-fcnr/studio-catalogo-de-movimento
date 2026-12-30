@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Text that lights up</title>
+<!--efeito {"n":"Text that lights up","g":"Scroll","t":["texto-acende"],"a":"rola","q":"A manifesto or long sentence you want people to read to the end. One per page.","c":"Each letter goes from 16% to 100% opacity in a short stretch of the scroll; around 14 letters are in transition at once."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#0c0c0d;color:#f4f1ea}#t{max-width:22ch;font:700 clamp(28px,5.4vw,76px)/1.08 var(--sans);letter-spacing:-.03em}#t i{font-style:normal;opacity:.16}#t b{font-weight:inherit;white-space:nowrap}
+</style></head><body>
+<section id="s" style="height:320vh"><div class="palco"><p id="t">When a sentence lights up at the pace of the scroll, people read in their own time. And they reach the end.</p></div></section>
+<script>
+// shared helpers
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// cena(el,fn): fn gets 0 to 1 while the tall section crosses the screen, with a slight lag that keeps scrolling smooth
+function cena(el,fn){let s=-1;addEventListener('resize',()=>s=-1);(function f(){const r=el.getBoundingClientRect(),alvo=lim(-r.top/Math.max(1,r.height-innerHeight));let n=s<0||calmo?alvo:s+(alvo-s)*.14;if(Math.abs(alvo-n)<.0004)n=alvo;if(n!==s){s=n;fn(s)}requestAnimationFrame(f)})()}
+
+const t=$('#t'),frase=t.textContent;
+t.innerHTML=`<span class="so-leitor">${frase}</span>`+frase.split(' ').map(p=>`<b aria-hidden="true">${[...p].map(l=>`<i>${l}</i>`).join('')}</b>`).join(' ');
+const letras=$$('i',t),janela=14;
+cena($('#s'),p=>{const x=faixa(p,.05,.9)*(letras.length+janela);letras.forEach((l,i)=>l.style.opacity=calmo?1:mix(.16,1,lim((x-i)/janela)))});
+</script>
+</body></html>

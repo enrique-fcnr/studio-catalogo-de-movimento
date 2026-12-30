@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pregão: charts on one axis</title>
+<meta name="description" content="Three panels share the same timeline and one cursor reads all of them; changing the period redraws the lines.">
+<!--modelo {"g":"mexe","nome":"Pregão","area":"charts on one axis","tipo":"component","ideia":"Three panels share the same timeline and one cursor reads all of them; changing the period redraws the lines.","cores":{"fundo":"#0e1a14","texto":"#e8f5ec","marca":"#5fe08a","detalhe":"#ff8a5c","superficie":"#1e2a24"},"letra":"Host Grotesk 500","efeitos":["33"]}-->
+<link rel="alternate" hreflang="pt-BR" href="../peca-pregao.html">
+<link rel="stylesheet" href="../base/base.css">
+<style>
+:root{--f:#0e1a14;--t:#e8f5ec;--m:#5fe08a;--s:#1e2a24;--l:#3a463f;--ts:#e8f5ec;--sm:#0e1a14;--mt:#5fe08a;--mm:#52c177;--a:#ff8a5c;--dis:Host,"Segoe UI",system-ui,sans-serif;--peso:500;--larg:100%;--caixa:none;--esp:-.045em;--alt:1;--esc:0.92;--esc3:1;--corpo:Host,"Segoe UI",system-ui,sans-serif;--r:14px;--rb:99px}
+/* Pregão */
+.pr{width:min(1080px,100%);display:grid;gap:12px}.pr .c{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}.pr .c b{font-size:40px;letter-spacing:-.04em}.pr .c div{margin-left:auto;display:flex;gap:6px}.pr .c button{min-height:44px;padding:0 16px;border-radius:30px;font-weight:600}.pr .c [aria-pressed=true]{background:var(--m);color:#0b1a10}.pr canvas{width:100%;height:min(62vh,480px);cursor:crosshair;touch-action:pan-y}
+</style></head><body id="topo">
+<!-- 1. Pregão (effect 33) -->
+<main id="s1" class="pc"><div class="pr"><div class="c"><h1 style="font-size:26px">Coffee, bag</h1><b></b><span class="s"></span><div><button aria-pressed="false">Week</button><button aria-pressed="true">Month</button><button aria-pressed="false">Year</button></div></div><canvas></canvas><p class="peq">Sample numbers.</p></div></main>
+<footer class="pe"><b>Pregão</b><span>Hover and change the period</span><span class="nota-fim">Made-up brand for design study. <a href="../peca-pregao.html" hreflang="pt-BR" lang="pt-BR">Português</a></span></footer>
+<script src="../base/base.js"></script>
+<script>
+// Pregão
+{const cv=$('.pr canvas'),b=$$('.pr button'),m=cursor(cv),N=80,g=s=>{let v=60,r=s*9301;return [...Array(N)].map((_,i)=>{r=(r*9301+49297)%233280;v+=(r/233280-.47)*(3+s*2)+Math.sin(i/9+s)*.6;v=Math.max(18,v);return v})},S=[1,2,3].map(g),Q=S.map(s=>s.map((v,i)=>14+Math.abs(v-(s[i-1]||v))*13+(i*29%17)));let k=1,A=S[1].slice(),B=Q[1].slice();b.forEach((e,i)=>e.onclick=()=>{k=i;b.forEach(z=>z.setAttribute('aria-pressed',z===e))});
+tela(cv,(c,w,h)=>{m.anda(.4);for(let i=0;i<N;i++){A[i]+=(S[k][i]-A[i])*(calmo?1:.1);B[i]+=(Q[k][i]-B[i])*(calmo?1:.1)}const mi=Math.min(...A),ma=Math.max(...A),X=i=>i/(N-1)*w,Y=v=>h*.54-(v-mi)/(ma-mi)*h*.5,i=m.al?Math.round(lim(m.ax/w)*(N-1)):N-1;c.clearRect(0,0,w,h);c.strokeStyle='#e8f5ec22';c.lineWidth=1;[.02,.28,.55,.6,.78,.83,.99].forEach(y=>{c.beginPath();c.moveTo(0,h*y);c.lineTo(w,h*y);c.stroke()});const up=A[i]>=A[0],q=up?'#5fe08a':'#ff8a5c',gr=c.createLinearGradient(0,0,0,h*.56);gr.addColorStop(0,q+'66');gr.addColorStop(1,q+'00');c.beginPath();A.forEach((v,j)=>j?c.lineTo(X(j),Y(v)):c.moveTo(0,Y(v)));c.strokeStyle=q;c.lineWidth=2.6;c.lineJoin='round';c.stroke();c.lineTo(w,h*.55);c.lineTo(0,h*.55);c.fillStyle=gr;c.fill();B.forEach((v,j)=>{c.fillStyle=j===i?'#fff':A[j]>=(A[j-1]||0)?'#5fe08a99':'#ff8a5c99';const z=Math.min(h*.18,v*1.6);c.fillRect(X(j)-w/N*.34,h*.78-z,w/N*.68,z)});c.beginPath();let f=50;for(let j=0;j<N;j++){f+=((A[j]-(A[j-1]||A[j]))*9+50-f)*.3;const y=h*.99-lim(f/100)*h*.16;j?c.lineTo(X(j),y):c.moveTo(0,y)}c.strokeStyle='#ffd27a';c.lineWidth=2;c.stroke();c.strokeStyle='#e8f5ec99';c.lineWidth=1;c.beginPath();c.moveTo(X(i),0);c.lineTo(X(i),h);c.stroke();c.fillStyle='#fff';c.beginPath();c.arc(X(i),Y(A[i]),6,0,7);c.fill();$('.pr .c b').textContent='R$ '+(A[i]*21).toFixed(0);const d=(A[i]/A[0]-1)*100,s=$('.pr .s');s.textContent=(d>=0?'+':'')+d.toFixed(1).replace('.','.')+'%';s.style.color=q})}
+</script>
+</body></html>

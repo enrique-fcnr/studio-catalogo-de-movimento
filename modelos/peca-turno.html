@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Turno: chave claro e escuro</title>
+<meta name="description" content="A chave é uma casinha: o sol dá a volta, a lua chega e a janela acende; a página muda junto.">
+<!--modelo {"g":"clica","nome":"Turno","area":"chave claro e escuro","tipo":"componente","ideia":"A chave é uma casinha: o sol dá a volta, a lua chega e a janela acende; a página muda junto.","cores":{"fundo":"#fdf6e6","texto":"#2a2438","marca":"#e8743b","detalhe":"#4c3fa8","superficie":"#ede6d9"},"letra":"DM Sans 900","efeitos":["34"]}-->
+<link rel="alternate" hreflang="en" href="en/peca-turno.html">
+<link rel="stylesheet" href="base/base.css">
+<style>
+:root{--f:#fdf6e6;--t:#2a2438;--m:#e8743b;--s:#ede6d9;--l:#d3ccc3;--ts:#2a2438;--sm:#2a2438;--mt:#9c543a;--mm:#c86433;--a:#4c3fa8;--dis:DM,"Segoe UI",system-ui,sans-serif;--peso:900;--larg:100%;--caixa:none;--esp:-.055em;--alt:0.94;--esc:0.96;--esc3:1.02;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:30px;--rb:99px}
+/* Turno */
+body{transition:background .8s,color .8s}.pc{transition:background .8s,color .8s}.noite,.noite .pc,.noite .pe{background:#171430;color:#efeaff}.tn{width:min(420px,84vw);aspect-ratio:2.2;border-radius:99px;position:relative;overflow:hidden;background:#9ad7f5;transition:background .9s;box-shadow:inset 0 6px 20px #0003}.noite .tn{background:#1d1a4e}.tn *{position:absolute}.tn .r{left:50%;top:128%;width:1px;height:1px;transition:rotate 1.1s cubic-bezier(.5,0,.2,1);rotate:-34deg}.noite .tn .r{rotate:146deg}.tn .so2,.tn .lu{width:74px;height:74px;border-radius:50%;left:-37px}.tn .so2{top:-210px;background:#ffd24a;box-shadow:0 0 0 14px #ffd24a44}.tn .lu{top:136px;background:#f5efd8;box-shadow:inset -14px -8px 0 #d6cdb0}.tn .mo{left:-6%;right:-6%;bottom:-34%;height:70%;border-radius:50%;background:#6fbf73;transition:background .9s}.noite .tn .mo{background:#2b3f6b}.tn .ca{right:24%;bottom:21%;width:70px;height:46px;background:#fff6e6;transition:background .9s}.noite .tn .ca{background:#7d79b8}.tn .ca::before{content:"";position:absolute;left:-10px;top:-32px;border:45px solid #0000;border-top:0;border-bottom:33px solid #e8743b}.tn .ja{left:25px;top:12px;width:21px;height:21px;background:#8fb7cc;transition:.4s .6s}.noite .tn .ja{background:#ffd76a;box-shadow:0 0 26px 8px #ffd76a99}.tn .es2{inset:0;opacity:0;transition:opacity .8s;background:radial-gradient(circle,#fff 1.500px,#0000 2px) 10px 8px/64px 46px,radial-gradient(circle,#fff 1px,#0000 1.500px) 40px 30px/52px 58px}.noite .tn .es2{opacity:.9}
+</style></head><body id="topo">
+<!-- 1. Turno (efeito 34) -->
+<main id="s1" class="pc"><h1 style="text-align:center">Boa tarde</h1><button class="tn" role="switch" aria-checked="false" aria-label="Modo escuro"><i class="es2"></i><i class="r"><i class="so2"></i><i class="lu"></i></i><i class="mo"></i><i class="ca"><i class="ja"></i></i></button><p class="gde">Aberto o dia inteiro. Só a luz muda.</p></main>
+<footer class="pe"><b>Turno</b><span>Vire o dia</span><span class="nota-fim">Marca inventada para estudo de design. <a href="en/peca-turno.html" hreflang="en" lang="en">English</a></span></footer>
+<script src="base/base.js"></script>
+<script>
+// Turno
+{const b=$('.tn'),h=$('h1');b.onclick=()=>{const n=document.body.classList.toggle('noite');b.setAttribute('aria-checked',n);h.textContent=n?'Boa noite':'Boa tarde'}}
+</script>
+</body></html>

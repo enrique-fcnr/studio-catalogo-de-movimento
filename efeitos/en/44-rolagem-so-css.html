@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scroll scene in CSS only</title>
+<!--efeito {"n":"Scroll scene in CSS only","g":"New on the web","t":["mascara-cresce","texto-acende","cena-presa"],"a":"rola","q":"Any simple pinned scene. It is the lightest way: it runs outside JavaScript, so it does not stutter when the page is busy.","c":"view-timeline ties the animation to the section's passage, and animation-range says at which stretch each piece moves. sibling-index() gives each word its delay without writing number by number. Without support or with reduced motion, the final state shows."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+body{background:#f4efe6;color:#17130e}
+.cena{height:360vh}.janela{position:absolute;inset:0;background:radial-gradient(circle at 68% 34%,#ffe7ad 0 7%,#0000 7.4%),radial-gradient(120% 70% at 20% 112%,#17352b 0 50%,#0000 50.3%),radial-gradient(110% 64% at 86% 108%,#2c6a4f 0 52%,#0000 52.3%),radial-gradient(130% 70% at 48% 104%,#6fae79 0 54%,#0000 54.3%),linear-gradient(#ef6a3a,#ffc37a 70%)}
+.frase{position:relative;max-width:15ch;color:#fff;font:700 clamp(34px,7vw,104px)/1 var(--sans);letter-spacing:-.045em;text-align:center}.frase span{display:inline-block}
+.fio{position:fixed;z-index:2;inset:0 0 auto;height:5px;background:#17130e;transform-origin:0 0}
+.fila{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:16vh 5vw 22vh}.fila p{aspect-ratio:.8;border-radius:22px;padding:22px;display:flex;align-items:end;color:#fff;font:600 clamp(18px,2.6vw,36px)/1.05 var(--sans);letter-spacing:-.03em;background:#ef6a3a}.fila p:nth-child(2){background:#2c6a4f}.fila p:nth-child(3){background:#17130e}
+@media(max-width:700px){.fila{grid-template-columns:1fr}.fila p{aspect-ratio:1.5}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+.cena{view-timeline:--cena block}
+.janela{animation:abre linear both;animation-timeline:--cena;animation-range:contain 0% contain 55%}
+.frase span{animation:sobe linear both;animation-timeline:--cena;animation-range:contain 55% contain 75%;animation-range:contain calc(48% + sibling-index()*4%) contain calc(60% + sibling-index()*4%)}
+.fio{animation:enche linear both;animation-timeline:scroll(root)}
+.fila p{animation:chega linear both;animation-timeline:view();animation-range:entry 0% entry 90%}.fila p:nth-child(2){animation-range:entry 12% entry 100%}.fila p:nth-child(3){animation-range:entry 24% cover 34%}
+}}
+@keyframes abre{from{clip-path:inset(36% 37% round 26px);transform:scale(1.25)}to{clip-path:inset(0 round 0);transform:none}}
+@keyframes sobe{from{opacity:0;transform:translateY(.7em) rotate(6deg)}}
+@keyframes enche{from{transform:scaleX(0)}}
+@keyframes chega{from{opacity:0;transform:translateY(40%) rotate(5deg) scale(.86)}}
+
+</style></head><body>
+<div class="fio"></div>
+<section class="cena"><div class="palco"><div class="janela"></div><h1 class="frase"><span>All</span> <span>this</span> <span>without</span> <span>a</span> <span>line</span> <span>of</span> <span>JavaScript.</span></h1></div></section>
+<section class="fila"><p>Light on phones</p><p>Always smooth</p><p>Easy to maintain</p></section>
+</body></html>

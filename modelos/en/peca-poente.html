@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poente: footer with reflection</title>
+<meta name="description" content="The name in warm metal rests on the horizon and its reflection ripples in the water.">
+<!--modelo {"g":"mexe","nome":"Poente","area":"footer with reflection","tipo":"component","ideia":"The name in warm metal rests on the horizon and its reflection ripples in the water.","cores":{"fundo":"#1a1230","texto":"#fff1df","marca":"#ff8a4c","detalhe":"#ffd08a","superficie":"#2b233d"},"letra":"Archivo wide, weight 800","efeitos":["16","40"]}-->
+<link rel="alternate" hreflang="pt-BR" href="../peca-poente.html">
+<link rel="stylesheet" href="../base/base.css">
+<style>
+:root{--f:#1a1230;--t:#fff1df;--m:#ff8a4c;--s:#2b233d;--l:#483f53;--ts:#fff1df;--sm:#1a1230;--mt:#ff8a4c;--mm:#db7741;--a:#ffd08a;--dis:Archivo,"Arial Narrow",Arial,sans-serif;--peso:800;--larg:125%;--caixa:none;--esp:-.045em;--alt:0.98;--esc:0.76;--esc3:0.9;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:20px;--rb:99px}
+/* Poente */
+.pc:has(.pn){padding:0;background:linear-gradient(#27184a,#8d3f63 34%,#f08a55 49.6%,#3a2147 50%,#150e29)}.pn{position:absolute;inset:0;overflow:hidden}.pn .s{position:absolute;left:var(--x,62%);top:50%;width:26vmin;height:26vmin;border-radius:50%;background:radial-gradient(#fff3cf,#ffc46b 60%,#ff9a55);translate:-50% -50%;clip-path:inset(-40% -40% 50%);box-shadow:0 0 90px #ffb46688}.pn .n{position:absolute;inset:auto 0 50%;text-align:center;font:900 19vw/.74 var(--dis);font-stretch:112%;letter-spacing:-.05em;background:linear-gradient(100deg,#7a3a2c,#ffe9c6 calc(var(--x,62%) - 16%),#fff calc(var(--x,62%)),#ffb06a calc(var(--x,62%) + 9%),#8e3f3a);-webkit-background-clip:text;background-clip:text;color:transparent}.pn .a{position:absolute;inset:50% 0 0;filter:url(#pnf);opacity:.62}.pn .a .n{inset:0 0 auto;transform:scaleY(-.72);transform-origin:50% 0;top:.0em;translate:0 .53em}.pn .a::after{content:"";position:absolute;inset:0;background:linear-gradient(#1a123000 10%,#150e29 78%)}
+</style></head><body id="topo">
+<!-- 1. Poente (effect 16, 40) -->
+<main id="s1" class="pc"><div class="pn"><div class="s"></div><h1 class="n">Poente</h1><div class="a" aria-hidden="true"><div class="n">Poente</div></div><svg width="0" height="0"><filter id="pnf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .09" numOctaves="2" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter></svg></div></main>
+<footer class="pe"><b>Poente</b><span>Move the light</span><span class="nota-fim">Made-up brand for design study. <a href="../peca-poente.html" hreflang="pt-BR" lang="pt-BR">Português</a></span></footer>
+<script src="../base/base.js"></script>
+<script>
+// Poente
+{const e=$('.pn'),m=cursor(e),f=$('#pnf feTurbulence'),d=$('#pnf feDisplacementMap');let u=0;laco(e,t=>{m.anda(.06);e.style.setProperty('--x',(m.on>.02?mix(62,m.x/e.clientWidth*100,m.on):62+Math.sin(t/2600)*14)+'%');if(!calmo&&t-u>50){u=t;d.setAttribute('scale',30+Math.sin(t/700)*12);f.setAttribute('baseFrequency','.006 '+(.09+Math.sin(t/1900)*.012).toFixed(4))}})}
+</script>
+</body></html>

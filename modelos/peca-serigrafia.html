@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Serigrafia: nome em duas tintas</title>
+<meta name="description" content="O nome é impresso em pontos de duas cores fora de registro; o cursor afasta os pontos e o clique solta uma onda.">
+<!--modelo {"g":"mexe","nome":"Serigrafia","area":"nome em duas tintas","tipo":"componente","ideia":"O nome é impresso em pontos de duas cores fora de registro; o cursor afasta os pontos e o clique solta uma onda.","cores":{"fundo":"#f6eedd","texto":"#1a1a1a","marca":"#ff4f8b","detalhe":"#19a7a0","superficie":"#e6dece"},"letra":"Archivo condensada, peso 900, caixa-alta","efeitos":["37"]}-->
+<link rel="alternate" hreflang="en" href="en/peca-serigrafia.html">
+<link rel="stylesheet" href="base/base.css">
+<style>
+:root{--f:#f6eedd;--t:#1a1a1a;--m:#ff4f8b;--s:#e6dece;--l:#cac4b6;--ts:#1a1a1a;--sm:#1a1a1a;--mt:#ba3f69;--mm:#db4478;--a:#19a7a0;--dis:Archivo,"Arial Narrow",Arial,sans-serif;--peso:900;--larg:62%;--caixa:uppercase;--esp:-.012em;--alt:0.9;--esc:1.26;--esc3:1.16;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:0px;--rb:0px}
+/* Serigrafia */
+.sg{width:100%;height:calc(100svh - 58px);position:absolute;inset:0;mix-blend-mode:multiply;touch-action:pan-y}
+</style></head><body id="topo">
+<!-- 1. Serigrafia (efeito 37) -->
+<main id="s1" class="pc"><h1 class="so-leitor">Domingo</h1><canvas class="sg" aria-hidden="true"></canvas></main>
+<footer class="pe"><b>Serigrafia</b><span>Mova e clique</span><span class="nota-fim">Marca inventada para estudo de design. <a href="en/peca-serigrafia.html" hreflang="en" lang="en">English</a></span></footer>
+<script src="base/base.js"></script>
+<script>
+// Serigrafia
+{const cv=$('.sg'),T='DOMINGO',m=cursor(cv),O=[];let P=[],lw=0,lh=0;const faz=(w,h)=>{lw=w;lh=h;const s=Math.max(6,w/150),W=Math.floor(w/s),H=Math.floor(h/s),b=document.createElement('canvas');b.width=W*4;b.height=H*4;const c=b.getContext('2d',{willReadFrequently:true});c.font='900 100px Archivo';if('fontStretch' in c)c.fontStretch='extra-condensed';const l=c.measureText(T).width,z=Math.min(W*4*.94/l*100,H*4*1.02);c.font='900 '+z+'px Archivo';if('fontStretch' in c)c.fontStretch='extra-condensed';const l2=c.measureText(T).width;if(l2>W*4*.94)c.font='900 '+z*W*4*.94/l2+'px Archivo';c.textAlign='center';c.textBaseline='middle';c.fillText(T,W*2,H*2.1);const d=c.getImageData(0,0,W*4,H*4).data;P=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){let a=0;for(let j=0;j<4;j++)for(let i=0;i<4;i++)a+=d[((y*4+j)*W*4+x*4+i)*4+3];a/=4080;if(a>.05)P.push({x:(x+.5)*s,y:(y+.5)*s,r:Math.sqrt(a)*s*.56,dx:0,dy:0})}};document.fonts.load('900 100px Archivo').then(()=>lw=0);cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();O.push([e.clientX-r.left,e.clientY-r.top,performance.now()])});
+tela(cv,(c,w,h,t)=>{if(lw!==w||lh!==h)faz(w,h);m.anda();c.clearRect(0,0,w,h);const n=performance.now(),R=Math.min(w,h)*.3;while(O.length&&n-O[0][2]>1800)O.shift();const reg=5+Math.sin(t*.8)*3+m.on*7;P.forEach(p=>{let dx=0,dy=0;const x=p.x-m.x,y=p.y-m.y,d=Math.hypot(x,y)||1,k=Math.max(0,1-d/R)**2*m.on*46;dx+=x/d*k;dy+=y/d*k;O.forEach(o=>{const a=p.x-o[0],b=p.y-o[1],q=Math.hypot(a,b)||1,f=(n-o[2])*.75,g=Math.exp(-((q-f)**2)/1800)*26*(1-f/1350);if(g>0){dx+=a/q*g;dy+=b/q*g}});p.dx+=(dx-p.dx)*.2;p.dy+=(dy-p.dy)*.2});c.globalCompositeOperation='multiply';[['#ff4f8b',1],['#19a7a0',-1]].forEach(([q,s])=>{c.fillStyle=q;c.beginPath();P.forEach(p=>{const X=p.x+p.dx*(s>0?1:.45)+reg*s,Y=p.y+p.dy*(s>0?1:.45)+reg*.5*s;c.moveTo(X+p.r,Y);c.arc(X,Y,p.r,0,7)});c.fill()});c.globalCompositeOperation='source-over'})}
+</script>
+</body></html>

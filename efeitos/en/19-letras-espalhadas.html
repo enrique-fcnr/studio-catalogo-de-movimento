@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scattered letters that come together</title>
+<!--efeito {"n":"Scattered letters that come together","g":"Text","t":["letras-afastam","letra-a-letra"],"a":"rola","q":"A section title for a brand with attitude. One short word.","c":"Each letter has its own starting position and rotation and returns to place with the scroll, at slightly different times."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#fff;color:#0a0a0a}h2{font:900 clamp(48px,14.5vw,230px)/1 var(--pesada);letter-spacing:-.05em;display:flex}h2 span{display:block;will-change:transform}h2 span:nth-child(3n+1){color:#ff3b1f}
+</style></head><body>
+<section id="s" style="height:300vh"><div class="palco"><h2 aria-label="THUNDER"></h2></div></section>
+<script>
+// shared helpers
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// cena(el,fn): fn gets 0 to 1 while the tall section crosses the screen, with a slight lag that keeps scrolling smooth
+function cena(el,fn){let s=-1;addEventListener('resize',()=>s=-1);(function f(){const r=el.getBoundingClientRect(),alvo=lim(-r.top/Math.max(1,r.height-innerHeight));let n=s<0||calmo?alvo:s+(alvo-s)*.14;if(Math.abs(alvo-n)<.0004)n=alvo;if(n!==s){s=n;fn(s)}requestAnimationFrame(f)})()}
+
+const h=$('h2');h.innerHTML=[...'THUNDER'].map(l=>`<span aria-hidden="true">${l}</span>`).join('');
+const L=$$('span',h).map((e,i)=>({e,x:Math.sin(i*2.7+1)*34,y:Math.cos(i*1.9)*44,r:Math.sin(i*4.1)*160}));
+cena($('#s'),p=>L.forEach((l,i)=>{const k=calmo?1:suave(faixa(p,.04+i*.03,.6+i*.03)),d=1-k;l.e.style.transform=`translate(${l.x*d}vw,${l.y*d}vh) rotate(${l.r*d}deg)`}));
+</script>
+</body></html>

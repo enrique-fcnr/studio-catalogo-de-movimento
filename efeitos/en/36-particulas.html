@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Particles that become shapes</title>
+<!--efeito {"n":"Particles that become shapes","g":"Canvas and WebGL","t":["particulas-morph"],"a":"rola","q":"Technology, health, AI: an abstract idea that needs a body. One use per site.","c":"The dots come from reading the pixels of each shape. The scroll blends the current shape with the next, with a detour midway, and the cursor pushes them."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#07080c;color:#fff}canvas{position:absolute;inset:0;width:100%;height:100%}p{position:absolute;bottom:8vh;font:500 clamp(18px,2.4vw,30px) var(--sans);letter-spacing:-.02em}
+</style></head><body>
+<section id="s" style="height:440vh"><div class="palco"><canvas></canvas><p></p></div></section>
+<script>
+// shared helpers
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// cena(el,fn): fn gets 0 to 1 while the tall section crosses the screen, with a slight lag that keeps scrolling smooth
+function cena(el,fn){let s=-1;addEventListener('resize',()=>s=-1);(function f(){const r=el.getBoundingClientRect(),alvo=lim(-r.top/Math.max(1,r.height-innerHeight));let n=s<0||calmo?alvo:s+(alvo-s)*.14;if(Math.abs(alvo-n)<.0004)n=alvo;if(n!==s){s=n;fn(s)}requestAnimationFrame(f)})()}
+
+const N=innerWidth<700?2600:6500,c=$('canvas'),g=c.getContext('2d'),R=420;
+// each shape is any drawing on a 420x420 frame; replace it with yours (text, icon, cut-out photo)
+const formas=[q=>{q.font='900 200px "Arial Black",Impact,sans-serif';q.fillText('OI',210,215)},q=>{q.beginPath();for(let a=0;a<6.3;a+=.05){const k=9.2;q.lineTo(210+16*Math.sin(a)**3*k,200-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*k)}q.fill()},q=>{for(let i=0;i<9;i++)q.fillRect(50+i*36,330-i*i*2.6-30,26,i*i*2.6+50)},q=>{q.beginPath();q.arc(210,210,150,0,Math.PI*2);q.arc(210,210,96,Math.PI*2,0,true);q.fill();q.beginPath();q.arc(210,210,40,0,7);q.fill()}],nomes=['One word','becomes care','becomes results','becomes focus'];
+const pontos=formas.map(f=>{const m=document.createElement('canvas');m.width=m.height=R;const q=m.getContext('2d',{willReadFrequently:true});q.textAlign='center';q.textBaseline='middle';f(q);const d=q.getImageData(0,0,R,R).data,l=[];for(let i=3;i<d.length;i+=4)if(d[i]>128)l.push(i>>2);return Array.from({length:N},(_,i)=>{const k=l[(i*7919+(Math.random()*l.length|0))%l.length];return[(k%R)/R-.5,(k/R|0)/R-.5]})});
+const S=Array.from({length:N},()=>({a:Math.random()*6.28,r:Math.random(),x:0,y:0}));let P=0,mx=-1e4,my=0;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});cena($('#s'),p=>P=p);
+function tela(){c.width=innerWidth;c.height=innerHeight}tela();addEventListener('resize',tela);
+(function f(t){const W=c.width,H=c.height,T=Math.min(W,H)*.82,u=P*(formas.length-1),i=Math.min(formas.length-2,u|0),k=u-i;g.clearRect(0,0,W,H);const A=pontos[i],B=pontos[i+1];$('p').textContent=nomes[Math.round(u)];
+for(let n=0;n<N;n++){const s=S[n],e=suave(lim((k-.18-s.r*.24)/.4)),o=Math.sin(e*Math.PI)*.3*(calmo?0:1),x=W/2+(mix(A[n][0],B[n][0],e)+Math.cos(s.a+e*3)*o*s.r)*T+(calmo?0:Math.sin(t/900+s.a)*1.6),y=H/2+(mix(A[n][1],B[n][1],e)+Math.sin(s.a+e*3)*o*s.r)*T,dx=x+s.x-mx,dy=y+s.y-my,d=dx*dx+dy*dy;if(d<12000){const q=(1-d/12000)*9/Math.sqrt(d+1);s.x+=dx*q;s.y+=dy*q}s.x*=.9;s.y*=.9;g.fillStyle=n%9?'#cfe0ff':'#ff8a4c';g.globalAlpha=.6+s.r*.4;g.fillRect(x+s.x,y+s.y,2.2,2.2)}requestAnimationFrame(f)})(0);
+</script>
+</body></html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entrada: tela de acesso</title>
+<meta name="description" content="Metade formulário, metade lugar: a cena troca com cada frase de quem já usa.">
+<!--modelo {"g":"clica","nome":"Entrada","area":"tela de acesso","tipo":"componente","ideia":"Metade formulário, metade lugar: a cena troca com cada frase de quem já usa.","cores":{"fundo":"#fffaf2","texto":"#25201a","marca":"#25201a","detalhe":"#c4512d","superficie":"#efeae2"},"letra":"EB Garamond 700","efeitos":["17"]}-->
+<link rel="alternate" hreflang="en" href="en/peca-entrada.html">
+<link rel="stylesheet" href="base/base.css">
+<style>
+:root{--f:#fffaf2;--t:#25201a;--m:#25201a;--s:#efeae2;--l:#d3cec7;--ts:#25201a;--sm:#fffaf2;--mt:#25201a;--mm:#201c16;--a:#c4512d;--dis:Garamond,Georgia,serif;--peso:700;--larg:100%;--caixa:none;--esp:-.035em;--alt:0.94;--esc:1.1;--esc3:1.14;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:22px;--rb:99px}
+/* Entrada */
+.pc:has(.et2){padding:14px;place-items:stretch}.et2{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;min-height:calc(100svh - 86px);width:100%}.et2 form{display:grid;align-content:center;gap:16px;width:min(380px,100%);margin:auto;padding:20px 0}.et2 label{display:grid;gap:6px;font-weight:650;font-size:15px}.et2 input{min-height:54px;border:2px solid #25201a2b;border-radius:14px;background:#fff;padding:0 16px;font-size:17px}.et2 .f{position:relative;border-radius:var(--r);overflow:hidden;min-height:300px}.et2 .f>div{position:absolute;inset:0;opacity:0;transition:opacity 1s}.et2 .f>.on{opacity:1}.et2 .f .cena{transition:transform 7s linear}.et2 .f>.on .cena{transform:scale(1.12)}.et2 blockquote{position:absolute;left:20px;right:20px;bottom:20px;padding:22px;border-radius:18px;background:#1a140ea8;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;font:700 clamp(21px,2vw,29px)/1.2 var(--dis)}.et2 blockquote small{display:block;font:500 15px var(--corpo);margin-top:10px}@media(max-width:860px){.et2{grid-template-columns:1fr}.et2 .f{order:-1;min-height:270px}}
+</style></head><body id="topo">
+<!-- 1. Entrada (efeito 17) -->
+<main id="s1" class="pc"><div class="et2"><form><h1 style="font-size:clamp(40px,4.4vw,62px)">Sua cadeira<br>está guardada</h1><label>E-mail<input type="email" autocomplete="off" placeholder="voce@exemplo.com"></label><label>Código do clube<input autocomplete="off" placeholder="0000"></label><button class="bt" type="submit" data-ok="Bem-vindo de volta">Entrar</button><button class="bt vaz" type="button">Pedir um código</button></form><div class="f"><div class="on"><img class="cena" src="arte/sala-tarde.svg" alt="" draggable="false"><blockquote>Leio um livro por mês e discuto quatro.<small>Ofélia, Ouro Preto</small></blockquote></div><div class=""><img class="cena" src="arte/biblioteca-tarde.svg" alt="" draggable="false"><blockquote>Entrei pela lista e fiquei pelas pessoas.<small>Davi, Niterói</small></blockquote></div><div class=""><img class="cena" src="arte/cafe-tarde.svg" alt="" draggable="false"><blockquote>O encontro acaba quando o café fecha.<small>Marta, Pelotas</small></blockquote></div></div></div></main>
+<footer class="pe"><b>Entrada</b><span>Demonstração, nada é enviado</span><span class="nota-fim">Marca inventada para estudo de design. <a href="en/peca-entrada.html" hreflang="en" lang="en">English</a></span></footer>
+<script src="base/base.js"></script>
+<script>
+// Entrada
+{const d=$$('.et2 .f>div');let i=0;if(!calmo)setInterval(()=>{if(document.hidden)return;i=(i+1)%d.length;d.forEach((e,j)=>e.classList.toggle('on',i===j))},4600)}
+</script>
+</body></html>

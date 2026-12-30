@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brisa: fundo de linhas</title>
+<meta name="description" content="Fios de luz ondulam e cedem ao cursor como cortina com janela aberta.">
+<!--modelo {"g":"mexe","nome":"Brisa","area":"fundo de linhas","tipo":"componente","ideia":"Fios de luz ondulam e cedem ao cursor como cortina com janela aberta.","cores":{"fundo":"#0a1a2f","texto":"#eaf4ff","marca":"#5cc8ff","detalhe":"#ffd27a","superficie":"#1b2a3f"},"letra":"Archivo fina, peso 280","efeitos":["39"]}-->
+<link rel="alternate" hreflang="en" href="en/peca-brisa.html">
+<link rel="stylesheet" href="base/base.css">
+<style>
+:root{--f:#0a1a2f;--t:#eaf4ff;--m:#5cc8ff;--s:#1b2a3f;--l:#374659;--ts:#eaf4ff;--sm:#0a1a2f;--mt:#5cc8ff;--mm:#4facdb;--a:#ffd27a;--dis:Archivo,"Arial Narrow",Arial,sans-serif;--peso:280;--larg:108%;--caixa:none;--esp:-.045em;--alt:1;--esc:0.94;--esc3:1;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:20px;--rb:99px}
+/* Brisa */
+.br{text-align:center;display:grid;gap:18px;justify-items:center}
+</style></head><body id="topo">
+<!-- 1. Brisa (efeito 39) -->
+<main id="s1" class="pc"><canvas class="tudo"></canvas><div class="br"><h1>Deixe a janela<br>aberta</h1><p class="gde">Ventiladores que não fazem barulho.</p></div></main>
+<footer class="pe"><b>Brisa</b><span>Atravesse os fios</span><span class="nota-fim">Marca inventada para estudo de design. <a href="en/peca-brisa.html" hreflang="en" lang="en">English</a></span></footer>
+<script src="base/base.js"></script>
+<script>
+// Brisa
+{const cv=$('.pc canvas'),m=cursor($('.pc')),N=34,D=[...Array(N)].map(()=>new Float32Array(61));tela(cv,(c,w,h,t)=>{m.anda(.2);c.clearRect(0,0,w,h);const g=c.createLinearGradient(0,0,w,0);g.addColorStop(0,'#5cc8ff00');g.addColorStop(.3,'#5cc8ff');g.addColorStop(.72,'#ffd27a');g.addColorStop(1,'#ffd27a00');c.strokeStyle=g;for(let k=0;k<N;k++){const u=k/N;c.globalAlpha=.1+.5*Math.sin(u*Math.PI)**2;c.lineWidth=.8+u;c.beginPath();for(let i=0;i<=60;i++){const x=i/60*w,b=h*(.72+(u-.5)*.34)+Math.sin(i*.09+t*.7+k*.11)*h*.07*(1+u)+Math.sin(i*.21-t*.5+k*.2)*h*.02,dx=x-m.x,dy=b-m.y,q=Math.exp(-(dx*dx+dy*dy)/(h*h*.028))*m.on;D[k][i]+=(Math.sign(dy||1)*q*h*.15-D[k][i])*.12;const y=b+D[k][i];i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}c.globalAlpha=1})}
+</script>
+</body></html>

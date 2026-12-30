@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fagulha: button with a thread of light</title>
+<meta name="description" content="A spark runs along the border; on click the button sinks and throws sparks from the point you touched.">
+<!--modelo {"g":"clica","nome":"Fagulha","area":"button with a thread of light","tipo":"component","ideia":"A spark runs along the border; on click the button sinks and throws sparks from the point you touched.","cores":{"fundo":"#101820","texto":"#f5f7fa","marca":"#ff7a1a","detalhe":"#ffd166","superficie":"#212930"},"letra":"Host Grotesk 500","efeitos":["27"]}-->
+<link rel="alternate" hreflang="pt-BR" href="../peca-fagulha.html">
+<link rel="stylesheet" href="../base/base.css">
+<style>
+:root{--f:#101820;--t:#f5f7fa;--m:#ff7a1a;--s:#212930;--l:#3e454c;--ts:#f5f7fa;--sm:#101820;--mt:#ff7a1a;--mm:#db6916;--a:#ffd166;--dis:Host,"Segoe UI",system-ui,sans-serif;--peso:500;--larg:100%;--caixa:none;--esp:-.045em;--alt:1;--esc:0.92;--esc3:1;--corpo:Host,"Segoe UI",system-ui,sans-serif;--r:99px;--rb:99px}
+/* Fagulha */
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}.fa{position:relative;min-height:84px;padding:0 54px;border-radius:99px;font-size:24px;font-weight:600;background:linear-gradient(#1a2632,#1a2632) padding-box,conic-gradient(from var(--a),#2c3a48 0 70%,#ff7a1a 88%,#fff3c9 97%,#2c3a48) border-box;border:3px solid #0000;animation:fa 2.8s linear infinite;transition:scale .12s}@keyframes fa{to{--a:360deg}}.fa:hover{animation-duration:1.1s}.fa:active{scale:.94}
+</style></head><body id="topo">
+<!-- 1. Fagulha (effect 27) -->
+<main id="s1" class="pc"><canvas class="tudo" style="z-index:3;pointer-events:none"></canvas><h1 style="text-align:center">Light the oven<br>from afar</h1><button class="fa">Light it now</button></main>
+<footer class="pe"><b>Fagulha</b><span>Click the button</span><span class="nota-fim">Made-up brand for design study. <a href="../peca-fagulha.html" hreflang="pt-BR" lang="pt-BR">Português</a></span></footer>
+<script src="../base/base.js"></script>
+<script>
+// Fagulha
+{let P=[];tela($('.pc canvas'),(c,w,h)=>{c.clearRect(0,0,w,h);P=P.filter(p=>(p.v-=.022)>0);c.lineCap='round';P.forEach(p=>{const ox=p.x,oy=p.y;p.vy+=.22;p.vx*=.97;p.x+=p.vx;p.y+=p.vy;c.globalAlpha=p.v;c.strokeStyle=p.v>.6?'#fff3c9':'#ff7a1a';c.lineWidth=1+p.v*2.4;c.beginPath();c.moveTo(ox,oy);c.lineTo(p.x+p.vx,p.y+p.vy);c.stroke()});c.globalAlpha=1});$('.fa').onclick=e=>{if(calmo)return;const q=$('.pc').getBoundingClientRect(),r=e.currentTarget.getBoundingClientRect(),x=(e.clientX||r.left+r.width/2)-q.left,y=(e.clientY||r.top+r.height/2)-q.top;for(let i=0;i<54;i++){const a=Math.random()*6.28,v=3+Math.random()*11;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,v:.6+Math.random()*.6})}}}
+</script>
+</body></html>

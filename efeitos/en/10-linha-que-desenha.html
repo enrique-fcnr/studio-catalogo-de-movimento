@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Line that draws itself and guides</title>
+<!--efeito {"n":"Line that draws itself and guides","g":"Scroll","t":["linha-desenha","mundo-continuo"],"a":"rola","q":"Process, route, story: a single line connects sections that feel loose today.","c":"stroke-dashoffset follows the scroll, with a dot at the tip found by getPointAtLength. The cards wake up when the dot passes."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#0d2b23;color:#eaf3e6}#m{position:relative;height:300vh}svg{position:absolute;inset:0;width:100%;height:100%}.c{position:absolute;width:min(34vw,360px);background:#143c31;padding:22px;border-radius:16px;opacity:.15;transform:translateY(30px);transition:.6s cubic-bezier(.2,.8,.2,1)}.c.on{opacity:1;transform:none}.c h3{font:600 clamp(20px,2.4vw,32px)/1.1 var(--sans);letter-spacing:-.02em}
+</style></head><body>
+<div id="m"><svg fill="none"><path id="o" stroke="#ffffff1c" stroke-width="3"/><path id="p" stroke="#ffb547" stroke-width="4"/></svg><b id="q" style="position:absolute;width:18px;height:18px;margin:-9px;border-radius:50%;background:#ffb547;box-shadow:0 0 0 8px #ffb54733,0 0 40px #ffb547"></b>
+<div class="c" style="left:34%;top:18%"><h3>Seed</h3>Choosing the lot and the month.</div><div class="c" style="left:28%;top:41%"><h3>Sprout</h3>Forty days of shade.</div><div class="c" style="left:36%;top:64%"><h3>Harvest</h3>By hand, early in the morning.</div><div class="c" style="left:30%;top:85%"><h3>Table</h3>On the plate the same day.</div></div>
+<script>
+// shared helpers
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const m=$('#m'),p=$('#p'),q=$('#q'),cs=$$('.c');let s=0,T=1;
+// the line is written in % of the box and rebuilt in pixels, so the dot always sits on the tip
+const L='M50 0C50 10 16 10 18 20.7S86 30 82 43.3S14 53.3 20 66.7S82 76.7 76 87.3S50 95 50 100';
+const mede=()=>{let i=0;const d=L.replace(/[\d.]+/g,n=>(n/100*(i++%2?m.clientHeight:m.clientWidth)).toFixed(1));p.setAttribute('d',d);$('#o').setAttribute('d',d);T=p.getTotalLength();p.style.strokeDasharray=T};mede();addEventListener('resize',mede);
+(function f(){const r=m.getBoundingClientRect(),alvo=lim((innerHeight*.55-r.top)/r.height);s=calmo?alvo:s+(alvo-s)*.12;
+ // finds the point of the line at this height
+ let a=0,b=1;for(let i=0;i<16;i++){const c=(a+b)/2;p.getPointAtLength(c*T).y/r.height<s?a=c:b=c}const pt=p.getPointAtLength(a*T);
+ p.style.strokeDashoffset=T*(1-a);q.style.left=pt.x+'px';q.style.top=pt.y+'px';cs.forEach(c=>c.classList.toggle('on',c.offsetTop<s*r.height+60));requestAnimationFrame(f)})();
+</script>
+</body></html>

@@ -1,0 +1,408 @@
+# Inglês dos efeitos 01 a 46. n nome, q quando usar, c como funciona; depois, português => inglês do que aparece no arquivo.
+#*
+// base comum => // shared helpers
+// cena(el,fn): fn recebe de 0 a 1 enquanto a seção alta passa pela tela, com um atraso leve que deixa a rolagem macia => // cena(el,fn): fn gets 0 to 1 while the tall section crosses the screen, with a slight lag that keeps scrolling smooth
+// foto(n): paisagem desenhada só para o exemplo. Troque por url("sua-foto.webp") => // foto(n): a landscape drawn just for this demo. Replace it with url("your-photo.webp")
+// aoVer(el,fn): chama uma vez quando o elemento entra na tela => // aoVer(el,fn): runs once when the element enters the screen
+#01
+n Text that lights up
+q A manifesto or long sentence you want people to read to the end. One per page.
+c Each letter goes from 16% to 100% opacity in a short stretch of the scroll; around 14 letters are in transition at once.
+Quando a frase acende no ritmo da rolagem, a pessoa lê no tempo dela. E chega até o fim. => When a sentence lights up at the pace of the scroll, people read in their own time. And they reach the end.
+#02
+n Scroll-driven video with chapters
+q Product, property, car, travel: when one continuous camera move tells the story by itself.
+c The scroll picks the frame from an image sequence drawn on canvas. The lines come and go at fixed stretches of the way.
+// Com vídeo de verdade: => // With real video:
+// depois: => // then:
+Chega-se de longe. => You arrive from afar.
+Primeiro capítulo: o lugar inteiro. => First chapter: the whole place.
+A casa aparece. => The house appears.
+Segundo capítulo: o assunto. => Second chapter: the subject.
+Entre pela porta. => Come in through the door.
+Terceiro capítulo: o detalhe. => Third chapter: the detail.
+#03
+n Window that grows to full screen
+q Going from the title to the scene without a cut: the little window becomes the page.
+c A rounded clip-path goes from small to zero margin while both halves of the title move apart and the image pulls back from 1.25 to 1.
+>Bom< => >Good<
+>dia< => >day<
+Agora você está dentro. => Now you are inside.
+#04
+n Through the letter
+q A short, heavy brand name. People enter the photo through the name.
+c A light layer with black text in mix-blend-mode screen lets the photo show only inside the letters. Scaling the layer from the middle of a letter moves the camera through it.
+// ponto da tela que fica parado enquanto cresce: tem de cair no meio de um traço da letra => // the screen point that stays still while it grows: it must land in the middle of a letter stroke
+#05
+n Hero that shrinks into a card
+q Linking the main photo to the catalog: the big image becomes one of the products.
+c The full photo shrinks to the exact size of the middle card, and the neighbors come in from the sides slightly late.
+Pedra, => Stone,
+prata e mão. => silver and hand.
+Três peças, uma bancada => Three pieces, one bench
+#06
+n Stacking cards
+q Work, services or steps: 3 to 6 blocks of equal weight.
+c position: sticky does the job. The script only shrinks the card left behind by 5% and darkens it, leaving a 12 px edge in sight.
+Trabalhos recentes => Recent work
+Mapa vivo para uma frota => A living map for a fleet
+Loja de esmaltes com cartela => A nail polish shop with swatches
+Escritório contado em maquete => An office told as a scale model
+Festival de um fim de semana => A one-weekend festival
+#07
+n Sideways scroll
+q Timeline, gallery or process with a clear order. On phones, switch to a finger swipe.
+c The section is as tall as the sideways distance, so 1 px of scroll moves 1 px across. The photos move a little slower than the panels.
+Um dia inteiro no ateliê => A full day at the bakery
+A massa descansa => The dough rests
+Primeira fornada => First batch
+Casa cheia => Full house
+Última mesa => Last table
+'6h' => '6 am'
+'9h' => '9 am'
+'12h' => '12 pm'
+'18h' => '6 pm'
+#08
+n Object that crosses the page
+q A single product, the hero of the page. It becomes the thread that ties the sections together.
+c The object stays fixed and each section holds a pose (position, size, rotation). Between one and the next, the poses blend. Here it is CSS 3D; with a .glb model it is the same math in three.js.
+uma pose por seção => one pose per section
+escala giroX giroY giroZ => scale rotX rotY rotZ
+Uma caixa só. => Just one box.
+Passa por tudo. => It crosses everything.
+Mostra cada lado. => Shows every side.
+E pousa no fim. => And lands at the end.
+'grão' => 'bean'
+'média' => 'medium'
+#09
+n Pinned scene with steps
+q Services or steps where text and image change together.
+c The section stays pinned. Progress is divided by the number of steps; the new photo rises over the old one with clip-path and the bar below fills up.
+'Conversa' => 'Talk'
+Uma hora para entender o problema antes de falar de solução. => One hour to understand the problem before talking about solutions.
+'Desenho' => 'Drawing'
+Três caminhos no papel, com preço e prazo ao lado de cada um. => Three options on paper, each with its price and deadline.
+'Obra' => 'Building'
+Uma visita por semana e uma foto por dia no seu celular. => One visit a week and one photo a day on your phone.
+'Chave' => 'Keys'
+Entrega com manual, garantia e o telefone de quem fez. => Handover with a manual, a warranty and the number of who built it.
+#10
+n Line that draws itself and guides
+q Process, route, story: a single line connects sections that feel loose today.
+c stroke-dashoffset follows the scroll, with a dot at the tip found by getPointAtLength. The cards wake up when the dot passes.
+// a linha é escrita em % da caixa e refeita em pixels, para o ponto cair sempre na ponta => // the line is written in % of the box and rebuilt in pixels, so the dot always sits on the tip
+// acha o ponto da linha que está nessa altura => // finds the point of the line at this height
+>Semente< => >Seed<
+Escolha do lote e do mês. => Choosing the lot and the month.
+>Broto< => >Sprout<
+Quarenta dias de sombra. => Forty days of shade.
+>Colheita< => >Harvest<
+À mão, de manhã cedo. => By hand, early in the morning.
+>Mesa< => >Table<
+No prato no mesmo dia. => On the plate the same day.
+#11
+n Product that opens into layers
+q Showing what the product (or the system) is made of.
+c CSS 3D layers move apart on the Z axis and the labels come in with a short line, one at a time. Works for a physical product and for software architecture too.
+Quatro camadas, nenhuma cola. => Four layers, zero glue.
+'Teclas' => 'Keycaps'
+PBT de 1,4 mm => 1.4 mm PBT
+'Contatos' => 'Switches'
+'Placa' => 'Plate'
+Troca a quente => Hot-swap
+'Base' => 'Base'
+Alumínio inteiro => Solid aluminum
+#12
+n Panel that rises from behind the hill
+q A software site that wants to feel calm: the interface comes out of the landscape.
+c Four layers at different speeds. The panel sits between the back hill and the front one and rises faster than both.
+O mês fechado => The month closed
+antes do café. => before coffee.
+Caixa de hoje => Cash today
+R$ 48.220 => $48,220
+#13
+n Photo tunnel
+q A large portfolio or archive: gives a sense of quantity before showing one by one.
+c The cards have different Z values and the scroll moves the camera. Those that pass the screen go back to the end. The fog comes from opacity by distance.
+Quarenta projetos, => Forty projects,
+uma sala. => one room.
+#14
+n Same scene behind everything
+q A strong image or video that deserves to come back several times on the page.
+c The background is fixed. Each section is a sheet with a hole: the hole's giant shadow paints the sheet around it. Works on iPhone, unlike background-attachment.
+Role devagar. => Scroll slowly.
+A cena não sai do lugar. => The scene stays put.
+Quem anda é a folha. => It is the sheet that moves.
+#15
+n Beam that transforms
+q Before and after, draft and final, rough and polished.
+c Two versions of the same image, one over the other. The top one is cut by clip-path at the position of a bright beam. It can be dragged too.
+>Pronto< => >Final<
+>Rascunho< => >Draft<
+#16
+n Footer with the giant name
+q Almost every site. It is the most repeated effect in this catalog: it closes the page like a poster.
+c The footer is pinned under the page and shows up when the last section rises. The name is measured and fitted to 100% of the width; the letters rise from behind a cut.
+// nome com g, j, p, q, y ou ç: dê padding-bottom:.2em ao #n, senão a perna da letra é cortada => // names with g, j, p, q or y: give #n padding-bottom:.2em, or the letter's leg gets cut
+Termine a página com o nome bem grande. Quem chegou até aqui merece um final. => End the page with the name really big. Whoever got this far deserves an ending.
+>Trabalhos< => >Work<
+>Serviços< => >Services<
+>Contato< => >Contact<
+#17
+n Text that comes out of blur
+q Titles on calm or luxury sites. Replaces the "slide up" everyone uses.
+c Each letter goes from 12 px of blur in the accent color to sharp in the text color in 0.5 s, 22 ms apart. Around 20 letters in transition at once.
+Cada peça sai da bancada => Every piece leaves the bench
+pronta para durar => ready to last
+uma vida. => a lifetime.
+#18
+n Name behind the product, with flavor switch
+q Drinks, food, fashion, cars: a product with variations.
+c Three layers: giant name, product, details. Each variation changes background, product color and name; the letters come in stretched from below, and the product does a short spin.
+'CAJU' => 'CASHEW'
+Caju, limão-cravo e uma pitada de sal. => Cashew fruit, mandarin lime and a pinch of salt.
+Erva torrada, capim-santo e gengibre. => Roasted mate, lemongrass and ginger.
+'UVA' => 'GRAPE'
+Uva bordô, hibisco e pimenta-rosa. => Dark grape, hibiscus and pink pepper.
+#19
+n Scattered letters that come together
+q A section title for a brand with attitude. One short word.
+c Each letter has its own starting position and rotation and returns to place with the scroll, at slightly different times.
+BARULHO => THUNDER
+#20
+n Scrambling flip board
+q Data, travel, technology: names, times and statuses that change.
+c Each position goes through random signs before stopping at the right letter, from left to right. The fixed font width avoids jitter.
+'LISBOA  ' => 'LISBON  '
+'EMBARQUE' => 'BOARDING'
+'ATRASADO' => 'DELAYED '
+'PREVISTO' => 'GATE 12 '
+'NO HORA ' => 'GATE 12 '
+#21
+n Rolling numbers
+q Results, a changing price, a count. Only with real numbers.
+c Each digit is a column from 0 to 9 that slides. The ones on the right take a little longer to stop, about 1 s in total.
+visitas por dia => visits a day
+para abrir => to open
+do tempo no ar => uptime
+1.284 => 1,284
+0,4 s => 0.4 s
+99,8% => 99.8%
+#22
+n Cursor that reveals the other version
+q A hero with a secret: draft and final, outside and inside, day and night.
+c The cursor paints a canvas mask that fades on its own. The second image only shows where the mask is. Bubbles of different sizes give the ink edge.
+>Passe< => >Move<
+o cursor. => the cursor.
+#23
+n Big list with a photo on the cursor
+q Many projects, services or cities: the list stays clean and the photo appears when it matters.
+c The row under the cursor fills with color and the previous ones drain slowly, leaving a trail of bands. The photo follows the cursor with a delay and turns with its speed.
+#24
+n Card that tilts and shines
+q Pass, membership card, premium product, achievement.
+c The tilt follows the cursor with a spring. The holographic foil is a repeating color-dodge gradient that moves with the angle, and the shadow goes the opposite way.
+Clube da Serra => Ridge Club
+Desde 2019, nº 0412 => Since 2019, no. 0412
+#25
+n Mascot that watches and covers its eyes
+q Login, sign-up, error page: a dull moment that gains charm.
+c The pupils point to the cursor, or to the text while you type. On the password field the hands go up. On error the body shakes; on success it jumps.
+>E-mail< => >Email<
+>Senha< => >Password<
+>Entrar< => >Sign in<
+#26
+n Bar that grows near the cursor
+q A fixed bottom menu with 4 to 8 destinations.
+c Each icon's size depends on its distance to the cursor along a smooth 150 px curve. The name pops up in a bubble. On touch, the bar stays still and the names become labels.
+'Início' => 'Home'
+'Obras' => 'Works'
+'Loja' => 'Shop'
+'Diário' => 'Journal'
+'Equipe' => 'Team'
+'Contato' => 'Contact'
+#27
+n Button that narrates the submission
+q Form, purchase, sign-up: the answer shows up in the button itself.
+c Four states in the same button: ready, waiting, success and error. The width changes by real measurement. Confetti only on success; on error it shakes and asks again.
+/* aqui entra o seu fetch */ => /* your fetch goes here */
+Uma receita por sexta. => One recipe every Friday.
+voce@exemplo.com => you@example.com
+'Quero receber' => 'Send me recipes'
+'Tente de novo' => 'Try again'
+✓ Combinado => ✓ All set
+#28
+n Drag to confirm
+q An action that cannot happen by accident: booking, paying, deleting.
+c The handle stretches and eats the label. Released before 85%, it springs back; past that, it snaps to the end and confirms. Enter and arrow keys do the same.
+Agendar conversa => Book a call
+Arraste ou aperte Enter para confirmar => Drag or press Enter to confirm
+✓ Marcado => ✓ Booked
+#29
+n Ruler with momentum
+q Choosing a continuous value: savings per month, size, term. Better than a number field.
+c The ruler runs under a still needle. When released, it keeps its momentum and snaps to the nearest mark. The real field is a hidden range, so keyboard and screen readers work.
+Quanto dá para guardar por mês? => How much can you save a month?
+Em um ano: => In a year:
+Valor por mês => Amount per month
+'R$ '+n.toLocaleString('pt-BR') => '$'+n.toLocaleString('en-US')
+#30
+n Photo strip that opens
+q 4 to 6 options with a photo: rooms, team, plans, destinations.
+c flex-grow with a transition: the chosen one grows, the others become slivers. The text comes in 0.15 s later. Works with cursor, touch and keyboard.
+Tenda na mata => Tent in the woods
+Refúgio no lago => Lake hideout
+Trilha guiada => Guided trail
+'Fogueira' => 'Campfire'
+Sauna na neve => Sauna in the snow
+#31
+n Fanned cards
+q A few visual options with a deck-of-cards mood: products, team, testimonials.
+c The cards turn around a point far below the screen. The one under the cursor rises and its neighbors make room according to distance.
+"Cartão ${i+1}" => "Card ${i+1}"
+#32
+n Draggable deck
+q Testimonials or photos on the phone: one at a time, with a finger.
+c The front card follows the finger and turns a little. Thrown far or fast, it goes around and slips behind the pile; the others move up one place.
+Fechei o mês num café. => I closed the month over a coffee.
+Cris, padaria => Cris, bakery
+Meu cliente achou que eu tinha equipe. => My client thought I had a team.
+Davi, estúdio => Davi, studio
+Parei de perder orçamento no e-mail. => I stopped losing quotes in my email.
+Rosa, marcenaria => Rosa, woodshop
+Uso no celular, entre uma aula e outra. => I use it on my phone, between classes.
+Teo, professor => Teo, teacher
+#33
+n Product interface at work
+q Software and digital services. Shows the use instead of explaining it.
+c Pieces of screen built in HTML, each with a short 4 to 6 s loop. They only run when in view. No screenshots.
+Caixa da semana => Cash this week
+Tarefas do dia => Today's tasks
+Conferir notas => Check invoices
+Pagar fornecedor => Pay supplier
+Enviar resumo => Send summary
+Cliente respondido => Customer answered
+Tem para hoje? => Any left for today?
+Tem sim, separei duas. => Yes, I saved you two.
+Fico com uma! => I'll take one!
+Peça do seu jeito => Ask it your way
+>R$ 0< => >$0<
+'R$ '+Math.round => '$'+Math.round
+toLocaleString('pt-BR') => toLocaleString('en-US')
+Quanto vendi em maio? => How much did I sell in May?
+Avise quem está em atraso => Remind everyone who is late
+Monte o pedido da semana => Build this week's order
+#34
+n Day and night with a landscape
+q A theme button people want to press.
+c The ball runs on a spring and swaps sun for moon, sky and stars change inside the button, and the page theme spreads in a circle from it with the View Transitions API.
+Um canto de leitura => A reading corner
+para o dia e a noite. => for day and night.
+Tema escuro => Dark theme
+#35
+n Marquees that feel the scroll
+q Clients, services or flavors, between two sections. Once per page.
+c Two bands move on their own in opposite directions. Scroll speed accelerates, reverses and tilts them a little. They stop under the cursor and for those who ask for less motion.
+Sites que andam => Sites that move
+Marca com voz => Brands with a voice
+Café por conta => Coffee on us
+#36
+n Particles that become shapes
+q Technology, health, AI: an abstract idea that needs a body. One use per site.
+c The dots come from reading the pixels of each shape. The scroll blends the current shape with the next, with a detour midway, and the cursor pushes them.
+// cada forma é um desenho qualquer num quadro de 420x420; troque pelo seu (texto, ícone, foto recortada) => // each shape is any drawing on a 420x420 frame; replace it with yours (text, icon, cut-out photo)
+Uma palavra => One word
+vira cuidado => becomes care
+vira resultado => becomes results
+vira foco => becomes focus
+#37
+n Name in halftone dots
+q Footer or opening for a studio, music, editorial.
+c The name is read on a grid; each cell becomes a dot sized by the ink there. Near the cursor the dots open and warm up in color; a click releases a wave.
+#38
+n Page change in squares
+q Going from the list to the product without a hard cut.
+c A grid covers the screen diagonally with some randomness, the page swaps unseen and the grid leaves. 0.35 s to cover, 0.35 s to open.
+'Verão' => 'Summer'
+'Serra' => 'Ridge'
+'Noite' => 'Night'
+#39
+n Living light with grain
+q A hero background when there is no photo. One warm color and one cool are enough.
+c A single-pass shader: noise bent by noise, three colors and grain on top, which prevents gradient banding. The cursor pulls the light. Runs at half resolution.
+Luz que => Light that
+respira. => breathes.
+#40
+n Word in liquid chrome
+q A music, fashion or technology brand. One short word.
+c The name becomes a blurred texture that acts as relief. The shader reads the slope, reflects light and dark bands that flow, and splits red and blue slightly at the edges.
+#41
+n Glass that bends the background
+q A button or bar over a photo or video. Few pieces per screen.
+c backdrop-filter with an SVG displacement filter: a color map says how much each point of the edge pulls the image. Only Chrome and Edge bend it; the others show plain frosted glass.
+// mapa: 128 = não mexe; perto da borda, vermelho puxa em x e verde puxa em y => // map: 128 = no change; near the edge, red pulls on x and green pulls on y
+Arraste o vidro por cima do texto => Drag the glass over the text
+#42
+n Dot globe
+q Reach, deliveries, clients in many places. Only if it is true.
+c About 5 thousand dots on a sphere, with continents approximated by ellipses. Dots at the back fade, routes are arcs leaving the surface. Drag to spin, with momentum.
+desenho aproximado dos continentes => rough drawing of the continents
+raio lat, raio lon => lat radius, lon radius
+Globo com rotas saindo de São Paulo => Globe with routes leaving São Paulo
+'Lisboa' => 'Lisbon'
+'Nova York' => 'New York'
+#43
+n Pieces that fall and pile up
+q A playful footer: skills, flavors, brand stickers.
+c Circle physics written by hand in 40 lines: gravity, collision and friction. Each piece can be grabbed and thrown. It stops when everything settles, to save battery.
+Pegue uma => Grab one
+e jogue. => and throw it.
+'Ideia' => 'Idea'
+'Marca' => 'Brand'
+'Foto' => 'Photo'
+'Vídeo' => 'Video'
+'Texto' => 'Text'
+'Café' => 'Coffee'
+'Som' => 'Sound'
+'Cor' => 'Color'
+'Luz' => 'Light'
+'Papel' => 'Paper'
+#44
+n Scroll scene in CSS only
+q Any simple pinned scene. It is the lightest way: it runs outside JavaScript, so it does not stutter when the page is busy.
+c view-timeline ties the animation to the section's passage, and animation-range says at which stretch each piece moves. sibling-index() gives each word its delay without writing number by number. Without support or with reduced motion, the final state shows.
+>Tudo< => >All<
+>isto< => >this<
+>sem< => >without<
+>uma< => >a<
+>linha< => >line<
+>de< => >of<
+Leve no celular => Light on phones
+Macio sempre => Always smooth
+Simples de manter => Easy to maintain
+#45
+n Photo that becomes the page
+q A list of work, products or properties that opens a detail. It links both screens and shows where the person came from.
+c View Transitions: the list photo and the detail photo get the same view-transition-name, and the browser animates one into the other. Between real pages, @view-transition { navigation: auto } on both is enough, with no JavaScript.
+Em site de várias páginas, sem JavaScript: ponha nas duas páginas => On a multi-page site, without JavaScript: put this on both pages
+e dê o mesmo view-transition-name à foto em cada uma => and give the photo the same view-transition-name on each
+// só a foto e o título em movimento têm nome; dois elementos com o mesmo nome cancelam a transição => // only the moving photo and title are named; two elements with the same name cancel the transition
+Casa da duna => Dune House
+Sítio Alvorada => Daybreak Farm
+Vale do Meio => Middle Valley
+Pouso Lilás => Lilac Lodge
+Mirante Sul => South Lookout
+Galpão 9 => Warehouse 9
+>Voltar< => >Back<
+#46
+n Living matter in 3D
+q The main scene of an immersive site with no ready model: technology, perfume, music, energy, AI. One per site.
+c three.js with WebGPU and TSL. The shape is a sphere deformed by noise on the graphics card; the scroll changes its agitation, color and camera distance, and the cursor moves the light. Where there is no WebGPU, three.js itself uses WebGL 2. It is the only effect here that loads a library.
+// em um projeto: npm i three, e estes imports viram import normal no topo => // in a project: npm i three, and these become normal imports at the top
+// ondas de seno cruzadas: parecem ruído e preparam bem mais rápido que mx_noise_float => // crossed sine waves: they look like noise and compile much faster than mx_noise_float
+// o verniz tem normal própria: sem a segunda atribuição ele reflete a esfera lisa e deixa um halo cinza => // clearcoat has its own normal: without the second assignment it reflects the smooth sphere and leaves a gray halo
+// prepara tudo antes de mostrar, sem travar a rolagem; até lá fica o brilho de fundo => // compiles everything before showing, without blocking the scroll; until then the background glow stays
+Começa quieto. => It starts quiet.
+Depois respira. => Then it breathes.
+Então toma tudo. => Then it takes over.
+Sem 3D, fica a imagem de fundo: => Without 3D, the background image stays:

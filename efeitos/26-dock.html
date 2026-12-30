@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Barra que cresce perto do cursor</title>
+<!--efeito {"n":"Barra que cresce perto do cursor","g":"Cursor","t":["dock","barra-fixa","hover-apaga-vizinhos"],"a":"mexe","q":"Menu fixo embaixo, com 4 a 8 destinos.","c":"O tamanho de cada ícone depende da distância até o cursor numa curva suave de 150 px. O nome sobe num balão. No toque, a barra fica parada e os nomes viram rótulo."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:radial-gradient(circle at 30% 20%,#3b5bff,#11153a 60%);min-height:100vh}.k{position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);display:flex;align-items:flex-end;gap:10px;height:72px;padding:0 12px 10px;border-radius:22px;background:#ffffff26;backdrop-filter:blur(18px);border:1px solid #fff3}.k a{--t:52px;flex:none;width:var(--t);height:var(--t);border-radius:30%;background:var(--c);position:relative;display:grid;place-items:center;color:#fff;text-decoration:none;font:700 calc(var(--t)*.42)/1 var(--sans)}.k a::after{content:attr(aria-label);position:absolute;bottom:calc(100% + 10px);font:500 14px var(--sans);background:#fff;color:#111;padding:5px 10px;border-radius:8px;opacity:0;transform:translateY(6px) scale(.9);transition:.2s;white-space:nowrap;pointer-events:none}.k a:hover::after,.k a:focus-visible::after{opacity:1;transform:none}
+</style></head><body>
+<nav class="k"></nav>
+<script>
+// base comum
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const k=$('.k');k.innerHTML=[['Início','#ff6b4a'],['Obras','#ffb020'],['Loja','#23b26d'],['Diário','#2aa7ff'],['Equipe','#8a5bff'],['Contato','#ff4f9a']].map(([n,c])=>`<a href="#" aria-label="${n}" style="--c:${c}">${n[0]}</a>`).join('');
+const A=$$('a',k).map(e=>({e,t:52}));const base=()=>Math.min(52,(innerWidth-110)/A.length),sobe=()=>Math.min(44,innerWidth*.05);let mx=-1e4;addEventListener('pointermove',e=>{const r=k.getBoundingClientRect();mx=e.pointerType!=='touch'&&e.clientY>r.top-70?e.clientX:-1e4});
+(function f(){for(const a of A){const r=a.e.getBoundingClientRect(),d=lim(1-Math.abs(mx-r.left-r.width/2)/150),alvo=calmo?base():base()+suave(d)*sobe();a.t+=(alvo-a.t)*.22;a.e.style.setProperty('--t',a.t+'px')}requestAnimationFrame(f)})();
+</script>
+</body></html>

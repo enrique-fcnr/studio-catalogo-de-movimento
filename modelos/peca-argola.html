@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argola: botão com anel de metal</title>
+<meta name="description" content="O anel do botão é metal polido: o reflexo gira para o lado de onde vem o cursor.">
+<!--modelo {"g":"mexe","nome":"Argola","area":"botão com anel de metal","tipo":"componente","ideia":"O anel do botão é metal polido: o reflexo gira para o lado de onde vem o cursor.","cores":{"fundo":"#e7e2da","texto":"#1b1a19","marca":"#1b1a19","detalhe":"#b08d57","superficie":"#d8d3cc"},"letra":"Archivo estreita, peso 620","efeitos":["40"]}-->
+<link rel="alternate" hreflang="en" href="en/peca-argola.html">
+<link rel="stylesheet" href="base/base.css">
+<style>
+:root{--f:#e7e2da;--t:#1b1a19;--m:#1b1a19;--s:#d8d3cc;--l:#bebab3;--ts:#1b1a19;--sm:#e7e2da;--mt:#1b1a19;--mm:#171616;--a:#b08d57;--dis:Archivo,"Arial Narrow",Arial,sans-serif;--peso:620;--larg:76%;--caixa:none;--esp:-.025em;--alt:0.97;--esc:1.1;--esc3:1.08;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:99px;--rb:99px}
+/* Argola */
+.ar2{position:relative;width:min(460px,86vw);height:150px;border-radius:99px;padding:14px;background:conic-gradient(from var(--g,0deg),#6b5230,#fff4d8 6%,#b08d57 13%,#5a4427 24%,#d9b77c 34%,#fffaf0 40%,#8d6c3d 50%,#4d3a20 62%,#e6c78f 74%,#fff 79%,#9b7a48 88%,#6b5230);box-shadow:0 30px 50px -22px #1b1a1988,inset 0 2px 2px #fff8;transition:scale .3s cubic-bezier(.3,1.6,.5,1)}.ar2:active{scale:.97}.ar2 span{display:grid;place-items:center;height:100%;border-radius:99px;background:#1b1a19;color:#f6ead4;font:620 34px var(--dis);font-stretch:76%;letter-spacing:.01em;box-shadow:inset 0 5px 16px #000,0 0 0 2px #3a2c18}
+</style></head><body id="topo">
+<!-- 1. Argola (efeito 40) -->
+<main id="s1" class="pc"><h1 style="text-align:center">Feito para<br>uma mão só</h1><button class="ar2"><span>Tirar a medida</span></button></main>
+<footer class="pe"><b>Argola</b><span>Dê a volta no botão</span><span class="nota-fim">Marca inventada para estudo de design. <a href="en/peca-argola.html" hreflang="en" lang="en">English</a></span></footer>
+<script src="base/base.js"></script>
+<script>
+// Argola
+{const b=$('.ar2');let g=0,a=0,u=0;addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();a=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI;u=1});laco(b,t=>{if(!u)a=Math.sin(t/1700)*90;const d=((a-g)%360+540)%360-180;g+=d*(calmo?1:.09);b.style.setProperty('--g',g+'deg')})}
+</script>
+</body></html>

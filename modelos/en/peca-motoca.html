@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Motoca: delivery button</title>
+<meta name="description" content="The order drops on the back seat, the motorbike speeds out of the button and comes back with a message.">
+<!--modelo {"g":"clica","nome":"Motoca","area":"delivery button","tipo":"component","ideia":"The order drops on the back seat, the motorbike speeds out of the button and comes back with a message.","cores":{"fundo":"#d8f0c4","texto":"#16240f","marca":"#1f5c2e","detalhe":"#ff6f3c","superficie":"#c9e1b6"},"letra":"Archivo weight 900","efeitos":["27"]}-->
+<link rel="alternate" hreflang="pt-BR" href="../peca-motoca.html">
+<link rel="stylesheet" href="../base/base.css">
+<style>
+:root{--f:#d8f0c4;--t:#16240f;--m:#1f5c2e;--s:#c9e1b6;--l:#b1c7a0;--ts:#16240f;--sm:#d8f0c4;--mt:#1f5c2e;--mm:#1b4f28;--a:#ff6f3c;--dis:Archivo,"Arial Narrow",Arial,sans-serif;--peso:900;--larg:100%;--caixa:none;--esp:-.05em;--alt:0.94;--esc:0.94;--esc3:1;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:22px;--rb:99px}
+/* Motoca */
+.mt{position:relative;width:min(460px,100%);height:104px;border-radius:26px;background:var(--m);color:#fff;overflow:hidden;font:900 26px var(--dis)}.mt .t{position:absolute;inset:0;display:grid;place-items:center;transition:.4s}.mt .es3{position:absolute;left:0;right:0;bottom:19px;height:3px;background:repeating-linear-gradient(90deg,#fff 0 26px,#0000 26px 46px);opacity:0}.mt .mo2{position:absolute;left:50%;bottom:16px;width:104px;margin-left:-52px;transform:translateX(-330px);overflow:visible}.mt .cx2{transform:translateY(-120px)}.mt[data-e] .t:first-child{opacity:0;translate:0 -40px}.mt[data-e] .mo2{animation:mo 4.2s forwards}.mt[data-e] .cx2{animation:cx 4.2s forwards}.mt[data-e] .es3{animation:es 4.2s forwards}.mt[data-e] .ro{animation:ro .35s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes ro{to{rotate:360deg}}@keyframes mo{0%{transform:translateX(-330px)}16%,38%{transform:none}42%{transform:translateX(-14px) rotate(-7deg)}62%,100%{transform:translateX(420px)}}@keyframes cx{0%,18%{transform:translateY(-120px)}28%{transform:none}31%{transform:translateY(-7px)}34%,100%{transform:none}}@keyframes es{0%,12%{opacity:0;background-position:0}20%{opacity:.6}40%{background-position:0}62%{opacity:.6;background-position:-900px}70%,100%{opacity:0;background-position:-900px}}.mt .f{opacity:0;translate:0 40px}.mt[data-e] .f{animation:fi 4.2s forwards}@keyframes fi{0%,66%{opacity:0;translate:0 40px}76%,100%{opacity:1;translate:0}}
+</style></head><body id="topo">
+<!-- 1. Motoca (effect 27) -->
+<main id="s1" class="pc"><h1 style="text-align:center">Two pastries and<br>a sugarcane juice</h1><button class="mt" aria-live="polite"><span class="t">Order, R$ 27</span><i class="es3"></i><svg class="mo2" viewBox="0 0 120 78" aria-hidden="true"><g class="cx2"><rect x="8" y="8" width="36" height="30" rx="4" fill="#ff6f3c"/><path d="M8 20h36M26 8v12" stroke="#fff" stroke-width="3"/></g><path d="M10 42h46l10 12h14L70 18h14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 24l18 34" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M30 44h34v14H30z" fill="#ffd45a"/><g class="ro"><circle cx="26" cy="60" r="14" fill="#16240f" stroke="#fff" stroke-width="5"/><path d="M26 50v20M16 60h20" stroke="#fff" stroke-width="2.500"/></g><g class="ro"><circle cx="98" cy="60" r="14" fill="#16240f" stroke="#fff" stroke-width="5"/><path d="M98 50v20M88 60h20" stroke="#fff" stroke-width="2.500"/></g></svg><span class="t f">On its way. 25 min</span></button></main>
+<footer class="pe"><b>Motoca</b><span>Place the order</span><span class="nota-fim">Made-up brand for design study. <a href="../peca-motoca.html" hreflang="pt-BR" lang="pt-BR">Português</a></span></footer>
+<script src="../base/base.js"></script>
+<script>
+// Motoca
+{const b=$('.mt');b.onclick=()=>{if(b.dataset.e)return;b.dataset.e=1;setTimeout(()=>delete b.dataset.e,calmo?3000:7200)}}
+</script>
+</body></html>

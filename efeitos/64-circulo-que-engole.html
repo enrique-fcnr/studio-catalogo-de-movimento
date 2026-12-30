@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Círculo que engole a página</title>
+<!--efeito {"n":"Círculo que engole a página","g":"Rolagem","t":["cor-por-secao","circulo-cursor","mascara-cresce"],"a":"rola","q":"Virada de clima entre duas partes: problema e solução, dia e noite, seção clara e escura.","c":"A segunda cena fica por cima, cortada por clip-path: circle(). O raio final é a distância até a quina mais longe, calculada pela medida da tela, então sempre cobre tudo. O círculo nasce de um ponto que já existia na primeira cena."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.palco{background:#ece7db;color:#1b1b1b}.x,.y{position:absolute;inset:0;padding:0 6vw;display:grid;align-content:center}.x p,.y p{font:800 clamp(40px,10.500vw,170px)/.88 var(--sans);letter-spacing:-.065em}.x i{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:#2f3bff;margin-left:.08em}.x span{white-space:nowrap}.y{background:#2f3bff;color:#fff}.y p b{font-weight:inherit;color:#ffe14d}
+</style></head><body>
+<section id="s" style="height:300vh"><div class="palco"><div class="x"><p>Cansou de <span>planilha<i></i></span></p></div><div class="y"><p>Agora a conta <b>se fecha</b> sozinha</p></div></div></section>
+<script>
+// base comum
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// cena(el,fn): fn recebe de 0 a 1 enquanto a seção alta passa pela tela, com um atraso leve que deixa a rolagem macia
+function cena(el,fn){let s=-1;addEventListener('resize',()=>s=-1);(function f(){const r=el.getBoundingClientRect(),alvo=lim(-r.top/Math.max(1,r.height-innerHeight));let n=s<0||calmo?alvo:s+(alvo-s)*.14;if(Math.abs(alvo-n)<.0004)n=alvo;if(n!==s){s=n;fn(s)}requestAnimationFrame(f)})()}
+
+const y=$('.y'),t=$('.y p'),o=$('.x i');
+cena($('#s'),p=>{const r=o.getBoundingClientRect(),q=$('.palco').getBoundingClientRect(),cx=r.left-q.left+r.width/2,cy=r.top-q.top+r.height/2,m=Math.max(...[[0,0],[1,0],[0,1],[1,1]].map(([a,b])=>Math.hypot(cx-a*q.width,cy-b*q.height))),k=faixa(p,.14,.72);y.style.clipPath='circle('+(k?mix(r.width/2,m,k*k*k):0)+'px at '+cx+'px '+cy+'px)';t.style.transform=calmo?'':'translateY('+(1-suave(faixa(p,.5,.8)))*60+'px)'});
+</script>
+</body></html>

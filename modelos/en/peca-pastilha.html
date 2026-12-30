@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pastilha: mosaic portrait</title>
+<meta name="description" content="A portrait turns into tiles; a wave of light crosses diagonally and the cursor lifts the pieces.">
+<!--modelo {"g":"mexe","nome":"Pastilha","area":"mosaic portrait","tipo":"component","ideia":"A portrait turns into tiles; a wave of light crosses diagonally and the cursor lifts the pieces.","cores":{"fundo":"#163a3a","texto":"#f3ead6","marca":"#f0a03c","detalhe":"#e2573f","superficie":"#274746"},"letra":"Archivo condensed, weight 900, uppercase","efeitos":["37"]}-->
+<link rel="alternate" hreflang="pt-BR" href="../peca-pastilha.html">
+<link rel="stylesheet" href="../base/base.css">
+<style>
+:root{--f:#163a3a;--t:#f3ead6;--m:#f0a03c;--s:#274746;--l:#425d59;--ts:#f3ead6;--sm:#163a3a;--mt:#f0a03c;--mm:#ce8a34;--a:#e2573f;--dis:Archivo,"Arial Narrow",Arial,sans-serif;--peso:900;--larg:62%;--caixa:uppercase;--esp:-.012em;--alt:0.9;--esc:1.26;--esc3:1.16;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:4px;--rb:4px}
+/* Pastilha */
+.ps{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,6vw,90px);align-items:center;width:min(1100px,100%)}.ps canvas{height:min(76vh,620px);aspect-ratio:1}.ps .src{position:absolute;width:0;height:0;overflow:hidden}@media(max-width:860px){.ps{grid-template-columns:1fr}.ps canvas{width:100%;height:auto}}
+</style></head><body id="topo">
+<!-- 1. Pastilha (effect 37) -->
+<main id="s1" class="pc"><div class="ps"><canvas role="img" aria-label="Portrait in tiles"></canvas><div class="src"><svg class="retrato" viewBox="0 0 400 400" aria-hidden="true" preserveAspectRatio="xMidYMax slice"><rect width="400" height="400" fill="#e2573f"/><circle cx="250" cy="180" r="170" fill="#e97f6d"/><circle cx="200" cy="52" r="42" fill="#d8d4cc"/><path d="M50 400c0-84 60-110 150-110s150 26 150 110z" fill="#f3ead6"/><path d="M168 240h64v52q-32 40-64 0z" fill="#d0baa7"/><path d="M160 288q40 50 80 0l14 6q-54 70-108 0z" fill="#f7f0e2"/><path d="M128 160c0-54 30-78 72-78s72 24 72 78c0 66-32 108-72 108s-72-42-72-108z" fill="#f7dcc4"/><ellipse cx="124" cy="178" rx="12" ry="20" fill="#dfc7b2"/><ellipse cx="276" cy="178" rx="12" ry="20" fill="#dfc7b2"/><path d="M126 164c0-60 30-84 74-84s74 24 74 84c-14-34-34-46-74-46s-60 12-74 46z" fill="#d8d4cc"/><path d="M156 156q14-10 30-2M214 154q16-8 30 2" stroke="#aeaba6" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="172" cy="176" r="6.500" fill="#1b1512"/><circle cx="228" cy="176" r="6.500" fill="#1b1512"/><path d="M200 180q-10 26 2 28" stroke="#ae9c8d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M178 230q22 22 44 0" stroke="#7e7168" stroke-width="6" fill="none" stroke-linecap="round"/></svg></div><div style="min-width:0"><h1 style="font-size:clamp(40px,6.4vw,88px)">Célia,<br>tile setter</h1><p class="gde" style="margin-top:18px">Forty years of walls. Not one crooked tile.</p></div></div></main>
+<footer class="pe"><b>Pastilha</b><span>Move over the portrait</span><span class="nota-fim">Made-up brand for design study. <a href="../peca-pastilha.html" hreflang="pt-BR" lang="pt-BR">Português</a></span></footer>
+<script src="../base/base.js"></script>
+<script>
+// Pastilha
+{const cv=$('.ps canvas'),N=48;pixels($('.ps .src svg'),N,N).then(d=>{const m=cursor(cv);tela(cv,(c,w,h,t)=>{m.anda();c.clearRect(0,0,w,h);const s=w/N,o=((t*.34)%1.7)*N*1.5;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=(y*N+x)*4;if(d[i+3]<40)continue;const g=((x*7+y*13)%5-2)*.03,l=Math.max(0,1-Math.abs(x+y-o)/5),k=Math.max(0,1-Math.hypot(x*s-m.x,y*s-m.y)/(s*6))*m.on,q=1+g+l*.55+k*.25,z=s*(.88+k*.3);c.fillStyle='rgb('+d[i]*q+','+d[i+1]*q+','+d[i+2]*q+')';c.save();c.translate(x*s+s/2,y*s+s/2-k*s*.6);c.rotate(g*1.4+k*.35);c.beginPath();c.roundRect(-z/2,-z/2,z,z,s*.16);c.fill();c.restore()}})})}
+</script>
+</body></html>

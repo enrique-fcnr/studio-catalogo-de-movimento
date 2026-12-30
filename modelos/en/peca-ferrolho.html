@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ferrolho: slide to open</title>
+<meta name="description" content="The bolt slides along the track with the resistance of iron; at the end, the door opens onto the scene.">
+<!--modelo {"g":"arrasta","nome":"Ferrolho","area":"slide to open","tipo":"component","ideia":"The bolt slides along the track with the resistance of iron; at the end, the door opens onto the scene.","cores":{"fundo":"#7a2e1d","texto":"#ffeede","marca":"#ffcf70","detalhe":"#2a120b","superficie":"#843c2b"},"letra":"Archivo weight 900","efeitos":["28"]}-->
+<link rel="alternate" hreflang="pt-BR" href="../peca-ferrolho.html">
+<link rel="stylesheet" href="../base/base.css">
+<style>
+:root{--f:#7a2e1d;--t:#ffeede;--m:#ffcf70;--s:#843c2b;--l:#955444;--ts:#ffeede;--sm:#7a2e1d;--mt:#ffcf70;--mm:#dbb260;--a:#2a120b;--dis:Archivo,"Arial Narrow",Arial,sans-serif;--peso:900;--larg:100%;--caixa:none;--esp:-.05em;--alt:0.94;--esc:0.94;--esc3:1;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:20px;--rb:99px}
+/* Ferrolho */
+.fe{position:relative;width:min(560px,100%);height:min(70vh,520px);border-radius:var(--r);overflow:hidden;perspective:1200px;background:#2a120b}.fe .cena{position:absolute;inset:0}.fe .ok{position:absolute;inset:auto 0 24px;text-align:center;color:#fff;font:900 34px var(--dis);text-shadow:0 2px 20px #000a}.fe .po{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#9c4128 0 88px,#7f3220 88px 92px);transform-origin:0 50%;transition:transform 1s cubic-bezier(.5,0,.2,1);box-shadow:inset 0 0 0 14px #6b2817}.fe.ab .po{transform:rotateY(-98deg)}.fe .tr2{position:absolute;left:34px;right:34px;top:50%;height:84px;margin-top:-42px;border-radius:14px;background:#2a120b;display:grid;place-items:center;font-weight:650;color:#ffeede;touch-action:none}.fe .pi2{position:absolute;left:8px;top:8px;width:120px;height:68px;border-radius:10px;background:linear-gradient(#e9e2d8,#8f877c 45%,#b9b1a6 55%,#6f675d);cursor:grab;box-shadow:0 6px 12px #0008}.fe .pi2::after{content:"";position:absolute;right:16px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#7a7268)}
+</style></head><body id="topo">
+<!-- 1. Ferrolho (effect 28) -->
+<main id="s1" class="pc"><h1 style="text-align:center;font-size:clamp(34px,5vw,64px)">Tereza’s henhouse</h1><div class="fe"><img class="cena" src="../arte/jardim-amanhecer.svg" alt="" draggable="false"><div class="ok">Twelve eggs today</div><div class="po"><div class="tr2"><span>slide to open</span><button class="pi2" aria-label="Open the door"></button></div></div></div><button class="bt" hidden>Close</button></main>
+<footer class="pe"><b>Ferrolho</b><span>Slide the bolt</span><span class="nota-fim">Made-up brand for design study. <a href="../peca-ferrolho.html" hreflang="pt-BR" lang="pt-BR">Português</a></span></footer>
+<script src="../base/base.js"></script>
+<script>
+// Ferrolho
+{const f=$('.fe'),t=$('.tr2',f),p=$('.pi2',f),s=$('span',t),b=$('.pc>.bt');let x=0;const max=()=>t.clientWidth-p.offsetWidth-16,v=(k,a)=>{x=k;p.style.transition=a?'transform .45s cubic-bezier(.3,1.5,.5,1)':'none';p.style.transform='translateX('+k+'px)';s.style.opacity=1-k/max()*1.6},abre=()=>{v(max(),1);setTimeout(()=>{f.classList.add('ab');b.hidden=false;b.focus({preventScroll:true})},260)};arrasta(p,{pega(){},move(d){const m=max(),k=d<0?d*.12:d>m?m+(d-m)*.1:d-Math.sin(d/m*Math.PI)*14;v(k)},solta(d){d>max()*.86?abre():v(0,1)}});p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abre()}};b.onclick=()=>{f.classList.remove('ab');b.hidden=true;setTimeout(()=>v(0,1),700)}}
+</script>
+</body></html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A day by the hour</title>
+<!--efeito {"n":"A day by the hour","g":"Scroll","t":["ceu-muda","linha-tempo","numeros"],"a":"rola","q":"Tell the routine of a place: café, hotel, school, clinic, party.","c":"Scrolling is the clock. The sky blends four colours by time, the sun and the moon ride opposite sides of the same circle and the text is that of the nearest hour."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#ffd59a}.palco{color:#fff;transition:color .4s}.a{position:absolute;left:50%;top:82vh;width:0;height:0}.a i{position:absolute;width:16vh;height:16vh;margin:-8vh;border-radius:50%;background:#ffe27a}.a i+i{background:#f2f4ff;box-shadow:inset -3vh -1vh 0 #c5cbe8}.m{position:absolute;left:-4%;width:108%;bottom:0}.h{position:absolute;left:5vw;bottom:25vh;font:800 clamp(54px,10vw,150px)/.8 var(--sans);letter-spacing:-.07em;font-variant-numeric:tabular-nums}.t{position:absolute;left:5vw;bottom:8vh;width:min(86vw,640px);font:700 clamp(24px,3.4vw,50px)/1.08 var(--sans);letter-spacing:-.03em;color:#fff}
+</style></head><body>
+<section id="s" style="height:460vh"><div class="palco"><div class="a"><i></i><i></i></div><svg class="m" viewBox="0 0 1200 380" preserveAspectRatio="none" style="height:46vh" aria-hidden="true"><path d="M0 170Q180 60 360 140T760 110T1200 150V380H0z" fill="#1d3b3a" opacity=".55"/><path d="M0 250Q240 150 520 220T1200 200V380H0z" fill="#12292b"/></svg><p class="h"></p><p class="t" aria-live="polite"></p></div></section>
+<script>
+// base comum
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// cena(el,fn): fn recebe de 0 a 1 enquanto a seção alta passa pela tela, com um atraso leve que deixa a rolagem macia
+function cena(el,fn){let s=-1;addEventListener('resize',()=>s=-1);(function f(){const r=el.getBoundingClientRect(),alvo=lim(-r.top/Math.max(1,r.height-innerHeight));let n=s<0||calmo?alvo:s+(alvo-s)*.14;if(Math.abs(alvo-n)<.0004)n=alvo;if(n!==s){s=n;fn(s)}requestAnimationFrame(f)})()}
+
+const H=[[5.5,'The oven goes on before the sun.'],[8,'First queue, bread still hot.'],[12,'Soup of the day and a shared table.'],[16.5,'Orange cake comes out of the oven.'],[20,'Last batch, lights low.'],[23,'The dough for tomorrow rests.']],C=[[5,[70,60,120]],[8,[255,176,120]],[12,[86,170,236]],[16.5,[255,160,84]],[19.5,[176,66,96]],[23,[16,20,54]]],P=$('.palco'),a=$('.a'),[sol,lua]=a.children,h=$('.h'),t=$('.t');let u;
+cena($('#s'),p=>{const x=mix(5.5,23,p);let k=C.findIndex(c=>c[0]>=x);if(k<1)k=1;const f=faixa(x,C[k-1][0],C[k][0]);P.style.background='rgb('+C[k-1][1].map((v,i)=>Math.round(mix(v,C[k][1][i],f)))+')';const g=(x-6)/12*180,r=Math.min(innerWidth*.4,innerHeight*.62);for(const[e,o]of[[sol,0],[lua,180]]){const q=(g+o-180)*Math.PI/180;e.style.transform='translate('+Math.cos(q)*r+'px,'+Math.sin(q)*r+'px)'}h.textContent=String(Math.floor(x)).padStart(2,'0')+':'+String(Math.floor(x%1*60)).padStart(2,'0');const n=H.reduce((m,c,i)=>x>=c[0]-.01?i:m,0);if(n!==u){u=n;t.textContent=H[n][1];if(!calmo)t.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'})}});
+</script>
+</body></html>

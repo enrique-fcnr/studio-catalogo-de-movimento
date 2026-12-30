@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dupla: pair of buttons</title>
+<meta name="description" content="A solid button where the arrow swaps sides and a glass one with light following the mouse inside.">
+<!--modelo {"g":"passa","nome":"Dupla","area":"pair of buttons","tipo":"component","ideia":"A solid button where the arrow swaps sides and a glass one with light following the mouse inside.","cores":{"fundo":"#23312b","texto":"#f4f1e6","marca":"#f4f1e6","detalhe":"#ffb627","superficie":"#333f39"},"letra":"Archivo narrow, weight 620","efeitos":["41"]}-->
+<link rel="alternate" hreflang="pt-BR" href="../peca-dupla.html">
+<link rel="stylesheet" href="../base/base.css">
+<style>
+:root{--f:#23312b;--t:#f4f1e6;--m:#f4f1e6;--s:#333f39;--l:#4d5750;--ts:#f4f1e6;--sm:#23312b;--mt:#f4f1e6;--mm:#d2cfc6;--a:#ffb627;--dis:Archivo,"Arial Narrow",Arial,sans-serif;--peso:620;--larg:76%;--caixa:none;--esp:-.025em;--alt:0.97;--esc:1.1;--esc3:1.08;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:99px;--rb:99px}
+/* Dupla */
+.pc:has(.du)::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../arte/floresta-mata.svg) 50% 60%/cover}.pc:has(.du)::after{content:"";position:absolute;inset:0;z-index:-1;background:#101a16a6}.du{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}.du a{height:72px;border-radius:99px;display:inline-flex;align-items:center;font-size:21px;font-weight:650;text-decoration:none;position:relative;overflow:hidden}.du .c{background:var(--m);color:#1b241f;padding:0 84px 0 34px;transition:padding .45s cubic-bezier(.3,1.3,.5,1)}.du .c i{position:absolute;right:8px;width:56px;height:56px;border-radius:50%;background:var(--a);display:grid;place-items:center;transition:right .45s cubic-bezier(.3,1.3,.5,1)}.du .c svg{width:24px;transition:rotate .45s}.du .c:hover,.du .c:focus-visible{padding:0 34px 0 84px}.du .c:hover i,.du .c:focus-visible i{right:calc(100% - 64px)}.du .v{padding:0 34px;border:1.5px solid #ffffff66;background:#ffffff1f;backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5)}.du .v::before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;left:calc(var(--x,50%) - 85px);top:calc(var(--y,50%) - 85px);background:radial-gradient(closest-side,#fff9,#fff0);opacity:0;transition:opacity .3s}.du .v:hover::before{opacity:1}
+</style></head><body id="topo">
+<!-- 1. Dupla (effect 41) -->
+<main id="s1" class="pc"><span hidden><img class="cena" src="../arte/floresta-mata.svg" alt="" draggable="false"></span><h1 style="text-align:center">Sleep in<br>the treetops</h1><div class="du"><a class="c" href="#topo">Book a night<i><svg viewBox="0 0 24 24" fill="none" stroke="#1b241f" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="v" href="#topo">See the cabin</a></div></main>
+<footer class="pe"><b>Dupla</b><span>Hover both</span><span class="nota-fim">Made-up brand for design study. <a href="../peca-dupla.html" hreflang="pt-BR" lang="pt-BR">Português</a></span></footer>
+<script src="../base/base.js"></script>
+<script>
+// Dupla
+{const v=$('.du .v');v.addEventListener('pointermove',e=>{const r=v.getBoundingClientRect();v.style.setProperty('--x',e.clientX-r.left+'px');v.style.setProperty('--y',e.clientY-r.top+'px')});$$('.du a').forEach(a=>a.onclick=e=>e.preventDefault())}
+</script>
+</body></html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cupom que destaca</title>
+<!--efeito {"n":"Cupom que destaca","g":"Interface","t":["arrastar","papel-rasgado","botao-estados"],"a":"arrasta","q":"Desconto, ingresso ou convite: o gesto de destacar vale mais que copiar um código.","c":"O canhoto gira em torno do último ponto do picote enquanto é puxado. Passou de 90 px, solta e cai; antes disso, volta. O recorte do picote é uma máscara de círculos. Enter também destaca."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{-webkit-user-select:none;user-select:none;background:#1f3fd0;height:100vh;overflow:hidden;display:grid;place-items:center;color:#fff}.c{display:flex;height:min(46vh,300px);filter:drop-shadow(0 14px 0 #1730a3)}.a,.b{background:#ffe9b8;color:#3b1420;padding:26px 30px;display:grid;align-content:space-between}.a{width:min(50vw,520px);border-radius:22px 0 0 22px;-webkit-mask:radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) 0 0/100% 28px;mask:radial-gradient(circle 9px at 100% 50%,#0000 98%,#000) 0 0/100% 28px}.b{width:min(27vw,220px);border:0;border-radius:0 22px 22px 0;background:#ff6a3d;color:#fff;text-align:left;font:inherit;cursor:grab;touch-action:none;transform-origin:0 100%;-webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) 0 0/100% 28px;mask:radial-gradient(circle 9px at 0 50%,#0000 98%,#000) 0 0/100% 28px;user-select:none}.a b{font:800 clamp(38px,7vw,100px)/.84 var(--sans);letter-spacing:-.06em}.b b{font:800 clamp(24px,3vw,42px)/.95 var(--sans);letter-spacing:-.04em}.c p,.b span{font:600 clamp(15px,1.3vw,18px)/1.35 var(--sans)}.r{position:fixed;bottom:8vh;font:650 20px var(--sans)}
+</style></head><body>
+<div class="c"><div class="a"><b>Dois por um</b><p>Sessão das dez, de segunda a quinta</p></div><button class="b" type="button"><b>Puxe aqui</b><span>Vale até domingo</span></button></div><p class="r" role="status">Destaque o canhoto para usar</p>
+<script>
+// base comum
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const b=$('.b'),r=$('.r'),pede=r.textContent;let g=null,d=0,solto=false;
+const pinta=()=>b.style.transform='translate('+d*.25+'px,'+Math.abs(d)*.05+'px) rotate('+d*.09+'deg)';
+function destaca(){if(solto)return;solto=true;r.textContent='Seu. Mostre na entrada.';const de=b.style.transform||'none';const a=b.animate([{transform:de},{transform:'translate('+(d*.25+70)+'px,'+innerHeight+'px) rotate(48deg)'}],{duration:calmo?1:850,easing:'cubic-bezier(.5,0,.9,.6)',fill:'forwards'});setTimeout(()=>{a.cancel();d=0;pinta();solto=false;r.textContent=pede;if(!calmo)b.animate([{opacity:0,transform:'translateX(60px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'})},3400)}
+b.onpointerdown=e=>{if(solto)return;g=e.clientX;b.setPointerCapture(e.pointerId);b.style.transition=''};b.onpointermove=e=>{if(g===null)return;d=lim(e.clientX-g,0,160);pinta();if(d>90){g=null;destaca()}};b.onpointerup=b.onpointercancel=()=>{if(g===null)return;g=null;d=0;b.style.transition='transform .45s cubic-bezier(.3,1.7,.5,1)';pinta()};b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();d=40;destaca()}};
+</script>
+</body></html>

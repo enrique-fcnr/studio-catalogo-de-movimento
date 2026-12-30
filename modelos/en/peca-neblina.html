@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Neblina: grainy patches of light</title>
+<meta name="description" content="Two pale masses of color breathe in opposite corners and swap places very slowly.">
+<!--modelo {"g":"mexe","nome":"Neblina","area":"grainy patches of light","tipo":"component","ideia":"Two pale masses of color breathe in opposite corners and swap places very slowly.","cores":{"fundo":"#dfe7e4","texto":"#17302b","marca":"#2f7d6b","detalhe":"#e9a98a","superficie":"#d0d9d6"},"letra":"Archivo thin, weight 280","efeitos":["39"]}-->
+<link rel="alternate" hreflang="pt-BR" href="../peca-neblina.html">
+<link rel="stylesheet" href="../base/base.css">
+<style>
+:root{--f:#dfe7e4;--t:#17302b;--m:#2f7d6b;--s:#d0d9d6;--l:#b7c2bf;--ts:#17302b;--sm:#ffffff;--mt:#2a6e5e;--mm:#286c5c;--a:#e9a98a;--dis:Archivo,"Arial Narrow",Arial,sans-serif;--peso:280;--larg:108%;--caixa:none;--esp:-.045em;--alt:1;--esc:0.94;--esc3:1;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:0px;--rb:0px}
+/* Neblina */
+.ne{position:absolute;inset:-10%;z-index:-1;filter:blur(60px)}.ne i{position:absolute;width:62vmax;height:42vmax;border-radius:50%;animation:ne 24s ease-in-out infinite alternate;translate:calc(var(--mx,0)*var(--p)) calc(var(--my,0)*var(--p))}.ne i:nth-child(1){background:#7fc4b0;left:-12%;top:-14%;--p:40px}.ne i:nth-child(2){background:#f0b79a;right:-14%;bottom:-18%;animation-name:ne2;--p:-60px}.ne i:nth-child(3){background:#f7f3df;left:34%;top:30%;width:34vmax;height:24vmax;--p:90px}@keyframes ne{to{transform:translate(46vw,22vh) scale(1.2)}}@keyframes ne2{to{transform:translate(-44vw,-26vh) scale(.9)}}.nl{position:absolute;inset:0;z-index:-1;opacity:.34;mix-blend-mode:soft-light}
+</style></head><body id="topo">
+<!-- 1. Neblina (effect 39) -->
+<main id="s1" class="pc"><div class="ne" aria-hidden="true"><i></i><i></i><i></i></div><svg class="nl" width="100%" height="100%" aria-hidden="true"><filter id="nlf"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#nlf)"/></svg><h1 style="text-align:center">Wake up without<br>an alarm</h1><p class="gde">Mattresses, curtains and silence.</p></main>
+<footer class="pe"><b>Neblina</b><span>Move slowly</span><span class="nota-fim">Made-up brand for design study. <a href="../peca-neblina.html" hreflang="pt-BR" lang="pt-BR">Português</a></span></footer>
+<script src="../base/base.js"></script>
+<script>
+// Neblina
+{const n=$('.ne'),m=cursor($('.pc'));laco(n,()=>{m.anda(.03);const p=$('.pc');n.style.setProperty('--mx',(m.x/p.clientWidth-.5)*2*m.on);n.style.setProperty('--my',(m.y/p.clientHeight-.5)*2*m.on)})}
+</script>
+</body></html>

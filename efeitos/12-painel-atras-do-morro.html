@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel que nasce atrás do morro</title>
+<!--efeito {"n":"Painel que nasce atrás do morro","g":"Rolagem","t":["camadas-parallax","sombra-folhas"],"a":"rola","q":"Site de software que quer parecer calmo: a interface sai de dentro da paisagem.","c":"Quatro camadas com velocidades diferentes. O painel fica entre o morro do fundo e o da frente e sobe mais rápido que os dois."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#dfe9d8;color:#14251a}.palco{background:linear-gradient(#7fbdf0,#e6f3ff 62%)}.k{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:62vh}h1{position:absolute;top:13vh;text-align:center;font:400 clamp(34px,6vw,92px)/1 var(--serifa);letter-spacing:-.04em}.ui{position:absolute;top:44vh;width:min(70vw,820px);height:58vh;background:#fff;border-radius:18px;box-shadow:0 30px 80px #1b3a2344;padding:22px;display:grid;grid-template-columns:150px 1fr;gap:20px}.ui aside{background:#f1f5ee;border-radius:10px}.ui .n{font:600 clamp(20px,3vw,38px) var(--sans);letter-spacing:-.03em}.ui .b{display:flex;gap:7px;align-items:flex-end;height:24vh;margin-top:14px}.ui .b i{flex:1;border-radius:5px 5px 0 0;background:#3a9a5b}@media(max-width:700px){.ui{width:86vw;grid-template-columns:1fr}.ui aside{display:none}}
+</style></head><body>
+<section id="s" style="height:210vh"><div class="palco"><h1>O mês fechado<br>antes do café.</h1><svg class="k" id="k0" viewBox="0 0 1000 400" preserveAspectRatio="none"><path fill="#7ea7b8" d="M0 210 140 90 260 190 420 60 600 200 760 100 1000 220V400H0Z"/></svg><div class="ui"><aside></aside><div><div>Caixa de hoje</div><div class="n">R$ 48.220</div><div class="b"></div></div></div><svg class="k" id="k1" viewBox="0 0 1000 400" preserveAspectRatio="none"><path fill="#4d9150" d="M0 290C200 190 330 340 540 270S860 210 1000 300V400H0Z"/></svg><svg class="k" id="k2" viewBox="0 0 1000 400" preserveAspectRatio="none"><path fill="#235c33" d="M0 360C240 270 420 390 640 335S900 330 1000 350V400H0Z"/></svg></div></section>
+<script>
+// base comum
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// cena(el,fn): fn recebe de 0 a 1 enquanto a seção alta passa pela tela, com um atraso leve que deixa a rolagem macia
+function cena(el,fn){let s=-1;addEventListener('resize',()=>s=-1);(function f(){const r=el.getBoundingClientRect(),alvo=lim(-r.top/Math.max(1,r.height-innerHeight));let n=s<0||calmo?alvo:s+(alvo-s)*.14;if(Math.abs(alvo-n)<.0004)n=alvo;if(n!==s){s=n;fn(s)}requestAnimationFrame(f)})()}
+
+$('.b').innerHTML=Array.from({length:14},(_,i)=>`<i style="height:${30+50*Math.abs(Math.sin(i*1.7))+i}%"></i>`).join('');
+const ui=$('.ui'),k=[0,1,2].map(i=>$('#k'+i)),h=$('h1');let mx=0,x=0;addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5);let P=0;
+cena($('#s'),p=>P=p);(function f(){x+=(mx-x)*.06;ui.style.transform=`translate(${x*-10}px,${mix(6,-38,suave(P))}vh)`;h.style.transform=`translateY(${-P*22}vh)`;h.style.opacity=1-faixa(P,.2,.5);k.forEach((e,i)=>e.style.transform=`translate(${x*[-8,-26,-50][i]}px,${P*[4,16,26][i]}vh) scale(1.08)`);requestAnimationFrame(f)})();
+</script>
+</body></html>

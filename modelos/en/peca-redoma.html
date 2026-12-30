@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Redoma: glass bar</title>
+<meta name="description" content="A glass bar covers the landscape and a bubble slides to the chosen item, changing the scene.">
+<!--modelo {"g":"clica","nome":"Redoma","area":"glass bar","tipo":"component","ideia":"A glass bar covers the landscape and a bubble slides to the chosen item, changing the scene.","cores":{"fundo":"#17351f","texto":"#f3f8e9","marca":"#f3f8e9","detalhe":"#f2b33d","superficie":"#28442e"},"letra":"Archivo narrow, weight 620","efeitos":["26","41"]}-->
+<link rel="alternate" hreflang="pt-BR" href="../peca-redoma.html">
+<link rel="stylesheet" href="../base/base.css">
+<style>
+:root{--f:#17351f;--t:#f3f8e9;--m:#f3f8e9;--s:#28442e;--l:#435c47;--ts:#f3f8e9;--sm:#17351f;--mt:#f3f8e9;--mm:#d1d5c8;--a:#f2b33d;--dis:Archivo,"Arial Narrow",Arial,sans-serif;--peso:620;--larg:76%;--caixa:none;--esp:-.025em;--alt:0.97;--esc:1.1;--esc3:1.08;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:99px;--rb:99px}
+/* Redoma */
+.rd{position:absolute;inset:0;z-index:-1}.rd .cena{position:absolute;inset:0;opacity:0;transform:scale(1.08);transition:opacity .8s,transform 1.6s}.rd .on{opacity:1;transform:none}.rd::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#0009)}.rm{display:flex;position:relative;padding:8px;border-radius:99px;background:#ffffff26;border:1.5px solid #ffffff66;backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);max-width:100%}.rm i{position:absolute;top:8px;bottom:8px;left:0;border-radius:99px;background:#ffffffe6;transition:transform .6s cubic-bezier(.3,1.35,.45,1),width .5s cubic-bezier(.3,1.35,.45,1)}.rm button{position:relative;min-height:54px;padding:0 clamp(13px,2.4vw,34px);font-size:clamp(15px,1.5vw,19px);font-weight:650;color:#fff;transition:color .35s}.rm [aria-pressed=true]{color:#17351f}
+</style></head><body id="topo">
+<!-- 1. Redoma (effect 41, 26) -->
+<main id="s1" class="pc"><div class="rd"><img class="cena on" src="../arte/floresta-mata.svg" alt=""><img class="cena" src="../arte/lago-amanhecer.svg" alt=""><img class="cena" src="../arte/montanha-tarde.svg" alt=""><img class="cena" src="../arte/lago-aurora.svg" alt=""></div><h1 style="text-align:center;color:#fff;margin-top:auto;text-shadow:0 2px 30px #0007">Highland Reserve</h1><nav class="rm"><i></i><button aria-pressed="true">Forest</button><button aria-pressed="false">Lake</button><button aria-pressed="false">Hill</button><button aria-pressed="false">Night</button></nav></main>
+<footer class="pe"><b>Redoma</b><span>Switch items</span><span class="nota-fim">Made-up brand for design study. <a href="../peca-redoma.html" hreflang="pt-BR" lang="pt-BR">Português</a></span></footer>
+<script src="../base/base.js"></script>
+<script>
+// Redoma
+{const m=$('.rm'),i=$('i',m),b=$$('button',m),c=$$('.rd .cena'),v=k=>{const e=b[k];i.style.width=e.offsetWidth+'px';i.style.transform='translateX('+e.offsetLeft+'px)';b.forEach((z,j)=>z.setAttribute('aria-pressed',j===k));c.forEach((z,j)=>z.classList.toggle('on',j===k));a=k};let a=0;b.forEach((e,k)=>e.onclick=()=>v(k));v(0);document.fonts.ready.then(()=>v(a));addEventListener('resize',()=>v(a))}
+</script>
+</body></html>

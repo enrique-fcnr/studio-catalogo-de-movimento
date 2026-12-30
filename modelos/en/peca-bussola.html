@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bússola: circular menu</title>
+<meta name="description" content="The menu opens around a compass and the needle points at the chosen item.">
+<!--modelo {"g":"clica","nome":"Bússola","area":"circular menu","tipo":"component","ideia":"The menu opens around a compass and the needle points at the chosen item.","cores":{"fundo":"#ece5d6","texto":"#1e2a2f","marca":"#c8452d","detalhe":"#3d7a80","superficie":"#ddd7c9"},"letra":"Archivo narrow, weight 620","efeitos":["26"]}-->
+<link rel="alternate" hreflang="pt-BR" href="../peca-bussola.html">
+<link rel="stylesheet" href="../base/base.css">
+<style>
+:root{--f:#ece5d6;--t:#1e2a2f;--m:#c8452d;--s:#ddd7c9;--l:#c3c0b5;--ts:#1e2a2f;--sm:#ffffff;--mt:#a6402d;--mm:#ac3b27;--a:#3d7a80;--dis:Archivo,"Arial Narrow",Arial,sans-serif;--peso:620;--larg:76%;--caixa:none;--esp:-.025em;--alt:0.97;--esc:1.1;--esc3:1.08;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:99px;--rb:99px}
+/* Bússola */
+.bu{position:relative;width:min(74vh,86vw);aspect-ratio:1;display:grid;place-items:center}.bu .c{width:30%;aspect-ratio:1;border-radius:50%;background:var(--t);color:var(--f);position:relative;transition:transform .4s cubic-bezier(.3,1.5,.5,1);z-index:2}.bu .c:active{transform:scale(.94)}.bu .c svg{position:absolute;inset:12%;width:76%;height:76%;rotate:calc(var(--n,0)*1deg);transition:rotate .7s cubic-bezier(.3,1.7,.5,1)}.bu ul{position:absolute;inset:0;border-radius:50%;background:#fff;scale:.3;opacity:0;transition:.6s cubic-bezier(.2,1.2,.3,1)}.bu.on ul{scale:1;opacity:1}.bu:not(.on) ul{visibility:hidden}.bu li{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(calc(var(--i)*60deg)) translateY(calc(min(74vh,86vw)*-.36)) rotate(calc(var(--i)*-60deg));font:620 clamp(18px,2.6vh,28px) var(--dis)}.bu li a{display:grid;place-items:center;min-width:96px;min-height:48px;text-decoration:none;transition:color .2s}.bu li a:hover{color:var(--m)}
+</style></head><body id="topo">
+<!-- 1. Bússola (effect 26) -->
+<main id="s1" class="pc"><h1 class="so-leitor">Bússola</h1><nav class="bu on"><ul><li style="--i:0"><a href="#topo">Home</a></li><li style="--i:1"><a href="#topo">Trails</a></li><li style="--i:2"><a href="#topo">Maps</a></li><li style="--i:3"><a href="#topo">Shop</a></li><li style="--i:4"><a href="#topo">Journal</a></li><li style="--i:5"><a href="#topo">Contact</a></li></ul><button class="c" aria-expanded="true" aria-label="Open and close the menu"><svg viewBox="-50 -50 100 100"><circle r="47" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="1.5 6.700"/><path d="M0-40L11 0H-11z" fill="#c8452d"/><path d="M0 40L11 0H-11z" fill="#ece5d6"/><circle r="4.500" fill="#1e2a2f"/></svg></button></nav></main>
+<footer class="pe"><b>Bússola</b><span>Click the center</span><span class="nota-fim">Made-up brand for design study. <a href="../peca-bussola.html" hreflang="pt-BR" lang="pt-BR">Português</a></span></footer>
+<script src="../base/base.js"></script>
+<script>
+// Bússola
+{const b=$('.bu'),c=$('.c',b),l=$$('li a',b);let n=0;const v=g=>{let d=((g-n)%360+540)%360-180;n+=d;b.style.setProperty('--n',n)};c.onclick=()=>{const o=b.classList.toggle('on');c.setAttribute('aria-expanded',o);n+=360;b.style.setProperty('--n',n)};l.forEach((a,i)=>{a.onpointerenter=a.onfocus=()=>v(i*60);a.onclick=e=>e.preventDefault()});b.addEventListener('pointermove',e=>{if(b.classList.contains('on'))return;const r=b.getBoundingClientRect();v(Math.atan2(e.clientX-r.left-r.width/2,-(e.clientY-r.top-r.height/2))*180/Math.PI)});v(60)}
+</script>
+</body></html>

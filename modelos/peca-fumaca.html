@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fumaça: fumaça de letras</title>
+<meta name="description" content="A fumaça da xícara é feita de letras e sinais; o cursor abre um buraco e embaralha as de perto.">
+<!--modelo {"g":"mexe","nome":"Fumaça","area":"fumaça de letras","tipo":"componente","ideia":"A fumaça da xícara é feita de letras e sinais; o cursor abre um buraco e embaralha as de perto.","cores":{"fundo":"#f4f1ea","texto":"#23201c","marca":"#b5451f","detalhe":"#6b7d6a","superficie":"#e4e1db"},"letra":"Archivo fina, peso 280","efeitos":["20","37"]}-->
+<link rel="alternate" hreflang="en" href="en/peca-fumaca.html">
+<link rel="stylesheet" href="base/base.css">
+<style>
+:root{--f:#f4f1ea;--t:#23201c;--m:#b5451f;--s:#e4e1db;--l:#cac7c1;--ts:#23201c;--sm:#f4f1ea;--mt:#b5451f;--mm:#9c3b1b;--a:#6b7d6a;--dis:Archivo,"Arial Narrow",Arial,sans-serif;--peso:280;--larg:108%;--caixa:none;--esp:-.045em;--alt:1;--esc:0.94;--esc3:1;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:0px;--rb:0px}
+/* Fumaça */
+.fm2{position:absolute;inset:0;z-index:-1}.fm2 canvas{width:100%;height:100%}.fm2 .obj{position:absolute;right:16%;bottom:3%;width:min(26vw,300px);height:auto}.fmt{justify-self:start;max-width:560px;display:grid;gap:14px}@media(max-width:760px){.fmt{align-self:start}.fm2 .obj{right:27%;width:46vw}}
+</style></head><body id="topo">
+<!-- 1. Fumaça (efeito 37, 20) -->
+<main id="s1" class="pc"><div class="fm2"><canvas></canvas><svg data-x class="obj " viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b2b17"/><stop offset="0.2" stop-color="#b5451f"/><stop offset="0.34" stop-color="#d4937d"/><stop offset="0.5" stop-color="#b5451f"/><stop offset="0.82" stop-color="#8e371b"/><stop offset="1" stop-color="#642816"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#564137"/><stop offset="1" stop-color="#2f1c14"/></linearGradient></defs><ellipse cx="190" cy="328" rx="156" ry="26" fill="#8b361a"/><ellipse cx="190" cy="320" rx="156" ry="24" fill="#c77255"/><path d="M284 172c70-16 82 84-16 86" fill="none" stroke="#a33f1d" stroke-width="24"/><path d="M76 146h228c0 104-32 170-114 170S76 250 76 146z" fill="url(#g1)"/><ellipse cx="190" cy="146" rx="114" ry="27" fill="#d38f79"/><ellipse cx="190" cy="149" rx="98" ry="20" fill="url(#g2)"/><path d="M190 162c-30-2-46-10-40-16s26 0 40 4c14-4 34-10 40-4s-10 14-40 16z" fill="#b4aba6"/><path class="vapor" d="M150 104c-16-22 16-34 0-58M196 98c-18-26 18-40 0-68M242 104c-16-22 16-34 0-58" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".42"/></svg></div><div class="fmt"><h1>O café<br>escreve</h1><p class="gde">Moído na hora, servido sem pressa.</p></div></main>
+<footer class="pe"><b>Fumaça</b><span>Sopre com o cursor</span><span class="nota-fim">Marca inventada para estudo de design. <a href="en/peca-fumaca.html" hreflang="en" lang="en">English</a></span></footer>
+<script src="base/base.js"></script>
+<script>
+// Fumaça
+{const m=cursor($('.pc')),L='cafépretoquenteforte·.,:;*~',o=$('.fm2 .obj');tela($('.fm2 canvas'),(c,w,h,t)=>{m.anda();c.clearRect(0,0,w,h);const s=w<760?13:15,r=o.getBoundingClientRect(),q=$('.fm2').getBoundingClientRect(),X=r.left-q.left+r.width/2,Y=r.top-q.top+r.height*.34;c.font='500 '+(s+1)+'px Consolas,monospace';c.textAlign='center';for(let y=Y;y>-s;y-=s*1.15){const u=(Y-y)/Y,e=(.32+u*1.5)*r.width*.5,cx=X+Math.sin(u*5-t*.9)*r.width*.26*u-u*u*w*.12;for(let x=Math.round((cx-e)/s)*s;x<cx+e;x+=s){const d=Math.abs(x-cx)/e,n=Math.sin(x*.031+t*.7+y*.017)*Math.sin(y*.026+t*1.5-x*.011)+Math.sin((x-y)*.019-t*.6)*.6;let a=(1-d*d)*(1-u*.9)*(.62+n*.62);const D=Math.hypot(x-m.x,y-m.y),k=Math.max(0,1-D/130)*m.on;a*=1-k*1.3;if(a<.07)continue;const i=Math.abs(Math.floor(x/s*7+y/s*13+t*(k>.05?22:1.6)))%L.length;c.fillStyle=k>.05?'#b5451f':'#23201c';c.globalAlpha=Math.min(.95,a);c.fillText(L[i],x+k*(x-m.x)*.4,y+k*(y-m.y)*.4)}}c.globalAlpha=1})}
+</script>
+</body></html>

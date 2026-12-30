@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Text that comes out of blur</title>
+<!--efeito {"n":"Text that comes out of blur","g":"Text","t":["blur-in","letra-a-letra"],"a":"clica","q":"Titles on calm or luxury sites. Replaces the \"slide up\" everyone uses.","c":"Each letter goes from 12 px of blur in the accent color to sharp in the text color in 0.5 s, 22 ms apart. Around 20 letters in transition at once."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#f7f6f4;color:#141414;display:grid;place-items:center;min-height:100vh;cursor:pointer}h1{font:500 clamp(30px,5.6vw,84px)/1.08 var(--sans);letter-spacing:-.04em;max-width:17ch;padding:6vw}h1 em{font-family:var(--serifa);letter-spacing:-.02em}h1 b{font-weight:inherit;white-space:nowrap}h1 i{font-style:inherit;display:inline-block;animation:n .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*22ms)}@keyframes n{0%{opacity:0;filter:blur(12px);color:#c98a2b}55%{color:#c98a2b}100%{opacity:1;filter:blur(0)}}@media(prefers-reduced-motion:reduce){h1 i{animation:none}}
+</style></head><body>
+<h1>Every piece leaves the bench <em>ready to last</em> a lifetime.</h1>
+<script>
+// shared helpers
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const h=$('h1');h.setAttribute('aria-label',h.textContent);let i=0;
+(function quebra(no){[...no.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createElement('span');f.setAttribute('aria-hidden','true');f.innerHTML=c.textContent.split(/(\s+)/).map(p=>p.trim()?`<b>${[...p].map(l=>`<i style="--i:${i++}">${l}</i>`).join('')}</b>`:p).join('');c.replaceWith(f)}else quebra(c)})})(h);
+document.body.onclick=()=>$$('h1 i').forEach(e=>{e.style.animation='none';e.offsetWidth;e.style.animation=''});
+</script>
+</body></html>

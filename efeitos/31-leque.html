@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cartões em leque</title>
+<!--efeito {"n":"Cartões em leque","g":"Interface","t":["leque","arco-produtos","carrossel-3d"],"a":"mexe","q":"Poucas opções visuais com clima de baralho: produtos, equipe, depoimentos.","c":"Os cartões giram em torno de um ponto bem abaixo da tela. O que está sob o cursor sobe e os vizinhos abrem espaço conforme a distância."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#efe9df;min-height:100vh;overflow:hidden}.l{position:absolute;left:50%;top:22vh;scale:var(--k,1);transform-origin:0 0}.l button{position:absolute;width:210px;height:300px;margin-left:-105px;border:6px solid #fff;border-radius:18px;background-size:cover;background-position:center;transform-origin:50% 900px;transition:transform .55s cubic-bezier(.2,1.35,.3,1);box-shadow:0 14px 34px #0003;cursor:pointer;padding:0;will-change:transform}
+</style></head><body>
+<div class="l"></div>
+<script>
+// base comum
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// foto(n): paisagem desenhada só para o exemplo. Troque por url("sua-foto.webp")
+const foto=i=>{const c=[['#ffb36b','#e4572e','#5b1a3a','#1d0b26'],['#cfeaff','#3f88c5','#1b4965','#0b2033'],['#e4f5c6','#79b473','#2f5d50','#12302b'],['#f9cfff','#9b5de5','#4a2c82','#1a1038'],['#ffe8a3','#f4a259','#8c5e3c','#33231a'],['#dde7ee','#7d98a1','#3a4f59','#141c21']][i%6],m=(y,a,f,k)=>{let d='M0 600';for(let x=0;x<=900;x+=20)d+='L'+x+' '+(y+Math.sin(x/f+i*2+k)*a+Math.sin(x/(f*.37)+i)*a*.35|0);return d+'L900 600Z'};return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice"><linearGradient id="g" x2="0" y2="1"><stop stop-color="'+c[1]+'"/><stop offset=".8" stop-color="'+c[0]+'"/></linearGradient><rect width="900" height="600" fill="url(#g)"/><circle cx="'+(220+i*97%460)+'" cy="'+(190+i*31%90)+'" r="'+(46+i*13%40)+'" fill="'+['#ffd9a0','#ffe9a8','#fff2b0','#ffd9f2','#fff4d2','#f7d3a4'][i%6]+'"/><path d="'+m(330,60,130,0)+'" fill="'+c[2]+'" opacity=".55"/><path d="'+m(420,45,90,2)+'" fill="'+c[2]+'"/><path d="'+m(510,30,70,4)+'" fill="'+c[3]+'"/></svg>').replace(/'/g,'%27')+'")'};
+
+const l=$('.l'),N=9;l.innerHTML=Array.from({length:N},(_,i)=>`<button aria-label="Cartão ${i+1}" style="background-image:${foto(i).replace(/"/g,'&quot;')}"></button>`).join('');const B=$$('button',l);let q=-1;
+const arruma=()=>{l.style.setProperty('--k',Math.min(1,innerWidth/900));B.forEach((b,i)=>{const p=i-(N-1)/2,d=i-q,ab=q<0||!d?0:Math.sign(d)*7/Math.abs(d);b.style.transform=`rotate(${p*7.5+ab}deg) translateY(${i===q?-46:0}px) scale(${i===q?1.08:1})`})};
+B.forEach(b=>b.style.transform='translateY(80vh)');setTimeout(arruma,80);l.onpointerover=l.onfocusin=e=>{const i=B.indexOf(e.target);if(i>=0&&i!==q){q=i;arruma()}};l.onpointerleave=()=>{q=-1;arruma()};addEventListener('resize',arruma);
+</script>
+</body></html>

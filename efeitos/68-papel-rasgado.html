@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Papel que rasga</title>
+<!--efeito {"n":"Papel que rasga","g":"Rolagem","t":["papel-rasgado","secoes-cobrem","colagem"],"a":"rola","q":"Revista, show, feira de rua, campanha. Passagem forte entre duas partes.","c":"A folha de cima é uma imagem cortada em duas por clip-path com a mesma linha irregular, gerada uma vez com sorteio fixo. As metades se afastam e giram; a borda branca é uma cópia da mesma linha, um pouco deslocada."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#f6c915}.palco{background:#f6c915;color:#1c1206}.f{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:900 clamp(50px,13vw,210px)/.8 var(--pesada);letter-spacing:-.07em;text-transform:uppercase}.m{position:absolute;inset:0;will-change:transform}.m div{position:absolute;inset:0}.m .p{background:#fffaf0}.m .g{background:#d2261c;color:#fffaf0;display:grid;place-items:center;font:900 clamp(50px,13vw,210px)/.8 var(--pesada);letter-spacing:-.07em;text-transform:uppercase;text-align:center}
+</style></head><body>
+<section id="s" style="height:280vh"><div class="palco"><p class="f">Hoje<br>tem</p><div class="m" aria-hidden="true"><div class="p"></div><div class="g">Rua<br>fechada</div></div><div class="m" aria-hidden="true"><div class="p"></div><div class="g">Rua<br>fechada</div></div></div></section>
+<script>
+// base comum
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// cena(el,fn): fn recebe de 0 a 1 enquanto a seção alta passa pela tela, com um atraso leve que deixa a rolagem macia
+function cena(el,fn){let s=-1;addEventListener('resize',()=>s=-1);(function f(){const r=el.getBoundingClientRect(),alvo=lim(-r.top/Math.max(1,r.height-innerHeight));let n=s<0||calmo?alvo:s+(alvo-s)*.14;if(Math.abs(alvo-n)<.0004)n=alvo;if(n!==s){s=n;fn(s)}requestAnimationFrame(f)})()}
+
+let r=7;const sorte=()=>(r=r*16807%2147483647)/2147483647,L=Array.from({length:46},(_,i)=>[i/45*100,50+Math.sin(i/6)*5+(sorte()-.5)*3.4]);
+const corte=(lado,des)=>{const l=L.map(([y,x])=>[x+des+(des?(sorte()-.5)*.9:0),y]);return 'polygon('+(lado?[...l,[130,100],[130,0]]:[...l,[-30,100],[-30,0]]).map(p=>p[0].toFixed(2)+'% '+p[1].toFixed(2)+'%').join(',')+')'};
+const M=$$('.m');M.forEach((m,i)=>{m.children[0].style.clipPath=corte(i,i?-1.3:1.3);m.children[1].style.clipPath=corte(i,0)});
+cena($('#s'),p=>{const k=suave(faixa(p,.08,.86));M.forEach((m,i)=>{const s=i?1:-1;m.style.transform='translate('+s*k*68+'%,'+k*12+'%) rotate('+s*k*13+'deg)'})});
+</script>
+</body></html>

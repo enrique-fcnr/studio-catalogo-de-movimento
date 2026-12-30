@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Living matter in 3D</title>
+<!--efeito {"n":"Living matter in 3D","g":"New on the web","t":["objeto-morph","objeto-3d-hero","camera-entra"],"a":"rola","q":"The main scene of an immersive site with no ready model: technology, perfume, music, energy, AI. One per site.","c":"three.js with WebGPU and TSL. The shape is a sphere deformed by noise on the graphics card; the scroll changes its agitation, color and camera distance, and the cursor moves the light. Where there is no WebGPU, three.js itself uses WebGL 2. It is the only effect here that loads a library."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#100c0a;color:#fff}.palco canvas{position:absolute;inset:0;width:100%!important;height:100%!important}.f{position:absolute;left:5vw;bottom:9vh;max-width:10ch;font:700 clamp(34px,7vw,108px)/.92 var(--sans);letter-spacing:-.055em;opacity:0;text-shadow:0 2px 28px #100c0a99}.palco::after{content:'';position:absolute;inset:45% 0 0;background:linear-gradient(#100c0a00,#100c0acc)}.f{z-index:1}#falha{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#ff9b6b,#c23a1d 18%,#100c0a 46%);transition:opacity .8s}
+</style></head><body>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.js","three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.js","three/tsl":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.tsl.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<section id="s" style="height:420vh"><div class="palco"><div id="falha"></div><h1 class="f">It starts quiet.</h1><p class="f">Then it breathes.</p><p class="f">Then it takes over.</p></div></section>
+<script>
+// shared helpers
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// cena(el,fn): fn gets 0 to 1 while the tall section crosses the screen, with a slight lag that keeps scrolling smooth
+function cena(el,fn){let s=-1;addEventListener('resize',()=>s=-1);(function f(){const r=el.getBoundingClientRect(),alvo=lim(-r.top/Math.max(1,r.height-innerHeight));let n=s<0||calmo?alvo:s+(alvo-s)*.14;if(Math.abs(alvo-n)<.0004)n=alvo;if(n!==s){s=n;fn(s)}requestAnimationFrame(f)})()}
+
+const palco=$('.palco'),fr=$$('.f');let P=0,mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+cena($('#s'),p=>{P=p;fr.forEach((f,i)=>{const a=i/3;f.style.opacity=(i?faixa(p,a,a+.07):1)*(i<2?1-faixa(p,a+.25,a+.32):1)})});
+(async()=>{
+ const T=await import('three/webgpu'),{Fn,uniform,vec3,positionGeometry,dot,sin,cos,normalize,cross,varying,transformNormalToView,mix:mistura,color,smoothstep}=await import('three/tsl'),{RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+ // in a project: npm i three, and these become normal imports at the top
+ const r=new T.WebGPURenderer({antialias:true,alpha:true});await r.init();r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));r.toneMapping=T.ACESFilmicToneMapping;palco.insertBefore(r.domElement,fr[0]);
+ const c=new T.Scene,cam=new T.PerspectiveCamera(35,1,.1,50);c.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;c.environmentIntensity=.55;
+ const luz=new T.PointLight('#ffb08a',40);c.add(luz);const fria=new T.PointLight('#5a7bff',26);fria.position.set(-3,-2,2);c.add(fria);
+ const forca=uniform(.05),tempo=uniform(0),fase=uniform(0),freq=uniform(1.1);
+ // crossed sine waves: they look like noise and compile much faster than mx_noise_float
+ const onda=q=>dot(sin(q),cos(q.yzx.mul(1.13))).mul(.4),ruido=Fn(([p])=>{const q=p.mul(freq.mul(2.5)).add(vec3(0,tempo,tempo.mul(.4)));return onda(q.add(sin(q.zxy.mul(.7)).mul(1.1))).add(onda(p.mul(freq.mul(5.6)).sub(vec3(tempo,0,1.7))).mul(.34))});
+ const lugar=Fn(([p])=>p.add(p.mul(ruido(p)).mul(forca)));
+ const n=normalize(positionGeometry),t=normalize(cross(n,vec3(.31,.9,.17))),b=cross(n,t),e=.012,p0=lugar(n),p1=lugar(normalize(n.add(t.mul(e)))),p2=lugar(normalize(n.add(b.mul(e))));
+ const m=new T.MeshPhysicalNodeMaterial({roughness:.24,clearcoat:1,clearcoatRoughness:.12,iridescence:.9,iridescenceIOR:1.6});
+ m.positionNode=p0;
+ // clearcoat has its own normal: without the second assignment it reflects the smooth sphere and leaves a gray halo
+ m.normalNode=m.clearcoatNormalNode=normalize(varying(transformNormalToView(normalize(cross(p1.sub(p0),p2.sub(p0))))));
+ const alto=varying(smoothstep(-.5,.7,ruido(n)));m.colorNode=mistura(mistura(color('#2a0f0a'),color('#ff5a2c'),alto),mistura(color('#0b0626'),color('#6a1fd0'),alto),fase);
+ const o=new T.Mesh(new T.IcosahedronGeometry(1,innerWidth<700?40:72),m);c.add(o);
+ const olha=()=>{cam.position.z=mix(innerWidth<700?7.4:5,innerWidth<700?3.6:2.5,suave(P))};const tela=()=>{const w=palco.clientWidth,h=palco.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};tela();addEventListener('resize',tela);
+ // compiles everything before showing, without blocking the scroll; until then the background glow stays
+ olha();await r.compileAsync(c,cam);let x=0,y=0,vis=true,t0=0;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(palco);
+ r.setAnimationLoop(ms=>{if(!vis)return;const d=Math.min(.05,(ms-t0)/1000);t0=ms;x+=(mx-x)*.05;y+=(my-y)*.05;if(!calmo)tempo.value+=d*mix(.12,.5,P);forca.value=mix(.07,.62,suave(P));freq.value=mix(1,1.7,P);fase.value=faixa(P,.35,.9);
+  luz.position.set(x*8,2.4-y*7,3);o.rotation.set(y*.5,x*.9+P*2.4,0);o.position.x=innerWidth<700?0:mix(.75,0,faixa(P,.3,.9));olha();r.render(c,cam)});
+ $('#falha').style.opacity=0;document.documentElement.dataset.motor=r.backend.isWebGPUBackend?'webgpu':'webgl2';
+})().catch(e=>console.warn('Without 3D, the background image stays:',e.message));
+</script>
+</body></html>

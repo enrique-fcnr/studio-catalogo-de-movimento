@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carregamento que vira abertura</title>
+<!--efeito {"n":"Carregamento que vira abertura","g":"Interface","t":["loader-vira-hero","numeros","mascara-cresce"],"a":"clica","q":"Página com imagens pesadas: a espera já é a primeira cena, sem corte entre o contador e o site.","c":"O contador segue as imagens de verdade (Promise por imagem) e nunca fica mais de 2,5 s na tela. No fim, a barra cresce em altura e vira a própria foto de abertura; o número sai e o título entra."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#1b1035;color:#fff;height:100vh;overflow:hidden;cursor:pointer}.b{position:fixed;inset:0;background-size:cover;background-position:center;clip-path:inset(50% 100% calc(50% - 6px) 0);transition:clip-path 1s cubic-bezier(.7,0,.15,1)}.b::after{content:"";position:absolute;inset:0;background:linear-gradient(#1b103500,#1b1035aa)}.n{position:fixed;left:4vw;bottom:calc(50% + 14px);font:800 clamp(72px,15vw,230px)/.8 var(--sans);letter-spacing:-.07em;font-variant-numeric:tabular-nums;transition:.5s}h1{position:fixed;left:4vw;right:4vw;bottom:7vh;font:800 clamp(42px,9.6vw,150px)/.88 var(--sans);letter-spacing:-.06em;clip-path:inset(0 0 100%);transform:translateY(40%);transition:.8s .55s cubic-bezier(.2,.9,.2,1)}.ok .b{clip-path:inset(0)}.ok .n{opacity:0;transform:translateY(-30px)}.ok h1{clip-path:inset(-20% -5%);transform:none}
+</style></head><body>
+<div class="b"></div><p class="n" role="status">0</p><h1>Noite aberta até as cinco</h1>
+<script>
+// base comum
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// foto(n): paisagem desenhada só para o exemplo. Troque por url("sua-foto.webp")
+const foto=i=>{const c=[['#ffb36b','#e4572e','#5b1a3a','#1d0b26'],['#cfeaff','#3f88c5','#1b4965','#0b2033'],['#e4f5c6','#79b473','#2f5d50','#12302b'],['#f9cfff','#9b5de5','#4a2c82','#1a1038'],['#ffe8a3','#f4a259','#8c5e3c','#33231a'],['#dde7ee','#7d98a1','#3a4f59','#141c21']][i%6],m=(y,a,f,k)=>{let d='M0 600';for(let x=0;x<=900;x+=20)d+='L'+x+' '+(y+Math.sin(x/f+i*2+k)*a+Math.sin(x/(f*.37)+i)*a*.35|0);return d+'L900 600Z'};return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice"><linearGradient id="g" x2="0" y2="1"><stop stop-color="'+c[1]+'"/><stop offset=".8" stop-color="'+c[0]+'"/></linearGradient><rect width="900" height="600" fill="url(#g)"/><circle cx="'+(220+i*97%460)+'" cy="'+(190+i*31%90)+'" r="'+(46+i*13%40)+'" fill="'+['#ffd9a0','#ffe9a8','#fff2b0','#ffd9f2','#fff4d2','#f7d3a4'][i%6]+'"/><path d="'+m(330,60,130,0)+'" fill="'+c[2]+'" opacity=".55"/><path d="'+m(420,45,90,2)+'" fill="'+c[2]+'"/><path d="'+m(510,30,70,4)+'" fill="'+c[3]+'"/></svg>').replace(/'/g,'%27')+'")'};
+
+const b=$('.b'),n=$('.n');b.style.backgroundImage=foto(9);
+// ponha aqui as imagens que a abertura precisa
+const imagens=[1,2,3,4,5,9].map(i=>foto(i).slice(5,-2));
+function carrega(){document.body.classList.remove('ok');let prontas=0,x=0,t0=performance.now();b.style.transition='none';imagens.forEach(u=>{const i=new Image;i.onload=i.onerror=()=>prontas++;i.src=u});
+(function f(t){const q=Math.min(prontas/imagens.length,(t-t0)/1400),alvo=t-t0>2500?1:lim(q);x+=(alvo-x)*.12;if(alvo===1&&x>.985)x=1;n.textContent=Math.round(x*100);b.style.clipPath='inset(50% '+(100-x*100)+'% calc(50% - 6px) 0)';if(x<1&&!calmo)return requestAnimationFrame(f);n.textContent=100;b.offsetWidth;b.style.transition='';b.style.clipPath='';document.body.classList.add('ok')})(t0)}
+carrega();document.body.onclick=carrega;
+</script>
+</body></html>

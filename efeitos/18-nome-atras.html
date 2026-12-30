@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nome atrás do produto, com troca de sabor</title>
+<!--efeito {"n":"Nome atrás do produto, com troca de sabor","g":"Texto","t":["nome-atras","cor-por-secao","seletor-produto","texto-estica"],"a":"rola","q":"Bebida, comida, moda, carro: produto com variações.","c":"Três camadas: nome gigante, produto, detalhes. A cada variação mudam fundo, cor do produto e nome; as letras entram esticadas de baixo, e o produto dá um giro curto."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.palco{background:#e8751a;transition:background .7s;color:#fff}.n{position:absolute;display:flex;font:900 21vw/1 var(--pesada);letter-spacing:-.07em;top:50%;transform:translateY(-58%)}.n i{font-style:normal;display:block;transform-origin:50% 100%;animation:s .7s cubic-bezier(.2,1.2,.3,1) both;animation-delay:calc(var(--i)*35ms)}@keyframes s{from{transform:scaleY(0) translateY(40%)}}svg{position:relative;height:76vh;filter:drop-shadow(0 30px 40px #0005);transition:transform .8s cubic-bezier(.2,1.3,.3,1)}svg path,svg rect{transition:fill .7s}.d{position:absolute;right:5vw;bottom:9vh;max-width:22ch;font:500 17px/1.4 var(--sans)}.s{position:absolute;left:5vw;bottom:9vh;display:flex;gap:10px}.s button{width:44px;height:44px;border-radius:50%;border:3px solid #fff5;cursor:pointer}.s button[aria-pressed=true]{border-color:#fff}@media(max-width:700px){svg{height:44vh}.n{font-size:31vw}.d{right:auto;left:5vw;bottom:calc(9vh + 60px)}}
+</style></head><body>
+<section id="s" style="height:400vh"><div class="palco"><span class="so-leitor" id="lido" aria-live="polite"></span><div class="n" aria-hidden="true"></div><svg viewBox="0 0 200 440"><path id="g" fill="#ffb03b" d="M78 8h44v70c0 26 38 42 38 92v220c0 26-16 42-42 42H82c-26 0-42-16-42-42V170c0-50 38-66 38-92Z"/><rect x="72" width="56" height="26" rx="6" fill="#1b1512"/><rect x="40" y="215" width="120" height="118" fill="#fff8ea"/><path d="M58 60v320" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".28"/><text x="100" y="285" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#1b1512">seiva</text></svg><p class="d"></p><div class="s"></div></div></section>
+<script>
+// base comum
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// cena(el,fn): fn recebe de 0 a 1 enquanto a seção alta passa pela tela, com um atraso leve que deixa a rolagem macia
+function cena(el,fn){let s=-1;addEventListener('resize',()=>s=-1);(function f(){const r=el.getBoundingClientRect(),alvo=lim(-r.top/Math.max(1,r.height-innerHeight));let n=s<0||calmo?alvo:s+(alvo-s)*.14;if(Math.abs(alvo-n)<.0004)n=alvo;if(n!==s){s=n;fn(s)}requestAnimationFrame(f)})()}
+
+const V=[['CAJU','#e8751a','#ffb03b','Caju, limão-cravo e uma pitada de sal.'],['MATE','#1f6b45','#8fd16a','Erva torrada, capim-santo e gengibre.'],['UVA','#57218f','#c04cf0','Uva bordô, hibisco e pimenta-rosa.']],pal=$('.palco'),n=$('.n'),g=$('#g'),svg=$('svg'),sec=$('#s');let at=-1;
+$('.s').innerHTML=V.map((v,i)=>`<button aria-label="${v[0]}" style="background:${v[2]}"></button>`).join('');const bt=$$('.s button');
+const vai=i=>{if(i===at)return;const d=i>at?1:-1;at=i;const v=V[i];pal.style.background=v[1];g.style.fill=v[2];n.innerHTML=[...v[0]].map((l,k)=>`<i style="--i:${k}">${l}</i>`).join('');$('.d').textContent=v[3];$('#lido').textContent=v[0];bt.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));svg.animate(calmo?[]:[{transform:`translateX(${d*46}vw) rotate(${d*24}deg)`},{transform:'none'}],{duration:800,easing:'cubic-bezier(.2,1.1,.3,1)'})};
+bt.forEach((b,i)=>b.onclick=()=>scrollTo({top:sec.offsetTop+(sec.offsetHeight-innerHeight)*(i+.5)/V.length,behavior:'smooth'}));
+cena(sec,p=>vai(Math.min(V.length-1,p*V.length|0)));
+</script>
+</body></html>

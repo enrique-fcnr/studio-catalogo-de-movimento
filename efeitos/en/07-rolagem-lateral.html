@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sideways scroll</title>
+<!--efeito {"n":"Sideways scroll","g":"Scroll","t":["scroll-horizontal","linha-tempo"],"a":"rola","q":"Timeline, gallery or process with a clear order. On phones, switch to a finger swipe.","c":"The section is as tall as the sideways distance, so 1 px of scroll moves 1 px across. The photos move a little slower than the panels."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#101820;color:#fff}.t{position:absolute;left:0;top:0;height:100%;display:flex;gap:3vw;padding:14vh 6vw;will-change:transform}.p{width:46vw;flex:none;border-radius:18px;overflow:hidden;position:relative}.p.g{width:72vw}.p i{position:absolute;inset:0 -12%;background-size:cover;background-position:center}.p b{position:absolute;left:24px;bottom:20px;font:600 clamp(20px,3vw,42px)/1 var(--sans);letter-spacing:-.03em}.p span{position:absolute;right:20px;top:16px;font:500 14px var(--sans)}.a{width:40vw;flex:none;align-self:center;font:700 clamp(32px,6vw,88px)/.95 var(--sans);letter-spacing:-.05em}
+</style></head><body>
+<section id="s"><div class="palco" style="display:block"><div class="t"><div class="a">A full day at the bakery</div></div></div></section>
+<script>
+// shared helpers
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// cena(el,fn): fn gets 0 to 1 while the tall section crosses the screen, with a slight lag that keeps scrolling smooth
+function cena(el,fn){let s=-1;addEventListener('resize',()=>s=-1);(function f(){const r=el.getBoundingClientRect(),alvo=lim(-r.top/Math.max(1,r.height-innerHeight));let n=s<0||calmo?alvo:s+(alvo-s)*.14;if(Math.abs(alvo-n)<.0004)n=alvo;if(n!==s){s=n;fn(s)}requestAnimationFrame(f)})()}
+// foto(n): a landscape drawn just for this demo. Replace it with url("your-photo.webp")
+const foto=i=>{const c=[['#ffb36b','#e4572e','#5b1a3a','#1d0b26'],['#cfeaff','#3f88c5','#1b4965','#0b2033'],['#e4f5c6','#79b473','#2f5d50','#12302b'],['#f9cfff','#9b5de5','#4a2c82','#1a1038'],['#ffe8a3','#f4a259','#8c5e3c','#33231a'],['#dde7ee','#7d98a1','#3a4f59','#141c21']][i%6],m=(y,a,f,k)=>{let d='M0 600';for(let x=0;x<=900;x+=20)d+='L'+x+' '+(y+Math.sin(x/f+i*2+k)*a+Math.sin(x/(f*.37)+i)*a*.35|0);return d+'L900 600Z'};return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice"><linearGradient id="g" x2="0" y2="1"><stop stop-color="'+c[1]+'"/><stop offset=".8" stop-color="'+c[0]+'"/></linearGradient><rect width="900" height="600" fill="url(#g)"/><circle cx="'+(220+i*97%460)+'" cy="'+(190+i*31%90)+'" r="'+(46+i*13%40)+'" fill="'+['#ffd9a0','#ffe9a8','#fff2b0','#ffd9f2','#fff4d2','#f7d3a4'][i%6]+'"/><path d="'+m(330,60,130,0)+'" fill="'+c[2]+'" opacity=".55"/><path d="'+m(420,45,90,2)+'" fill="'+c[2]+'"/><path d="'+m(510,30,70,4)+'" fill="'+c[3]+'"/></svg>').replace(/'/g,'%27')+'")'};
+
+const t=$('.t'),D=[['6 am','The dough rests'],['9 am','First batch'],['12 pm','Full house'],['6 pm','Last table']];
+t.innerHTML+=D.map((d,i)=>`<div class="p ${i%2?'':'g'}"><i style="background-image:${foto(i).replace(/"/g,'&quot;')}"></i><b>${d[1]}</b><span>${d[0]}</span></div>`).join('');
+const s=$('#s'),im=$$('.p i');let d=0;const mede=()=>{d=t.scrollWidth-innerWidth;s.style.height=d+innerHeight+'px'};mede();addEventListener('resize',mede);
+cena(s,p=>{t.style.transform=`translateX(${-p*d}px)`;im.forEach(i=>{const r=i.parentNode.getBoundingClientRect();i.style.transform=`translateX(${((r.left+r.width/2)/innerWidth-.5)*-8}%)`})});
+</script>
+</body></html>

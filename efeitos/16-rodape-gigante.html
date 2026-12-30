@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rodapé com o nome gigante</title>
+<!--efeito {"n":"Rodapé com o nome gigante","g":"Rolagem","t":["nome-rodape","secoes-cobrem"],"a":"rola","q":"Quase todo site. É o efeito mais repetido deste catálogo: fecha a página como um cartaz.","c":"O rodapé fica preso embaixo da página e aparece quando a última seção sobe. O nome é medido e ajustado para ocupar 100% da largura; as letras sobem de trás de um corte."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#1a3cff}main{position:relative;z-index:1;background:#f6f6f3;color:#111;min-height:118vh;border-radius:0 0 36px 36px;padding:12vh 6vw;font:600 clamp(26px,4.4vw,64px)/1.05 var(--sans);letter-spacing:-.035em}footer{position:sticky;bottom:0;color:#fff;height:78vh;display:flex;flex-direction:column;justify-content:space-between;padding:6vh 0 0;overflow:hidden}nav{display:flex;gap:6vw;padding:0 4vw;font:500 16px/1.8 var(--sans);flex-wrap:wrap}nav a{color:inherit;display:block;text-decoration:none}nav a:hover{text-decoration:underline}#n{font:900 100px/.78 var(--pesada);letter-spacing:-.07em;white-space:nowrap;width:max-content;display:flex;overflow:hidden;padding-top:.06em}#n i{font-style:normal;display:block}
+</style></head><body>
+<main><p style="max-width:18ch">Termine a página com o nome bem grande. Quem chegou até aqui merece um final.</p></main>
+<footer><nav><div><a href="#">Trabalhos</a><a href="#">Serviços</a><a href="#">Contato</a></div><div><a href="#">LinkedIn</a><a href="#">GitHub</a></div></nav><span class="so-leitor">fermata</span><div id="n" aria-hidden="true"></div></footer>
+<script>
+// base comum
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// nome com g, j, p, q, y ou ç: dê padding-bottom:.2em ao #n, senão a perna da letra é cortada
+const n=$('#n');n.innerHTML=[...'fermata'].map(l=>`<i>${l}</i>`).join('');
+const cabe=()=>{n.style.fontSize='100px';n.style.fontSize=100*innerWidth/n.scrollWidth*.985+'px'};cabe();addEventListener('resize',cabe);
+const f=$('footer'),L=$$('i',n),m=$('main');let s=0;(function g(){const v=lim((innerHeight-m.getBoundingClientRect().bottom)/f.offsetHeight);s+=(v-s)*(calmo?1:.14);L.forEach((l,i)=>l.style.transform=`translateY(${(1-suave(faixa(s,.25+i*.05,.7+i*.05)))*105}%)`);requestAnimationFrame(g)})();
+</script>
+</body></html>

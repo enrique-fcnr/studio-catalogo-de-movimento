@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beam that transforms</title>
+<!--efeito {"n":"Beam that transforms","g":"Scroll","t":["varredura-cor","antes-depois","feixe-luz"],"a":"rola","q":"Before and after, draft and final, rough and polished.","c":"Two versions of the same image, one over the other. The top one is cut by clip-path at the position of a bright beam. It can be dragged too."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#0b0c0f;color:#fff}.q{position:relative;width:min(84vw,1100px);aspect-ratio:1.9;border-radius:20px;overflow:hidden;touch-action:pan-y;cursor:ew-resize}.q i{position:absolute;inset:0;background-size:cover;background-position:center}.q i:first-child{filter:grayscale(1) contrast(1.7) invert(.92) brightness(1.1)}.q b{position:absolute;top:-4%;bottom:-4%;width:3px;margin-left:-1px;background:#fff;box-shadow:0 0 26px 7px #ffd9a0,0 0 90px 30px #ff9d4188}.q span{position:absolute;bottom:18px;font:600 15px var(--sans);background:#000a;padding:6px 12px;border-radius:99px}
+</style></head><body>
+<section id="s" style="height:260vh"><div class="palco"><div class="q"><i></i><i></i><b></b><span style="left:18px">Final</span><span style="right:18px">Draft</span></div></div></section>
+<script>
+// shared helpers
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// cena(el,fn): fn gets 0 to 1 while the tall section crosses the screen, with a slight lag that keeps scrolling smooth
+function cena(el,fn){let s=-1;addEventListener('resize',()=>s=-1);(function f(){const r=el.getBoundingClientRect(),alvo=lim(-r.top/Math.max(1,r.height-innerHeight));let n=s<0||calmo?alvo:s+(alvo-s)*.14;if(Math.abs(alvo-n)<.0004)n=alvo;if(n!==s){s=n;fn(s)}requestAnimationFrame(f)})()}
+// foto(n): a landscape drawn just for this demo. Replace it with url("your-photo.webp")
+const foto=i=>{const c=[['#ffb36b','#e4572e','#5b1a3a','#1d0b26'],['#cfeaff','#3f88c5','#1b4965','#0b2033'],['#e4f5c6','#79b473','#2f5d50','#12302b'],['#f9cfff','#9b5de5','#4a2c82','#1a1038'],['#ffe8a3','#f4a259','#8c5e3c','#33231a'],['#dde7ee','#7d98a1','#3a4f59','#141c21']][i%6],m=(y,a,f,k)=>{let d='M0 600';for(let x=0;x<=900;x+=20)d+='L'+x+' '+(y+Math.sin(x/f+i*2+k)*a+Math.sin(x/(f*.37)+i)*a*.35|0);return d+'L900 600Z'};return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice"><linearGradient id="g" x2="0" y2="1"><stop stop-color="'+c[1]+'"/><stop offset=".8" stop-color="'+c[0]+'"/></linearGradient><rect width="900" height="600" fill="url(#g)"/><circle cx="'+(220+i*97%460)+'" cy="'+(190+i*31%90)+'" r="'+(46+i*13%40)+'" fill="'+['#ffd9a0','#ffe9a8','#fff2b0','#ffd9f2','#fff4d2','#f7d3a4'][i%6]+'"/><path d="'+m(330,60,130,0)+'" fill="'+c[2]+'" opacity=".55"/><path d="'+m(420,45,90,2)+'" fill="'+c[2]+'"/><path d="'+m(510,30,70,4)+'" fill="'+c[3]+'"/></svg>').replace(/'/g,'%27')+'")'};
+
+const q=$('.q'),[a,b]=$$('.q i'),l=$('.q b');a.style.backgroundImage=b.style.backgroundImage=foto(5);let mao=0;
+const poe=k=>{b.style.clipPath=`inset(0 ${(1-k)*100}% 0 0)`;l.style.left=k*100+'%'};
+cena($('#s'),p=>{if(!mao)poe(faixa(p,.05,.9))});
+q.onpointerdown=e=>{mao=1;q.setPointerCapture(e.pointerId);q.onpointermove=e=>{const r=q.getBoundingClientRect();poe(lim((e.clientX-r.left)/r.width))};q.onpointermove(e)};q.onpointerup=()=>{q.onpointermove=null};
+</script>
+</body></html>

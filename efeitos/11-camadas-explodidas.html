@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Produto que se abre em camadas</title>
+<!--efeito {"n":"Produto que se abre em camadas","g":"Rolagem","t":["camadas-explodidas","hotspot","desenho-tecnico"],"a":"rola","q":"Mostrar do que o produto (ou o sistema) é feito.","c":"Camadas em CSS 3D se afastam no eixo Z e as legendas entram com uma linha curta, uma por vez. Serve para produto físico e também para arquitetura de software."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#0e0f12;color:#e8e9ee}.x{perspective:1600px;width:min(46vw,440px);aspect-ratio:1.5;position:relative}.g{position:absolute;inset:0;transform-style:preserve-3d}.g i{position:absolute;inset:0;border-radius:22px;border:1px solid #fff3;display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:16px}.g i u{border-radius:5px;background:var(--u)}.l{position:absolute;right:5vw;font:500 clamp(14px,1.5vw,18px)/1.3 var(--sans);width:20vw;opacity:0}.l::before{content:"";position:absolute;right:calc(100% + 14px);top:.6em;width:9vw;height:1px;background:#fff6;transform:scaleX(var(--k,0));transform-origin:100% 0}.l b{display:block;font-size:1.25em}h2{position:absolute;left:5vw;top:9vh;font:700 clamp(28px,4.6vw,68px)/.95 var(--sans);letter-spacing:-.045em;max-width:9ch}
+</style></head><body>
+<section id="s" style="height:320vh"><div class="palco"><h2>Quatro camadas, nenhuma cola.</h2><div class="x"><div class="g"></div></div></div></section>
+<script>
+// base comum
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// cena(el,fn): fn recebe de 0 a 1 enquanto a seção alta passa pela tela, com um atraso leve que deixa a rolagem macia
+function cena(el,fn){let s=-1;addEventListener('resize',()=>s=-1);(function f(){const r=el.getBoundingClientRect(),alvo=lim(-r.top/Math.max(1,r.height-innerHeight));let n=s<0||calmo?alvo:s+(alvo-s)*.14;if(Math.abs(alvo-n)<.0004)n=alvo;if(n!==s){s=n;fn(s)}requestAnimationFrame(f)})()}
+
+const C=[['Teclas','PBT de 1,4 mm','#f3efe6','#cfc8b8'],['Contatos','Linear, 45 g','#2b2d35','#ff7a3d'],['Placa','Troca a quente','#0f5a44','#f0c75e'],['Base','Alumínio inteiro','#7d8697','#949db0']];
+const g=$('.g');g.innerHTML=C.map(c=>`<i style="background:${c[2]};--u:${c[3]}">${'<u></u>'.repeat(32)}</i>`).join('');C.forEach((c,i)=>$('.palco').insertAdjacentHTML('beforeend',`<div class="l" style="top:${20+i*17}vh"><b>${c[0]}</b>${c[1]}</div>`));
+const cam=$$('.g>i'),leg=$$('.l');
+cena($('#s'),p=>{const e=suave(faixa(p,.1,.55));g.style.transform=`rotateX(${mix(24,58,e)}deg) rotateZ(${mix(-8,-34,e)}deg) scale(${mix(1.15,.8,e)})`;cam.forEach((c,i)=>c.style.transform=`translateZ(${(1.5-i)*mix(8,120,e)}px)`);leg.forEach((l,i)=>{const k=suave(faixa(p,.52+i*.08,.64+i*.08));l.style.opacity=k;l.style.setProperty('--k',k)})});
+</script>
+</body></html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Placar: cartão de número com curva</title>
+<meta name="description" content="O número enorme muda conforme o dia tocado na curva, e o balão anda junto.">
+<!--modelo {"g":"mexe","nome":"Placar","area":"cartão de número com curva","tipo":"componente","ideia":"O número enorme muda conforme o dia tocado na curva, e o balão anda junto.","cores":{"fundo":"#f6c945","texto":"#1a1608","marca":"#1a1608","detalhe":"#d1401f","superficie":"#e6bc40"},"letra":"Archivo condensada, peso 900, caixa-alta","efeitos":["21","33"]}-->
+<link rel="alternate" hreflang="en" href="en/peca-placar.html">
+<link rel="stylesheet" href="base/base.css">
+<style>
+:root{--f:#f6c945;--t:#1a1608;--m:#1a1608;--s:#e6bc40;--l:#caa539;--ts:#1a1608;--sm:#f6c945;--mt:#1a1608;--mm:#161307;--a:#d1401f;--dis:Archivo,"Arial Narrow",Arial,sans-serif;--peso:900;--larg:62%;--caixa:uppercase;--esp:-.012em;--alt:0.9;--esc:1.26;--esc3:1.16;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:28px;--rb:99px}
+/* Placar */
+.pk{width:min(760px,100%);background:#1a1608;color:#f6c945;border-radius:var(--r);padding:34px;position:relative;overflow:hidden;height:min(72vh,540px);touch-action:pan-y}.pk .n{font:900 clamp(110px,22vw,250px)/.8 var(--dis);font-stretch:62%;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.pk svg{position:absolute;inset:auto 0 0;width:100%;height:56%;overflow:visible}.pk .bl2{position:absolute;left:0;top:0;background:#d1401f;color:#fff;font-weight:700;padding:7px 14px;border-radius:20px;white-space:nowrap;pointer-events:none}
+</style></head><body id="topo">
+<!-- 1. Placar (efeito 21, 33) -->
+<main id="s1" class="pc"><div class="pk"><h1 style="font-size:28px">Pães vendidos no dia</h1><div class="n">0</div><svg viewBox="0 0 700 260" preserveAspectRatio="none" aria-hidden="true"><path class="a" fill="#f6c945" opacity=".2"/><path class="l" fill="none" stroke="#f6c945" stroke-width="5" vector-effect="non-scaling-stroke"/></svg><span class="bl2"></span></div></main>
+<footer class="pe"><b>Placar</b><span>Passe pela curva</span><span class="nota-fim">Marca inventada para estudo de design. <a href="en/peca-placar.html" hreflang="en" lang="en">English</a></span></footer>
+<script src="base/base.js"></script>
+<script>
+// Placar
+{const e=$('.pk'),m=cursor(e),V=[212,260,240,318,402,610,556,248,270,301,344,428,655,590,262,288,310,372,455,702,640],D='dom,seg,ter,qua,qui,sex,sáb'.split(','),n=V.length-1,P=V.map((v,i)=>[i/n*700,250-v/740*236]);let d='M'+P[0];for(let i=0;i<n;i++){const a=P[i],b=P[i+1],x=(a[0]+b[0])/2;d+='C'+x+' '+a[1]+' '+x+' '+b[1]+' '+b}$('.l',e).setAttribute('d',d);$('.a',e).setAttribute('d',d+'V260H0z');const N=$('.n',e),b=$('.bl2',e),s=$('svg',e);let x=.92;laco(e,()=>{m.anda();x+=((m.al?lim(m.ax/e.clientWidth):.92)-x)*(calmo?1:.13);const f=x*n,i=Math.min(n-1,Math.floor(f)),q=suave(f-i),v=mix(V[i],V[i+1],q);N.textContent=Math.round(v);const y=e.clientHeight*.44+(mix(P[i][1],P[i+1][1],q)/260)*e.clientHeight*.56,k=Math.round(f);b.textContent=D[(k+1)%7];const w=b.offsetWidth;b.style.transform='translate('+lim(x*e.clientWidth-w/2,8,e.clientWidth-w-8)+'px,'+(y-50)+'px)'})}
+</script>
+</body></html>

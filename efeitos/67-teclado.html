@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Página que responde ao teclado</title>
+<!--efeito {"n":"Página que responde ao teclado","g":"Interface","t":["reage-teclado","letra-viva","peso-variavel"],"a":"clica","q":"Estúdio, curso de programação, fonte tipográfica, jogo. Uma surpresa para quem mexe.","c":"Cada tecla vira uma letra enorme com cor e forma sorteadas a partir do próprio código da letra, então a mesma tecla dá sempre o mesmo desenho. No celular, tocar escreve a palavra letra por letra."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#fff;height:100vh;overflow:hidden;cursor:pointer;color:#111;transition:background .25s}.k{position:fixed;inset:0;display:grid;place-items:center;font:900 min(78vh,80vw)/.8 var(--pesada);color:var(--t);overflow:hidden}.k i{position:absolute;left:50%;top:50%;width:min(86vh,86vw);aspect-ratio:1;margin:calc(min(86vh,86vw)*-.5);background:var(--f);border-radius:var(--r);rotate:var(--g)}.k b{position:relative;font-weight:inherit;padding-bottom:.06em}p{position:fixed;left:28px;bottom:24px;z-index:2;font:650 19px var(--sans)}
+</style></head><body>
+<div id="q"></div><p>Digite qualquer letra, ou toque na tela</p>
+<script>
+// base comum
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const C=[['#ffd23f','#e2432b','#fff'],['#1f3fd0','#9be8c4','#0a1d3f'],['#e2432b','#ffc2d9','#7a0d25'],['#0f7a50','#d7ff3e','#0b3a27'],['#c9b6ff','#2a1550','#fff'],['#111','#ff8f6b','#111']],R=['50%','0','28%','50% 50% 0 50%','50% 0 50% 0'],palavra='OLHA';let n=0;
+function mostra(l){const x=l.toUpperCase(),k=x.charCodeAt(0),[a,f,t]=C[k%6],e=document.createElement('div');e.className='k';e.style.cssText='--f:'+f+';--t:'+t+';--r:'+R[k%5]+';--g:'+k*37%90+'deg';e.innerHTML='<i></i><b></b>';e.lastChild.textContent=x;document.body.style.background=a;$('p').style.color=k%6===1||k%6===5||k%6===3||k%6===2?'#fff':'#111';$('#q').replaceChildren(e);if(calmo)return;e.firstChild.animate([{transform:'scale(0) rotate(-120deg)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,1.4,.4,1)'});e.lastChild.animate([{transform:'translateY(60%) scale(.4,1.5)'},{transform:'scale(1.12,.86)',offset:.6},{transform:'none'}],{duration:460,easing:'cubic-bezier(.2,.8,.3,1)'})}
+addEventListener('keydown',e=>{if(e.key.length===1&&!e.ctrlKey&&!e.metaKey&&/[\p{L}\d]/u.test(e.key))mostra(e.key)});document.body.addEventListener('click',()=>mostra(palavra[++n%palavra.length]));mostra(palavra[0]);
+</script>
+</body></html>

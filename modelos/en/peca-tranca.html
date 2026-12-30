@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trança: ribbons of light</title>
+<meta name="description" content="Three ribbons braid vertically, pass behind one another and loosen near the cursor.">
+<!--modelo {"g":"mexe","nome":"Trança","area":"ribbons of light","tipo":"component","ideia":"Three ribbons braid vertically, pass behind one another and loosen near the cursor.","cores":{"fundo":"#190b24","texto":"#ffeef8","marca":"#ff6fb1","detalhe":"#8a7bff","superficie":"#2a1c34"},"letra":"Archivo thin, weight 280","efeitos":["39"]}-->
+<link rel="alternate" hreflang="pt-BR" href="../peca-tranca.html">
+<link rel="stylesheet" href="../base/base.css">
+<style>
+:root{--f:#190b24;--t:#ffeef8;--m:#ff6fb1;--s:#2a1c34;--l:#47384e;--ts:#ffeef8;--sm:#190b24;--mt:#ff6fb1;--mm:#db5f98;--a:#8a7bff;--dis:Archivo,"Arial Narrow",Arial,sans-serif;--peso:280;--larg:108%;--caixa:none;--esp:-.045em;--alt:1;--esc:0.94;--esc3:1;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:0px;--rb:0px}
+/* Trança */
+.ta{justify-self:start;display:grid;gap:18px;max-width:520px;z-index:1}@media(max-width:760px){.ta{align-self:end}}
+</style></head><body id="topo">
+<!-- 1. Trança (effect 39) -->
+<main id="s1" class="pc"><canvas class="tudo"></canvas><div class="ta"><h1>Three threads,<br>one rope</h1><p class="gde">Dance company. October season.</p></div></main>
+<footer class="pe"><b>Trança</b><span>Loosen the braid</span><span class="nota-fim">Made-up brand for design study. <a href="../peca-tranca.html" hreflang="pt-BR" lang="pt-BR">Português</a></span></footer>
+<script src="../base/base.js"></script>
+<script>
+// Trança
+{const m=cursor($('.pc')),C=[[255,111,177],[138,123,255],[255,196,120]];tela($('.pc canvas'),(c,w,h,t)=>{m.anda(.08);c.clearRect(0,0,w,h);const cx=w<760?w*.62:w*.74,N=90,S=[];for(let k=0;k<3;k++)for(let i=0;i<N;i++){const y0=i/N*(h+80)-40,y1=(i+1.25)/N*(h+80)-40,f=y=>{const a=y*.0105+t*.7+k*2.0944,q=Math.exp(-((y-m.y)**2)/(h*h*.03))*m.on,r=Math.min(w*.13,150)*(1+q*.9);return [cx+Math.sin(a)*r+(m.x-cx)*q*.12,Math.cos(a),Math.cos(a*2)*.5+.5]},A=f(y0),B=f(y1);S.push([A[1],A[0],y0,B[0],y1,k,A[2]])}S.sort((a,b)=>a[0]-b[0]);S.forEach(([z,x0,y0,x1,y1,k,l])=>{const W=(w<760?26:40)*(.72+z*.3),g=c.createLinearGradient(x0-W,0,x0+W,0),q=.34+(z+1)*.33,[r,v,b]=C[k],p=a=>'rgb('+r*q*a+','+v*q*a+','+b*q*a+')';g.addColorStop(0,p(.35));g.addColorStop(.42,p(1.05));g.addColorStop(.56,p(1.4));g.addColorStop(1,p(.3));c.fillStyle=g;c.beginPath();c.moveTo(x0-W,y0);c.lineTo(x0+W,y0);c.lineTo(x1+W,y1);c.lineTo(x1-W,y1);c.fill()})})}
+</script>
+</body></html>

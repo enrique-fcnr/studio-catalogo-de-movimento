@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Items in orbit</title>
+<!--efeito {"n":"Items in orbit","g":"Interface","t":["orbita","mini-orbita","globo"],"a":"mexe","q":"One centre with many links: product and integrations, city and neighbourhoods, brand and services.","c":"Items travel on tilted ellipses. The sine of the angle decides size, brightness and z-index, which gives the feeling of passing behind. Under the cursor the orbit slows until it almost stops."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#0a1d3f;color:#fff;height:100vh;overflow:hidden}.o{position:fixed;inset:0}.o svg{position:absolute;inset:0;width:100%;height:100%}.n{position:absolute;left:50%;top:50%;z-index:50;width:min(26vw,34vh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:#ffd23f;color:#0a1d3f;display:grid;place-items:center;font:800 clamp(24px,3.6vw,54px)/.9 var(--sans);letter-spacing:-.05em;text-align:center}.i{position:absolute;left:0;top:0;border:0;padding:.7em 1.25em;border-radius:99px;font:700 clamp(15px,1.5vw,21px)/1.1 var(--sans);background:var(--c);color:#0a1d3f;cursor:pointer;will-change:transform;white-space:nowrap}
+</style></head><body>
+<div class="o"><svg aria-hidden="true"></svg><div class="n">Old<br>Town</div></div>
+<script>
+// base comum
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const N=['Bakery','School','Market','Subway','Cinema','Park','Clinic','Workshop'],K=['#ff8f6b','#9be8c4','#c9b6ff','#fff','#ffd23f','#8fd0ff','#ff9ecb','#d7ff7a'],o=$('.o'),svg=$('svg'),A=[[.24,.2,-12],[.36,.3,9],[.46,.4,-5]];let v=1,alvo=1,g=0,u=0;const rx=k=>Math.min(innerWidth*A[k][0],innerWidth/2-64);
+const I=N.map((n,i)=>{const b=document.createElement('button');b.type='button';b.className='i';b.textContent=n;b.style.setProperty('--c',K[i]);o.append(b);return{b,k:i<2?0:i<5?1:2,f:i<2?i*180:i<5?(i-2)*120+40:(i-5)*120+85}});
+const mede=()=>svg.innerHTML=A.map((a,k)=>'<ellipse cx="'+innerWidth/2+'" cy="'+innerHeight/2+'" rx="'+rx(k)+'" ry="'+innerHeight*a[1]+'" transform="rotate('+a[2]+' '+innerWidth/2+' '+innerHeight/2+')" fill="none" stroke="#ffffff38" stroke-width="2"/>').join('');mede();addEventListener('resize',mede);
+o.addEventListener('pointerover',e=>alvo=e.target.closest('.i')?.05:1);o.addEventListener('focusin',()=>alvo=.05);o.addEventListener('focusout',()=>alvo=1);
+(function f(t=0){v+=(alvo-v)*.06;g+=calmo?0:Math.min(50,t-u)*.012*v;u=t;I.forEach(i=>{const a=A[i.k],q=(i.f+g*(1.5-i.k*.35))*Math.PI/180,x=Math.cos(q)*rx(i.k),y=Math.sin(q)*innerHeight*a[1],r=a[2]*Math.PI/180,X=x*Math.cos(r)-y*Math.sin(r),Y=x*Math.sin(r)+y*Math.cos(r),p=(Math.sin(q)+1)/2;i.b.style.transform='translate('+(innerWidth/2+X)+'px,'+(innerHeight/2+Y)+'px) translate(-50%,-50%) scale('+mix(.72,1.08,p)+')';i.b.style.opacity=mix(.62,1,p);i.b.style.zIndex=Math.round(p*100)});requestAnimationFrame(f)})();
+</script>
+</body></html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sanfona: folded photos</title>
+<meta name="description" content="Photos sit folded like bellows; the chosen one unfolds and the others close tighter.">
+<!--modelo {"g":"passa","nome":"Sanfona","area":"folded photos","tipo":"component","ideia":"Photos sit folded like bellows; the chosen one unfolds and the others close tighter.","cores":{"fundo":"#f7d9b8","texto":"#33190f","marca":"#b23a1e","detalhe":"#2f6f73","superficie":"#e8cbab"},"letra":"EB Garamond 700","efeitos":["30"]}-->
+<link rel="alternate" hreflang="pt-BR" href="../peca-sanfona.html">
+<link rel="stylesheet" href="../base/base.css">
+<style>
+:root{--f:#f7d9b8;--t:#33190f;--m:#b23a1e;--s:#e8cbab;--l:#d0b396;--ts:#33190f;--sm:#ffffff;--mt:#a5371d;--mm:#99321a;--a:#2f6f73;--dis:Garamond,Georgia,serif;--peso:700;--larg:100%;--caixa:none;--esp:-.035em;--alt:0.94;--esc:1.1;--esc3:1.14;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:0px;--rb:0px}
+/* Sanfona */
+.sf{display:flex;width:min(1200px,100%);height:min(66vh,540px);perspective:1500px}.sf button{flex:1;position:relative;overflow:hidden;transition:flex .7s cubic-bezier(.2,1,.3,1),transform .7s cubic-bezier(.2,1,.3,1);transform:rotateY(calc(var(--d)*34deg))}.sf button:nth-child(odd){--d:1;transform-origin:0 50%}.sf button:nth-child(even){--d:-1;transform-origin:100% 50%}.sf .cena{position:absolute;inset:0;width:100%;height:100%}.sf button::after{content:"";position:absolute;inset:0;background:linear-gradient(calc(var(--d)*90deg),#0008,#0000);transition:opacity .5s}.sf .on{flex:5;transform:none}.sf .on::after{opacity:0}.sf b{position:absolute;z-index:2;left:22px;bottom:18px;color:#fff;font:700 clamp(24px,3.4vw,50px)/1 var(--dis);white-space:nowrap;opacity:0;transition:.4s;text-shadow:0 2px 20px #0009}.sf .on b{opacity:1;transition-delay:.35s}
+</style></head><body id="topo">
+<!-- 1. Sanfona (effect 30) -->
+<main id="s1" class="pc"><h1 style="text-align:center;font-size:clamp(34px,4.6vw,66px)">Sunday dance</h1><div class="sf"><button class=""><img class="cena" src="../arte/bairro-tarde.svg" alt="" draggable="false"><b>Yard</b></button><button class="on"><img class="cena" src="../arte/palco-fogo.svg" alt="" draggable="false"><b>Hall</b></button><button class=""><img class="cena" src="../arte/cozinha-deserto.svg" alt="" draggable="false"><b>Kitchen</b></button><button class=""><img class="cena" src="../arte/casanoite-tarde.svg" alt="" draggable="false"><b>Porch</b></button><button class=""><img class="cena" src="../arte/estrada-noite.svg" alt="" draggable="false"><b>Road</b></button><button class=""><img class="cena" src="../arte/colina-amanhecer.svg" alt="" draggable="false"><b>Morning</b></button></div></main>
+<footer class="pe"><b>Sanfona</b><span>Move over the folds</span><span class="nota-fim">Made-up brand for design study. <a href="../peca-sanfona.html" hreflang="pt-BR" lang="pt-BR">Português</a></span></footer>
+<script src="../base/base.js"></script>
+<script>
+// Sanfona
+{const b=$$('.sf button');b.forEach(e=>e.onpointerenter=e.onfocus=e.onclick=()=>b.forEach(z=>z.classList.toggle('on',z===e)))}
+</script>
+</body></html>

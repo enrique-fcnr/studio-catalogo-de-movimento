@@ -1,0 +1,3 @@
+const {cena,retrato,C,CLIMAS}=require('./cenas.cjs');const k=Object.keys(CLIMAS)
+require('fs').writeFileSync(__dirname+'/../base/t.html','<meta charset=utf8><style>body{margin:8px;background:#222;color:#fff;display:grid;grid-template-columns:repeat(9,1fr);gap:6px;font:10px Arial;text-align:center}svg{width:100%;aspect-ratio:16/9;display:block}.retrato{aspect-ratio:1}</style>'+Object.keys(C).map((n,i)=>{const s=n+':'+k[(i*5+1)%k.length];return `<div>${cena(s)}${s}</div>`}).join('')+[0,1,2,3,4,5,6,7,8,9,10,11,12].map(i=>`<div>${retrato(i)}</div>`).join(''))
+console.log(Object.keys(C).length,'cenas',Object.entries(C).map(([n])=>[n,cena(n+':dia').length]).sort((a,b)=>b[1]-a[1]).slice(0,6).join(' '))

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Objeto que cai e esmaga o nome</title>
+<!--efeito {"n":"Objeto que cai e esmaga o nome","g":"Texto","t":["fisica","texto-estica","nome-atras"],"a":"clica","q":"Marca com peso ou humor: academia, luta, comida, ferramenta. Uma palavra curta.","c":"O objeto cai por gravidade simples. No choque, a altura das letras vira 55% e volta com mola, a partir da linha de base, e a tela treme 8 px. A mesma mola serve para os dois."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#111210;height:100vh;overflow:hidden;cursor:pointer}.c{position:fixed;inset:0;display:grid;place-items:end center;padding-bottom:9vh}h1{font:900 clamp(64px,19vw,300px)/.78 var(--pesada);letter-spacing:-.07em;color:#d7ff3e;transform-origin:50% 100%;white-space:nowrap}.k{position:fixed;left:50%;top:0;width:min(30vw,34vh);translate:-50% 0;will-change:transform}.k svg{display:block;width:100%}.dica{position:fixed;left:24px;top:20px;color:#fff;font:600 16px var(--sans)}
+</style></head><body>
+<div class="c"><h1>BRUTO</h1></div><div class="k"><svg viewBox="0 0 200 190" aria-hidden="true"><path d="M58 74V54c0-26 18-44 42-44s42 18 42 44v20" fill="none" stroke="#ff5a36" stroke-width="20"/><path d="M52 66h96c34 22 44 52 40 84-2 22-12 36-26 36H38c-14 0-24-14-26-36-4-32 6-62 40-84z" fill="#ff5a36"/><path d="M34 98c-10 14-14 30-12 46" stroke="#ff9d80" stroke-width="8" stroke-linecap="round" fill="none"/><text x="100" y="152" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-size="56" fill="#111210">32</text></svg></div><p class="dica">Clique para soltar de novo</p>
+<script>
+// base comum
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const h=$('h1'),k=$('.k'),c=$('.c');let y,v,s,vs,bateu;
+const solta=()=>{y=-k.offsetHeight*1.4;v=0;s=1;vs=0;bateu=false};
+// chão do objeto: o topo das letras, medido com elas em pé
+const chao=()=>innerHeight*.91-h.offsetHeight*s-k.offsetHeight*.94;
+solta();addEventListener('pointerdown',solta);document.body.addEventListener('click',e=>{if(!e.isTrusted)solta()});
+if(calmo){k.style.transform='translateY('+chao()+'px)'}else(function f(){v+=1.15;y+=v;if(y>chao()){if(v>6&&!bateu){vs=-.16;bateu=true}y=chao();v=v>9?-v*.24:0}vs+=(1-s)*.09;vs*=.86;s=Math.max(.5,s+vs);h.style.transform='scale('+(1+(1-s)*.35)+','+s+')';c.style.transform='translateY('+(Math.abs(1-s)*16)+'px)';k.style.transform='translateY('+y+'px) rotate('+(1-s)*9+'deg)';requestAnimationFrame(f)})();
+</script>
+</body></html>

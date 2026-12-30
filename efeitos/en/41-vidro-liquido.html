@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glass that bends the background</title>
+<!--efeito {"n":"Glass that bends the background","g":"Canvas and WebGL","t":["vidro-liquido","vidro-fosco","lente-vidro"],"a":"mexe","q":"A button or bar over a photo or video. Few pieces per screen.","c":"backdrop-filter with an SVG displacement filter: a color map says how much each point of the edge pulls the image. Only Chrome and Edge bend it; the others show plain frosted glass."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{height:100vh;overflow:hidden;background-size:cover;background-position:center}body::before{content:"Drag the glass over the text";position:fixed;left:5vw;top:12vh;width:60vw;color:#fff;font:700 clamp(34px,8vw,120px)/.92 var(--sans);letter-spacing:-.055em}.v{position:fixed;left:0;top:0;width:280px;height:170px;border-radius:60px;touch-action:none;cursor:grab;backdrop-filter:blur(10px) saturate(1.3);box-shadow:inset 0 0 0 1px #ffffff55,inset 0 10px 24px -10px #fff9,inset 0 -14px 26px -14px #fff6,0 24px 60px #0004}.v.l{backdrop-filter:url(#e) blur(1px) saturate(1.25)}svg{position:absolute;width:0;height:0}
+</style></head><body>
+<svg><filter id="e" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage result="m" x="0" y="0" width="280" height="170" preserveAspectRatio="none"/><feDisplacementMap in="SourceGraphic" in2="m" scale="90" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div class="v"></div>
+<script>
+// shared helpers
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// foto(n): a landscape drawn just for this demo. Replace it with url("your-photo.webp")
+const foto=i=>{const c=[['#ffb36b','#e4572e','#5b1a3a','#1d0b26'],['#cfeaff','#3f88c5','#1b4965','#0b2033'],['#e4f5c6','#79b473','#2f5d50','#12302b'],['#f9cfff','#9b5de5','#4a2c82','#1a1038'],['#ffe8a3','#f4a259','#8c5e3c','#33231a'],['#dde7ee','#7d98a1','#3a4f59','#141c21']][i%6],m=(y,a,f,k)=>{let d='M0 600';for(let x=0;x<=900;x+=20)d+='L'+x+' '+(y+Math.sin(x/f+i*2+k)*a+Math.sin(x/(f*.37)+i)*a*.35|0);return d+'L900 600Z'};return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice"><linearGradient id="g" x2="0" y2="1"><stop stop-color="'+c[1]+'"/><stop offset=".8" stop-color="'+c[0]+'"/></linearGradient><rect width="900" height="600" fill="url(#g)"/><circle cx="'+(220+i*97%460)+'" cy="'+(190+i*31%90)+'" r="'+(46+i*13%40)+'" fill="'+['#ffd9a0','#ffe9a8','#fff2b0','#ffd9f2','#fff4d2','#f7d3a4'][i%6]+'"/><path d="'+m(330,60,130,0)+'" fill="'+c[2]+'" opacity=".55"/><path d="'+m(420,45,90,2)+'" fill="'+c[2]+'"/><path d="'+m(510,30,70,4)+'" fill="'+c[3]+'"/></svg>').replace(/'/g,'%27')+'")'};
+
+document.body.style.backgroundImage=foto(1);const v=$('.v'),W=280,H=170,R=60;
+// map: 128 = no change; near the edge, red pulls on x and green pulls on y
+const m=document.createElement('canvas');m.width=W;m.height=H;const g=m.getContext('2d'),d=g.createImageData(W,H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const px=x-W/2,py=y-H/2,qx=Math.max(Math.abs(px)-W/2+R,0),qy=Math.max(Math.abs(py)-H/2+R,0),f=R-Math.hypot(qx,qy),b=Math.min(f,Math.min(W/2-Math.abs(px),H/2-Math.abs(py))),k=Math.pow(lim(1-b/44),2),nx=qx?Math.sign(px)*qx/(Math.hypot(qx,qy)||1):0,ny=qy?Math.sign(py)*qy/(Math.hypot(qx,qy)||1):0,i=(y*W+x)*4;d.data[i]=128-nx*k*127;d.data[i+1]=128-ny*k*127;d.data[i+2]=128;d.data[i+3]=255}g.putImageData(d,0,0);$('feImage').setAttribute('href',m.toDataURL());
+if(/Chrome\//.test(navigator.userAgent))v.classList.add('l');
+let x=innerWidth*.3,y=innerHeight*.3,ax=x,ay=y;addEventListener('pointermove',e=>{ax=e.clientX-W/2;ay=e.clientY-H/2});(function f(){x+=(ax-x)*.13;y+=(ay-y)*.13;v.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(f)})();
+</script>
+</body></html>

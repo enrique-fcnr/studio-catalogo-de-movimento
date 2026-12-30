@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rescaldo: luz nas bordas</title>
+<meta name="description" content="Só as bordas da tela ardem, com grão de brasa, e o calor corre para o lado do cursor.">
+<!--modelo {"g":"mexe","nome":"Rescaldo","area":"luz nas bordas","tipo":"componente","ideia":"Só as bordas da tela ardem, com grão de brasa, e o calor corre para o lado do cursor.","cores":{"fundo":"#120c0a","texto":"#ffeadb","marca":"#ff5a1f","detalhe":"#ffb347","superficie":"#241d1a"},"letra":"EB Garamond regular","efeitos":["39"]}-->
+<link rel="alternate" hreflang="en" href="en/peca-rescaldo.html">
+<link rel="stylesheet" href="base/base.css">
+<style>
+:root{--f:#120c0a;--t:#ffeadb;--m:#ff5a1f;--s:#241d1a;--l:#413834;--ts:#ffeadb;--sm:#120c0a;--mt:#ff5a1f;--mm:#db4d1b;--a:#ffb347;--dis:Garamond,Georgia,serif;--peso:400;--larg:100%;--caixa:none;--esp:-.03em;--alt:0.98;--esc:1.12;--esc3:1.16;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:0px;--rb:0px}
+/* Rescaldo */
+.rs{position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at var(--x,80%) var(--y,90%),#ffb347,#ff5a1f 18%,#8a2410 38%,#2a0f08 62%,#120c0a 80%);-webkit-mask:radial-gradient(ellipse at center,#0000 46%,#000 76%);mask:radial-gradient(ellipse at center,#0000 46%,#000 76%)}.rg{position:absolute;inset:0;z-index:-1;opacity:.5;mix-blend-mode:overlay;pointer-events:none}.rt{text-align:center;display:grid;gap:18px;justify-items:center}
+</style></head><body id="topo">
+<!-- 1. Rescaldo (efeito 39) -->
+<main id="s1" class="pc"><div class="tudo" style="background:#120c0a"></div><div class="rs"></div><svg class="rg" width="100%" height="100%" aria-hidden="true"><filter id="rgf"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/></filter><rect width="100%" height="100%" filter="url(#rgf)"/></svg><div class="rt"><h1>Depois do fogo,<br>a conversa</h1><p class="gde">Jantar em volta da fogueira, uma vez por lua cheia.</p></div></main>
+<footer class="pe"><b>Rescaldo</b><span>Leve o calor com o cursor</span><span class="nota-fim">Marca inventada para estudo de design. <a href="en/peca-rescaldo.html" hreflang="en" lang="en">English</a></span></footer>
+<script src="base/base.js"></script>
+<script>
+// Rescaldo
+{const e=$('.rs'),m=cursor($('.pc'));laco(e,t=>{m.anda(.05);const w=e.clientWidth,h=e.clientHeight,a=t/3200,x=mix(50+Math.cos(a)*52,m.x/w*100,m.on),y=mix(50+Math.sin(a)*54,m.y/h*100,m.on),q=1+Math.sin(t/160)*.012+Math.sin(t/73)*.008;e.style.setProperty('--x',x+'%');e.style.setProperty('--y',y+'%');if(!calmo)e.style.filter='brightness('+q+')'})}
+</script>
+</body></html>

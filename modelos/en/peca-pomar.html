@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pomar: object as a letter</title>
+<meta name="description" content="The orange plays the letter O; printed in dots until the cursor passes and shows the fruit.">
+<!--modelo {"g":"mexe","nome":"Pomar","area":"object as a letter","tipo":"component","ideia":"The orange plays the letter O; printed in dots until the cursor passes and shows the fruit.","cores":{"fundo":"#fdf3dc","texto":"#20301a","marca":"#ef7d1a","detalhe":"#3f7f3a","superficie":"#ece4cd"},"letra":"Archivo wide, weight 800","efeitos":["18","22"]}-->
+<link rel="alternate" hreflang="pt-BR" href="../peca-pomar.html">
+<link rel="stylesheet" href="../base/base.css">
+<style>
+:root{--f:#fdf3dc;--t:#20301a;--m:#ef7d1a;--s:#ece4cd;--l:#d1ccb5;--ts:#20301a;--sm:#20301a;--mt:#9c5e1a;--mm:#ce6c16;--a:#3f7f3a;--dis:Archivo,"Arial Narrow",Arial,sans-serif;--peso:800;--larg:125%;--caixa:none;--esp:-.045em;--alt:0.98;--esc:0.76;--esc3:0.9;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:20px;--rb:99px}
+/* Pomar */
+.po{display:flex;align-items:center;font:900 21vw/.8 var(--dis);font-stretch:90%;letter-spacing:-.06em}.po .o{position:relative;width:.78em;height:.78em;margin:0 .03em}.po .o>*{position:absolute;inset:-6%;width:112%;height:112%}.po .pt{-webkit-mask:radial-gradient(circle,#000 40%,#0000 48%) 0 0/max(7px,.72vw) max(7px,.72vw);mask:radial-gradient(circle,#000 40%,#0000 48%) 0 0/max(7px,.72vw) max(7px,.72vw)}.po .re{clip-path:circle(var(--r0,0%) at var(--x,50%) var(--y,50%))}
+</style></head><body id="topo">
+<!-- 1. Pomar (effect 18, 22) -->
+<main id="s1" class="pc"><h1 class="po" aria-label="Orchard"><span aria-hidden="true">P</span><span class="o" aria-hidden="true"><span class="pt"><svg class="obj " viewBox="0 0 400 400" aria-hidden="true"><defs><radialGradient id="g1" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#f7be8d"/><stop offset="0.45" stop-color="#ef7d1a"/><stop offset="1" stop-color="#8d4b14"/></radialGradient></defs><circle cx="200" cy="214" r="150" fill="url(#g1)"/><path d="M200 74c-4-22 4-40 16-50" stroke="#6b4a24" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M212 66c30-40 86-38 108-20-22 36-74 44-108 20z" fill="#3f7f3a"/><circle cx="146" cy="148" r="22" fill="#fff" opacity=".28"/></svg></span><span class="re"><svg class="obj " viewBox="0 0 400 400" aria-hidden="true"><defs><radialGradient id="g2" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#f7be8d"/><stop offset="0.45" stop-color="#ef7d1a"/><stop offset="1" stop-color="#8d4b14"/></radialGradient></defs><circle cx="200" cy="214" r="150" fill="url(#g2)"/><path d="M200 74c-4-22 4-40 16-50" stroke="#6b4a24" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M212 66c30-40 86-38 108-20-22 36-74 44-108 20z" fill="#3f7f3a"/><circle cx="146" cy="148" r="22" fill="#fff" opacity=".28"/></svg></span></span><span aria-hidden="true">MAR</span></h1><p class="gde">Juice from the tree, at your door by seven.</p></main>
+<footer class="pe"><b>Pomar</b><span>Move over the orange</span><span class="nota-fim">Made-up brand for design study. <a href="../peca-pomar.html" hreflang="pt-BR" lang="pt-BR">Português</a></span></footer>
+<script src="../base/base.js"></script>
+<script>
+// Pomar
+{const o=$('.po .o'),r=$('.po .re'),m=cursor(o);laco(o,t=>{m.anda();const w=o.clientWidth*1.12,p=o.clientWidth*.06,on=m.on>.02||m.al;r.style.setProperty('--x',on?(m.x+p)/w*100+'%':50+Math.cos(t/900)*24+'%');r.style.setProperty('--y',on?(m.y+p)/w*100+'%':50+Math.sin(t/700)*24+'%');r.style.setProperty('--r0',mix(20,46,m.on)+'%')})}
+</script>
+</body></html>

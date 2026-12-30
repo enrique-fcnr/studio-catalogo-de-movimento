@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Granito: esfera em pontos e lisa</title>
+<meta name="description" content="Uma esfera desenhada só com preto e branco, em grão de pedra; a lente mostra a mesma forma polida.">
+<!--modelo {"g":"mexe","nome":"Granito","area":"esfera em pontos e lisa","tipo":"componente","ideia":"Uma esfera desenhada só com preto e branco, em grão de pedra; a lente mostra a mesma forma polida.","cores":{"fundo":"#efece6","texto":"#191919","marca":"#e84a27","detalhe":"#7a8b99","superficie":"#dfdcd7"},"letra":"Host Grotesk 500","efeitos":["22","37"]}-->
+<link rel="alternate" hreflang="en" href="en/peca-granito.html">
+<link rel="stylesheet" href="base/base.css">
+<style>
+:root{--f:#efece6;--t:#191919;--m:#e84a27;--s:#dfdcd7;--l:#c4c2bd;--ts:#191919;--sm:#101014;--mt:#aa3b23;--mm:#c84022;--a:#7a8b99;--dis:Host,"Segoe UI",system-ui,sans-serif;--peso:500;--larg:100%;--caixa:none;--esp:-.045em;--alt:1;--esc:0.92;--esc3:1;--corpo:Host,"Segoe UI",system-ui,sans-serif;--r:0px;--rb:0px}
+/* Granito */
+.gn{display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;width:min(1160px,100%)}.gn canvas{height:min(76vh,620px);aspect-ratio:1;cursor:none;image-rendering:pixelated}@media(max-width:860px){.gn{grid-template-columns:1fr}.gn canvas{width:100%;height:auto;order:-1}}
+</style></head><body id="topo">
+<!-- 1. Granito (efeito 37, 22) -->
+<main id="s1" class="pc"><div class="gn"><div><h1>Pedra bruta,<br>bola lisa</h1><p class="gde" style="margin-top:16px">Polimos granito desde o tempo do trilho.</p></div><canvas></canvas></div></main>
+<footer class="pe"><b>Granito</b><span>Passe a lente</span><span class="nota-fim">Marca inventada para estudo de design. <a href="en/peca-granito.html" hreflang="en" lang="en">English</a></span></footer>
+<script src="base/base.js"></script>
+<script>
+// Granito
+{const cv=$('.gn canvas'),m=cursor(cv),N=150,B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],a=document.createElement('canvas'),b=document.createElement('canvas');a.width=b.width=a.height=b.height=N;const ca=a.getContext('2d'),cb=b.getContext('2d'),ia=ca.createImageData(N,N),ib=cb.createImageData(N,N);let u=-1;tela(cv,(c,w,h,t)=>{m.anda();if(t-u>.045||t===0){u=t;const lx=Math.cos(t*.6),ly=-.62,lz=.72+Math.sin(t*.6)*.25,l=Math.hypot(lx,ly,lz);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const X=(x-N/2)/(N*.42),Y=(y-N/2)/(N*.42),r=X*X+Y*Y,o=(y*N+x)*4;if(r>1){const s=((X-.08-lx*-.25)**2*.7+(Y-1.02)**2*22);const k=s<1&&Y>.7?(1-s)*.6:0;ia.data[o]=ia.data[o+1]=ia.data[o+2]=25;ia.data[o+3]=k*16>B[(y%4)*4+x%4]+.5?255:0;ib.data[o]=ib.data[o+1]=ib.data[o+2]=25;ib.data[o+3]=k*200;continue}const Z=Math.sqrt(1-r),d=Math.max(0,(X*lx+Y*ly+Z*lz)/l),e=Math.pow(Math.max(0,(2*d*Z-lz/l)),24),g=((Math.sin(x*12.9898+y*78.233)*43758.5453)%1)*.16,v=.07+d*.8+e*.6,q=v+g>(B[(y%4)*4+x%4]+.5)/16?1:0;ia.data[o]=q?239:25;ia.data[o+1]=q?236:25;ia.data[o+2]=q?230:25;ia.data[o+3]=255;const z=lim(v);ib.data[o]=mix(40,255,z);ib.data[o+1]=mix(12,150,z**1.4);ib.data[o+2]=mix(8,110,z**1.7);ib.data[o+3]=255}ca.putImageData(ia,0,0);cb.putImageData(ib,0,0)}c.clearRect(0,0,w,h);c.imageSmoothingEnabled=false;c.drawImage(a,0,0,w,h);const on=m.on>.02,x=mix(w*(.5+Math.cos(t*.5)*.2),m.x,m.on),y=mix(h*(.45+Math.sin(t*.7)*.16),m.y,m.on),R=w*.2;c.save();c.beginPath();c.arc(x,y,R,0,7);c.fillStyle='#efece6';c.fill();c.clip();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(b,0,0,w,h);c.restore();c.lineWidth=3;c.strokeStyle='#191919';c.beginPath();c.arc(x,y,R,0,7);c.stroke()})}
+</script>
+</body></html>

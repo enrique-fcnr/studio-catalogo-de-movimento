@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mascot that watches and covers its eyes</title>
+<!--efeito {"n":"Mascot that watches and covers its eyes","g":"Cursor","t":["mascote-olhos"],"a":"mexe","q":"Login, sign-up, error page: a dull moment that gains charm.","c":"The pupils point to the cursor, or to the text while you type. On the password field the hands go up. On error the body shakes; on success it jumps."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#ffd84d;color:#20160a;min-height:100vh;display:grid;place-items:center;font-family:var(--sans)}.w{width:min(88vw,380px)}svg{display:block;width:240px;margin:0 auto -16px;overflow:visible}.mao{transition:transform .35s cubic-bezier(.3,1.5,.5,1);transform:translateY(80px)}.tapa .mao{transform:none}form{position:relative;background:#fff;border-radius:22px;padding:24px;display:grid;gap:12px;box-shadow:0 14px 0 #e0b41f}label{font-weight:600;font-size:15px}input{width:100%;font:inherit;font-weight:400;padding:13px;border-radius:12px;border:2px solid #20160a22;margin-top:5px}input:focus{outline:0;border-color:#20160a}button{font:600 16px var(--sans);padding:14px;border:0;border-radius:12px;background:#20160a;color:#ffd84d;cursor:pointer}@keyframes n{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}@keyframes u{40%{transform:translateY(-34px) scaleY(1.06)}70%{transform:scaleY(.93)}}
+</style></head><body>
+<div class="w"><svg viewBox="0 0 240 170"><g id="b"><path d="M40 170C30 60 70 20 120 20s90 40 80 150Z" fill="#7a3df0"/><path d="M62 44 48 4l42 22M178 44l14-40-42 22" fill="#7a3df0"/><circle cx="90" cy="88" r="25" fill="#fff"/><circle cx="150" cy="88" r="25" fill="#fff"/><circle class="p" cx="90" cy="88" r="11"/><circle class="p" cx="150" cy="88" r="11"/><path id="bo" d="M106 126q14 12 28 0" stroke="#20160a" stroke-width="5" fill="none" stroke-linecap="round"/></g><g class="mao" fill="#5f27cc"><rect x="60" y="62" width="58" height="54" rx="27"/><rect x="122" y="62" width="58" height="54" rx="27"/></g></svg>
+<form novalidate><label>Email<input id="e" autocomplete="off"></label><label>Password<input id="s" type="password" autocomplete="off"></label><button>Sign in</button></form></div>
+<script>
+// shared helpers
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const P=$$('.p'),svg=$('svg'),b=$('#b'),e=$('#e'),s=$('#s');let ax=0,ay=0,x=0,y=0;
+const olha=(cx,cy)=>{const r=svg.getBoundingClientRect(),dx=cx-r.left-r.width/2,dy=cy-r.top-r.height/2,d=Math.hypot(dx,dy)||1,k=Math.min(12,d/14);ax=dx/d*k;ay=dy/d*k};
+addEventListener('pointermove',v=>{if(document.activeElement!==e)olha(v.clientX,v.clientY)});e.oninput=e.onfocus=()=>{const r=e.getBoundingClientRect();olha(r.left+Math.min(r.width,18+e.value.length*9),r.top)};
+s.onfocus=()=>svg.classList.add('tapa');s.onblur=()=>svg.classList.remove('tapa');
+$('form').onsubmit=v=>{v.preventDefault();const ok=e.value.includes('@')&&s.value;s.blur();$('#bo').setAttribute('d',ok?'M100 120q20 26 40 0':'M106 134q14 -12 28 0');b.style.transformOrigin='50% 100%';b.style.animation='none';b.getBoundingClientRect();b.style.animation=ok?'u .7s 2':'n .12s 4'};
+(function f(){x+=(ax-x)*.2;y+=(ay-y)*.2;P.forEach(p=>p.setAttribute('transform',`translate(${x} ${y})`));requestAnimationFrame(f)})();
+</script>
+</body></html>

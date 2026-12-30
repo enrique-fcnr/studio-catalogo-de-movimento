@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fim que volta ao começo</title>
+<!--efeito {"n":"Fim que volta ao começo","g":"Rolagem","t":["ciclo-fecha","camera-recua","cartao-vira-pagina"],"a":"rola","q":"Portfólio, coleção ou história circular: quem chega ao fim vê a primeira tela de novo e continua.","c":"A última cena recua até virar um cartão e, no lugar dela, aparece a primeira na mesma escala, que cresce. Quando enche a tela, a rolagem pula para o topo sem que se note, porque os dois quadros são iguais."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+html{scroll-behavior:auto!important}body{background:#17120f;color:#fff}.palco{background:#17120f}.c{position:absolute;inset:0;background-size:cover;background-position:center;display:grid;place-items:center;overflow:hidden;will-change:transform}.c b{font:800 clamp(54px,14vw,220px)/.84 var(--sans);letter-spacing:-.07em;text-align:center}
+</style></head><body>
+<section id="s" style="height:640vh"><div class="palco"></div></section>
+<script>
+// base comum
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// foto(n): paisagem desenhada só para o exemplo. Troque por url("sua-foto.webp")
+const foto=i=>{const c=[['#ffb36b','#e4572e','#5b1a3a','#1d0b26'],['#cfeaff','#3f88c5','#1b4965','#0b2033'],['#e4f5c6','#79b473','#2f5d50','#12302b'],['#f9cfff','#9b5de5','#4a2c82','#1a1038'],['#ffe8a3','#f4a259','#8c5e3c','#33231a'],['#dde7ee','#7d98a1','#3a4f59','#141c21']][i%6],m=(y,a,f,k)=>{let d='M0 600';for(let x=0;x<=900;x+=20)d+='L'+x+' '+(y+Math.sin(x/f+i*2+k)*a+Math.sin(x/(f*.37)+i)*a*.35|0);return d+'L900 600Z'};return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice"><linearGradient id="g" x2="0" y2="1"><stop stop-color="'+c[1]+'"/><stop offset=".8" stop-color="'+c[0]+'"/></linearGradient><rect width="900" height="600" fill="url(#g)"/><circle cx="'+(220+i*97%460)+'" cy="'+(190+i*31%90)+'" r="'+(46+i*13%40)+'" fill="'+['#ffd9a0','#ffe9a8','#fff2b0','#ffd9f2','#fff4d2','#f7d3a4'][i%6]+'"/><path d="'+m(330,60,130,0)+'" fill="'+c[2]+'" opacity=".55"/><path d="'+m(420,45,90,2)+'" fill="'+c[2]+'"/><path d="'+m(510,30,70,4)+'" fill="'+c[3]+'"/></svg>').replace(/'/g,'%27')+'")'};
+
+const N=['Manhã','Tarde','Noite'],F=[1,0,9],P=$('.palco'),s=$('#s');P.innerHTML=[...N,N[0]].map((n,i)=>'<div class="c" style="background-image:'+foto(F[i%3]).replace(/"/g,'&quot;')+'"><b>'+n+'</b></div>').join('');const C=[...P.children];
+(function f(){const m=s.offsetHeight-innerHeight;if(m>0){if(scrollY>=m-1)scrollTo(0,2);const x=lim(scrollY/m)*3;C.forEach((c,i)=>{const d=x-i;c.style.visibility=d>-1&&d<1?'visible':'hidden';if(calmo){c.style.visibility=Math.round(x)===i?'visible':'hidden';return}
+// recua na primeira metade do trecho, cresce na segunda
+const sai=d>=0?suave(lim(d*2)):0,entra=d<0?suave(lim((d+1)*2-1)):1,k=d>=0?mix(1,.34,sai):mix(.34,1,entra);c.style.transform='translateX('+(d>=0?-suave(lim(d*2-1))*110:(1-suave(lim((d+1)*2)))*110)+'%) scale('+k+')';c.style.borderRadius=(1-k)*70+'px'})}requestAnimationFrame(f)})();
+</script>
+</body></html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ímã: campo de limalha</title>
+<meta name="description" content="Milhares de agulhas se alinham ao campo de dois ímãs; o cursor é um terceiro.">
+<!--modelo {"g":"mexe","nome":"Ímã","area":"campo de limalha","tipo":"componente","ideia":"Milhares de agulhas se alinham ao campo de dois ímãs; o cursor é um terceiro.","cores":{"fundo":"#dfe3e6","texto":"#20262b","marca":"#d62839","detalhe":"#2b6cb0","superficie":"#d1d5d8"},"letra":"Archivo estreita, peso 620","efeitos":["36"]}-->
+<link rel="alternate" hreflang="en" href="en/peca-ima.html">
+<link rel="stylesheet" href="base/base.css">
+<style>
+:root{--f:#dfe3e6;--t:#20262b;--m:#d62839;--s:#d1d5d8;--l:#b9bdc1;--ts:#20262b;--sm:#ffffff;--mt:#b22836;--mm:#b82231;--a:#2b6cb0;--dis:Archivo,"Arial Narrow",Arial,sans-serif;--peso:620;--larg:76%;--caixa:none;--esp:-.025em;--alt:0.97;--esc:1.1;--esc3:1.08;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:12px;--rb:99px}
+/* Ímã */
+.im{background:var(--f);padding:18px 30px;border-radius:var(--r);text-align:center}
+</style></head><body id="topo">
+<!-- 1. Ímã (efeito 36) -->
+<main id="s1" class="pc"><canvas class="tudo"></canvas><div class="im"><h1 style="font-size:clamp(34px,5vw,74px)">O invisível tem desenho</h1><p class="gde" style="margin:8px auto 0">Oficina de física para curiosos.</p></div></main>
+<footer class="pe"><b>Ímã</b><span>Leve um ímã com o cursor</span><span class="nota-fim">Marca inventada para estudo de design. <a href="en/peca-ima.html" hreflang="en" lang="en">English</a></span></footer>
+<script src="base/base.js"></script>
+<script>
+// Ímã
+{const m=cursor($('.pc'));tela($('.pc canvas'),(c,w,h,t)=>{m.anda(.2);c.clearRect(0,0,w,h);const s=w<760?20:23,P=[[w*.16+Math.sin(t*.4)*30,h*.26,1],[w*.84,h*.76+Math.cos(t*.5)*30,-1],[w*.8,h*.2,.55],[w*.2,h*.82,-.55]];if(m.on>.02)P.push([m.x,m.y,1.7*m.on]);c.lineCap='round';for(let y=s/2;y<h;y+=s)for(let x=s/2+(Math.round(y/s)%2)*s/2;x<w;x+=s){let X=0,Y=0;P.forEach(([a,b,q])=>{const dx=x-a,dy=y-b,d=dx*dx+dy*dy+900;X+=q*dx/d;Y+=q*dy/d});const f=Math.hypot(X,Y)||1e-6,k=lim(f*130,.12,1),l=s*(.2+k*.42);X/=f;Y/=f;c.strokeStyle='rgba(32,38,43,'+(.18+k*.72)+')';c.lineWidth=1+k*1.7;c.beginPath();c.moveTo(x-X*l,y-Y*l);c.lineTo(x+X*l,y+Y*l);c.stroke()}P.forEach(([x,y,q],i)=>{c.fillStyle=q>0?'#d62839':'#2b6cb0';c.beginPath();c.arc(x,y,10+Math.abs(q)*7,0,7);c.fill();c.fillStyle='#fff';c.fillRect(x-6,y-1.5,12,3);if(q>0)c.fillRect(x-1.5,y-6,3,12)})})}
+</script>
+</body></html>

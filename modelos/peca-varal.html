@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Varal: fotos no varal</title>
+<meta name="description" content="O fio cede com o peso das fotos e tudo balança conforme a força do puxão.">
+<!--modelo {"g":"arrasta","nome":"Varal","area":"fotos no varal","tipo":"componente","ideia":"O fio cede com o peso das fotos e tudo balança conforme a força do puxão.","cores":{"fundo":"#cfe8ef","texto":"#1d3038","marca":"#e4572e","detalhe":"#f3a712","superficie":"#c2dae1"},"letra":"EB Garamond 700","efeitos":["32"]}-->
+<link rel="alternate" hreflang="en" href="en/peca-varal.html">
+<link rel="stylesheet" href="base/base.css">
+<style>
+:root{--f:#cfe8ef;--t:#1d3038;--m:#e4572e;--s:#c2dae1;--l:#abc3ca;--ts:#1d3038;--sm:#101014;--mt:#944732;--mm:#c44b28;--a:#f3a712;--dis:Garamond,Georgia,serif;--peso:700;--larg:100%;--caixa:none;--esp:-.035em;--alt:0.94;--esc:1.1;--esc3:1.14;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:4px;--rb:4px}
+/* Varal */
+.vr{position:absolute;inset:0;touch-action:pan-y;cursor:grab;overflow:hidden}.vr svg{position:absolute;inset:0;width:100%;height:100%}.vr figure{position:absolute;left:0;top:0;width:clamp(170px,19vw,260px);background:#fffdf7;padding:12px 12px 14px;transform-origin:50% -8px;user-select:none;box-shadow:0 14px 22px -10px #1d303866;color:#1d3038;font:700 20px/1.2 var(--dis);text-align:center}.vr .cena{aspect-ratio:1;height:auto;margin-bottom:10px}.vr figure::before{content:"";position:absolute;left:50%;top:-22px;width:13px;height:42px;margin-left:-6px;background:linear-gradient(90deg,#c98f4e 48%,#8a5a28 48% 54%,#dba766 54%);border-radius:3px}
+</style></head><body id="topo">
+<!-- 1. Varal (efeito 32) -->
+<main id="s1" class="pc"><h1 style="align-self:end;position:absolute;left:0;right:0;bottom:4vh;text-align:center">O verão que secou no varal</h1><div class="vr"><svg aria-hidden="true"><path fill="none" stroke="#1d3038" stroke-width="3"/></svg><figure><img class="cena" src="arte/praia-dia.svg" alt="" draggable="false">Maré baixa</figure><figure><img class="cena" src="arte/casamata-tarde.svg" alt="" draggable="false">Chegamos</figure><figure><img class="cena" src="arte/porto-amanhecer.svg" alt="" draggable="false">Balsa das seis</figure><figure><img class="cena" src="arte/gotas-claro-e4572e.svg" alt="" draggable="false">Chuva</figure><figure><img class="cena" src="arte/praia-noite.svg" alt="" draggable="false">Fogueira</figure><figure><img class="cena" src="arte/bairro-dia.svg" alt="" draggable="false">Feira</figure><figure><img class="cena" src="arte/ilha-tarde.svg" alt="" draggable="false">Última noite</figure></div></main>
+<footer class="pe"><b>Varal</b><span>Puxe o varal</span><span class="nota-fim">Marca inventada para estudo de design. <a href="en/peca-varal.html" hreflang="en" lang="en">English</a></span></footer>
+<script src="base/base.js"></script>
+<script>
+// Varal
+{const v=$('.vr'),f=$$('figure',v),p=$('path',v),A=f.map(()=>0),V=f.map(()=>0);let s=0,s0,al=0,vs=0,u=0,pg=false;arrasta(v,{pega(){s0=al;pg=true},move(x){al=s0-x},solta(){al-=vs*-9;pg=false}});laco(v,t=>{const w=v.clientWidth,h=v.clientHeight,q=f[0].offsetWidth,g=q*1.22,max=Math.max(0,g*f.length+60-w);if(!pg)al=lim(al,0,max);const n=s+(al-s)*(calmo?1:.13);vs=n-s;s=n;const cor=x=>h*.09+Math.sin(lim((x+w*.1)/(w*1.2))*Math.PI)*h*.085+Math.abs(vs)*.35;f.forEach((e,i)=>{const X=40+i*g-s+q/2;V[i]+=(-vs*.5-A[i])*.06+(calmo?0:Math.sin(t/900+i)*.012);V[i]*=.93;A[i]+=V[i];e.style.transform='translate('+(X-q/2)+'px,'+(cor(X)+8)+'px) rotate('+lim(A[i]*1.6+(i%2?1.6:-1.4),-24,24)+'deg)'});let d='';for(let x=-20;x<=w+20;x+=20)d+=(d?'L':'M')+x+' '+cor(x);p.setAttribute('d',d)})}
+</script>
+</body></html>

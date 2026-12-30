@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cartões que se empilham</title>
+<!--efeito {"n":"Cartões que se empilham","g":"Rolagem","t":["cards-empilham","secoes-cobrem"],"a":"rola","q":"Trabalhos, serviços ou etapas: de 3 a 6 blocos do mesmo peso.","c":"position: sticky faz o trabalho. O script só encolhe 5% e escurece o cartão que está ficando para trás, deixando uma beirada de 12 px à vista."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{background:#fff;color:#111;padding:0 4vw}h2{font:700 clamp(28px,5vw,64px)/1 var(--sans);letter-spacing:-.04em;padding:14vh 0 6vh}.c{position:sticky;height:76vh;margin-bottom:8vh;border-radius:24px;overflow:hidden;transform-origin:50% 0;background-size:cover;background-position:center;color:#fff;padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between}.c h3{font:600 clamp(24px,3.6vw,52px)/1.02 var(--sans);letter-spacing:-.03em;max-width:14ch}.c::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--e,0);pointer-events:none}
+</style></head><body>
+<h2>Trabalhos recentes</h2><div id="l"></div><div style="height:30vh"></div>
+<script>
+// base comum
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// foto(n): paisagem desenhada só para o exemplo. Troque por url("sua-foto.webp")
+const foto=i=>{const c=[['#ffb36b','#e4572e','#5b1a3a','#1d0b26'],['#cfeaff','#3f88c5','#1b4965','#0b2033'],['#e4f5c6','#79b473','#2f5d50','#12302b'],['#f9cfff','#9b5de5','#4a2c82','#1a1038'],['#ffe8a3','#f4a259','#8c5e3c','#33231a'],['#dde7ee','#7d98a1','#3a4f59','#141c21']][i%6],m=(y,a,f,k)=>{let d='M0 600';for(let x=0;x<=900;x+=20)d+='L'+x+' '+(y+Math.sin(x/f+i*2+k)*a+Math.sin(x/(f*.37)+i)*a*.35|0);return d+'L900 600Z'};return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice"><linearGradient id="g" x2="0" y2="1"><stop stop-color="'+c[1]+'"/><stop offset=".8" stop-color="'+c[0]+'"/></linearGradient><rect width="900" height="600" fill="url(#g)"/><circle cx="'+(220+i*97%460)+'" cy="'+(190+i*31%90)+'" r="'+(46+i*13%40)+'" fill="'+['#ffd9a0','#ffe9a8','#fff2b0','#ffd9f2','#fff4d2','#f7d3a4'][i%6]+'"/><path d="'+m(330,60,130,0)+'" fill="'+c[2]+'" opacity=".55"/><path d="'+m(420,45,90,2)+'" fill="'+c[2]+'"/><path d="'+m(510,30,70,4)+'" fill="'+c[3]+'"/></svg>').replace(/'/g,'%27')+'")'};
+
+const T=['Mapa vivo para uma frota','Loja de esmaltes com cartela','Escritório contado em maquete','Festival de um fim de semana'];
+$('#l').innerHTML=T.map((t,i)=>`<article class="c" style="top:calc(8vh + ${i*12}px);background-image:${foto(i+1).replace(/"/g,'&quot;')}"><h3>${t}</h3><span>0${i+1}</span></article>`).join('');
+const cs=$$('.c');(function f(){cs.forEach((c,i)=>{const n=cs[i+1];if(!n||calmo)return;const a=c.getBoundingClientRect(),b=n.getBoundingClientRect(),k=lim(1-(b.top-a.top-12)/(innerHeight*.8));c.style.transform=`scale(${1-k*.05})`;c.style.setProperty('--e',k*.45)});requestAnimationFrame(f)})();
+</script>
+</body></html>

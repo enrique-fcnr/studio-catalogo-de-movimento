@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bruma: foto com pé desfocado</title>
+<meta name="description" content="A foto perde o foco aos poucos na direção do texto, sem faixa escura; no mouse, o foco volta.">
+<!--modelo {"g":"passa","nome":"Bruma","area":"foto com pé desfocado","tipo":"componente","ideia":"A foto perde o foco aos poucos na direção do texto, sem faixa escura; no mouse, o foco volta.","cores":{"fundo":"#e9e4da","texto":"#20241f","marca":"#3e6b52","detalhe":"#d98e4a","superficie":"#dad6cc"},"letra":"Archivo estreita, peso 620","efeitos":["17"]}-->
+<link rel="alternate" hreflang="en" href="en/peca-bruma.html">
+<link rel="stylesheet" href="base/base.css">
+<style>
+:root{--f:#e9e4da;--t:#20241f;--m:#3e6b52;--s:#dad6cc;--l:#c1beb5;--ts:#20241f;--sm:#e9e4da;--mt:#3e6b52;--mm:#355c47;--a:#d98e4a;--dis:Archivo,"Arial Narrow",Arial,sans-serif;--peso:620;--larg:76%;--caixa:none;--esp:-.025em;--alt:0.97;--esc:1.1;--esc3:1.08;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:28px;--rb:99px}
+/* Bruma */
+.bm{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:min(1160px,100%)}.bm a{position:relative;height:min(72vh,560px);border-radius:var(--r);overflow:hidden;color:#fff;text-decoration:none;isolation:isolate}.bm .cena{position:absolute;inset:0;transition:transform 1s cubic-bezier(.2,.8,.2,1)}.bm a:hover .cena{transform:scale(1.05)}.bm i{position:absolute;inset:0;backdrop-filter:blur(var(--b));-webkit-backdrop-filter:blur(var(--b));-webkit-mask:linear-gradient(#0000 var(--a),#000 calc(var(--a) + 14%));mask:linear-gradient(#0000 var(--a),#000 calc(var(--a) + 14%));transition:opacity .5s}.bm a:hover i,.bm a:focus-visible i{opacity:0}.bm span{position:absolute;left:24px;right:24px;bottom:22px;display:grid;gap:6px;text-shadow:0 1px 16px #0a1410b8;font-size:16px}.bm b{font:620 clamp(28px,3vw,44px)/1 var(--dis);font-stretch:76%}@media(max-width:760px){.bm{grid-template-columns:1fr}.bm a{height:300px}}
+</style></head><body id="topo">
+<!-- 1. Bruma (efeito 17) -->
+<main id="s1" class="pc"><h1 class="so-leitor">Bruma</h1><div class="bm"><a href="#topo"><img class="cena" src="arte/floresta-mata.svg" alt="" draggable="false"><i style="--a:44%;--b:2px"></i><i style="--a:54%;--b:5px"></i><i style="--a:64%;--b:10px"></i><i style="--a:74%;--b:20px"></i><span><b>Trilha do Musgo</b>6 km, sombra o tempo todo</span></a><a href="#topo"><img class="cena" src="arte/lago-tarde.svg" alt="" draggable="false"><i style="--a:44%;--b:2px"></i><i style="--a:54%;--b:5px"></i><i style="--a:64%;--b:10px"></i><i style="--a:74%;--b:20px"></i><span><b>Volta do Lago</b>4 km, dá para nadar</span></a><a href="#topo"><img class="cena" src="arte/montanha-petroleo.svg" alt="" draggable="false"><i style="--a:44%;--b:2px"></i><i style="--a:54%;--b:5px"></i><i style="--a:64%;--b:10px"></i><i style="--a:74%;--b:20px"></i><span><b>Pedra Alta</b>9 km, saia às cinco</span></a></div></main>
+<footer class="pe"><b>Bruma</b><span>Passe nos cartões</span><span class="nota-fim">Marca inventada para estudo de design. <a href="en/peca-bruma.html" hreflang="en" lang="en">English</a></span></footer>
+<script src="base/base.js"></script>
+<script>
+// Bruma
+$$('.bm a').forEach(a=>a.onclick=e=>e.preventDefault())
+</script>
+</body></html>

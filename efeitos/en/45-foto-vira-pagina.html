@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Photo that becomes the page</title>
+<!--efeito {"n":"Photo that becomes the page","g":"New on the web","t":["cartao-vira-pagina","transicao-pixel"],"a":"clica","q":"A list of work, products or properties that opens a detail. It links both screens and shows where the person came from.","c":"View Transitions: the list photo and the detail photo get the same view-transition-name, and the browser animates one into the other. Between real pages, @view-transition { navigation: auto } on both is enough, with no JavaScript."}-->
+<style>
+*{box-sizing:border-box;margin:0}:root{--sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--pesada:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif;--serifa:Georgia,"Times New Roman",serif}body{font:16px/1.5 var(--sans);overflow-x:clip}.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* On a multi-page site, without JavaScript: put this on both pages
+   @view-transition { navigation: auto }   and give the photo the same view-transition-name on each */
+body{background:#f3f1ec;color:#141311}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:5vh 4vw;min-height:100vh;align-content:center}.g button{border:0;background:none;padding:0;text-align:left;font:600 18px var(--sans);color:inherit;cursor:pointer}.g button:focus-visible{outline:3px solid #141311;outline-offset:5px;border-radius:12px}.im{display:block;aspect-ratio:1.35;border-radius:14px;background-size:cover;background-position:center;margin-bottom:9px}.g button span:last-child{display:inline-block}
+.d .im{height:66vh;aspect-ratio:auto;border-radius:0;margin:0}.d h1{font:700 clamp(38px,8vw,120px)/.95 var(--sans);letter-spacing:-.055em;width:max-content;max-width:100%}.d div{padding:4vh 4vw;display:flex;gap:4vw;justify-content:space-between;align-items:end;flex-wrap:wrap}.d button{min-height:48px;padding:0 24px;border:0;border-radius:99px;background:#141311;color:#fff;font:600 17px var(--sans);cursor:pointer}
+@media(max-width:700px){.g{grid-template-columns:1fr 1fr}}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,.9,.2,1)}::view-transition-old(foto),::view-transition-new(foto){height:100%;width:100%;object-fit:cover}::view-transition-old(root){animation-duration:.2s}::view-transition-new(root){animation-duration:.35s;animation-delay:.12s}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+</style></head><body>
+<main></main>
+<script>
+// shared helpers
+const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,faixa=(p,a,b)=>lim((p-a)/(b-a)),suave=t=>t*t*(3-2*t);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// foto(n): a landscape drawn just for this demo. Replace it with url("your-photo.webp")
+const foto=i=>{const c=[['#ffb36b','#e4572e','#5b1a3a','#1d0b26'],['#cfeaff','#3f88c5','#1b4965','#0b2033'],['#e4f5c6','#79b473','#2f5d50','#12302b'],['#f9cfff','#9b5de5','#4a2c82','#1a1038'],['#ffe8a3','#f4a259','#8c5e3c','#33231a'],['#dde7ee','#7d98a1','#3a4f59','#141c21']][i%6],m=(y,a,f,k)=>{let d='M0 600';for(let x=0;x<=900;x+=20)d+='L'+x+' '+(y+Math.sin(x/f+i*2+k)*a+Math.sin(x/(f*.37)+i)*a*.35|0);return d+'L900 600Z'};return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice"><linearGradient id="g" x2="0" y2="1"><stop stop-color="'+c[1]+'"/><stop offset=".8" stop-color="'+c[0]+'"/></linearGradient><rect width="900" height="600" fill="url(#g)"/><circle cx="'+(220+i*97%460)+'" cy="'+(190+i*31%90)+'" r="'+(46+i*13%40)+'" fill="'+['#ffd9a0','#ffe9a8','#fff2b0','#ffd9f2','#fff4d2','#f7d3a4'][i%6]+'"/><path d="'+m(330,60,130,0)+'" fill="'+c[2]+'" opacity=".55"/><path d="'+m(420,45,90,2)+'" fill="'+c[2]+'"/><path d="'+m(510,30,70,4)+'" fill="'+c[3]+'"/></svg>').replace(/'/g,'%27')+'")'};
+
+const D=['Dune House','Daybreak Farm','Middle Valley','Lilac Lodge','South Lookout','Warehouse 9'],m=$('main');let volta=0;
+const lista=()=>{m.innerHTML=`<div class="g">${D.map((d,i)=>`<button data-i="${i}"><span class="im"></span><span>${d}</span></button>`).join('')}</div>`;$$('.im',m).forEach((e,i)=>e.style.backgroundImage=foto(i));$$('button',m).forEach((b,i)=>b.onclick=()=>abre(i,b))};
+const detalhe=i=>{m.innerHTML=`<article class="d"><span class="im"></span><div><h1>${D[i]}</h1><button>Back</button></div></article>`;$('.im').style.backgroundImage=foto(i);nomeia($('.im'),$('h1'));$('button').onclick=()=>fecha(i)};
+// only the moving photo and title are named; two elements with the same name cancel the transition
+const nomeia=(f,t)=>{f.style.viewTransitionName='foto';t.style.viewTransitionName='titulo'};
+const troca=fn=>document.startViewTransition&&!calmo?document.startViewTransition(fn).updateCallbackDone:Promise.resolve(fn());
+async function abre(i,b){nomeia(...b.children);await troca(()=>{detalhe(i);scrollTo(0,0)});$('button').focus({preventScroll:true})}
+async function fecha(i){await troca(()=>{lista();nomeia(...$$('.g button')[i].children)});const b=$$('.g button')[i];b.focus({preventScroll:true});setTimeout(()=>[...b.children].forEach(e=>e.style.viewTransitionName=''),700)}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.d'))$('.d button').click()});lista();
+</script>
+</body></html>

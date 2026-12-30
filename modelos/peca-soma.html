@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Soma: preço com adicionais</title>
+<meta name="description" content="Cada adicional ligado faz os dígitos do total girarem como num odômetro.">
+<!--modelo {"g":"clica","nome":"Soma","area":"preço com adicionais","tipo":"componente","ideia":"Cada adicional ligado faz os dígitos do total girarem como num odômetro.","cores":{"fundo":"#f4c9b8","texto":"#2a1512","marca":"#8c1c2f","detalhe":"#fff4ea","superficie":"#e5bcac"},"letra":"Archivo peso 900","efeitos":["21"]}-->
+<link rel="alternate" hreflang="en" href="en/peca-soma.html">
+<link rel="stylesheet" href="base/base.css">
+<style>
+:root{--f:#f4c9b8;--t:#2a1512;--m:#8c1c2f;--s:#e5bcac;--l:#cca597;--ts:#2a1512;--sm:#f4c9b8;--mt:#8c1c2f;--mm:#781828;--a:#fff4ea;--dis:Archivo,"Arial Narrow",Arial,sans-serif;--peso:900;--larg:100%;--caixa:none;--esp:-.05em;--alt:0.94;--esc:0.94;--esc3:1;--corpo:DM,"Segoe UI",system-ui,sans-serif;--r:22px;--rb:99px}
+/* Soma */
+.so{width:min(460px,100%);background:var(--a);border-radius:var(--r);padding:28px;display:grid;gap:20px}.so .p{display:grid;grid-template-columns:1fr 1fr;background:var(--f);border-radius:14px;padding:5px;position:relative}.so .p button{min-height:46px;font-weight:700;position:relative}.so .p::before{content:"";position:absolute;inset:5px 50% 5px 5px;background:var(--a);border-radius:10px;transition:translate .4s cubic-bezier(.3,1.4,.5,1)}.so .p[data-v="1"]::before{translate:100%}.so .v{display:flex;align-items:flex-end;gap:8px;font:900 clamp(56px,12vw,84px)/1 var(--dis);letter-spacing:-.05em}.so .v small{font:600 17px var(--corpo);letter-spacing:0;margin-bottom:9px}.so .n{display:flex}.so .d{display:inline-block;height:1em;overflow:hidden}.so .d span{display:block;transition:transform .8s cubic-bezier(.2,.9,.2,1)}.so .d i{display:block;font-style:normal;height:1em}.so label{display:flex;gap:14px;align-items:center;min-height:52px;border-top:1.5px solid #2a151222;cursor:pointer;font-weight:600}.so label b{margin-left:auto}.so input{appearance:none;width:46px;height:27px;border-radius:20px;background:#2a151233;position:relative;transition:.3s;cursor:pointer}.so input::after{content:"";position:absolute;inset:4px auto 4px 4px;width:19px;border-radius:50%;background:#fff;transition:.3s}.so input:checked{background:var(--m)}.so input:checked::after{translate:19px}
+</style></head><body id="topo">
+<!-- 1. Soma (efeito 21) -->
+<main id="s1" class="pc"><div class="so"><h1 style="font-size:34px">Cesta da semana</h1><div class="p" data-v="0"><button aria-pressed="true">Pequena</button><button aria-pressed="false">Família</button></div><div class="v" aria-live="polite">R$<span class="n" aria-hidden="true"></span><span class="so-leitor"></span><small>por semana</small></div><div><label><input type="checkbox" value="18" checked>Ovos da roça<b>+ 18</b></label><label><input type="checkbox" value="22">Pão de sábado<b>+ 22</b></label><label><input type="checkbox" value="29">Flores<b>+ 29</b></label></div><button class="bt">Assinar</button></div></main>
+<footer class="pe"><b>Soma</b><span>Ligue os adicionais</span><span class="nota-fim">Marca inventada para estudo de design. <a href="en/peca-soma.html" hreflang="en" lang="en">English</a></span></footer>
+<script src="base/base.js"></script>
+<script>
+// Soma
+{const s=$('.so'),n=$('.n',s),l=$('.v .so-leitor',s),pp=$$('.p button',s);n.innerHTML=[0,1,2].map(()=>'<span class="d"><span>'+[0,1,2,3,4,5,6,7,8,9].map(i=>'<i>'+i+'</i>').join('')+'</span></span>').join('');const d=$$('.d',n);let b=89;const f=()=>{const v=b+$$('input:checked',s).reduce((a,i)=>a+ +i.value,0),z=String(v).padStart(3,' ');d.forEach((e,i)=>{e.style.display=z[i]===' '?'none':'';e.firstChild.style.transform='translateY('+-(+z[i]||0)+'em)'});l.textContent=v};pp.forEach((k,i)=>k.onclick=()=>{b=[89,154][i];k.parentElement.dataset.v=i;pp.forEach(z=>z.setAttribute('aria-pressed',z===k));f()});$$('input',s).forEach(i=>i.onchange=f);f()}
+</script>
+</body></html>

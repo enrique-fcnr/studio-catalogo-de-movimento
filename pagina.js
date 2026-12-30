@@ -10,7 +10,7 @@ const mini=x=>x.slug?`miniaturas/modelos/${pasta()}${x.slug}.webp`:`miniaturas/$
 const imagem=(x,preguica=true)=>el('img',{src:mini(x),alt:'',width:x.slug?640:720,height:x.slug?400:450,loading:preguica?'lazy':'eager',decoding:preguica?'async':'sync',onerror(){this.remove()}});
 const marca=(caixa,ativo)=>caixa.querySelectorAll('button[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',b===ativo));
 const opcao=(texto,fn,ligado)=>{const b=el('button',{type:'button',textContent:texto});b.setAttribute('aria-pressed',!!ligado);b.onclick=()=>fn(b);return b};
-const muda=fn=>document.startViewTransition&&!calmo?document.startViewTransition(fn):fn();
+const muda=fn=>document.startViewTransition&&!calmo?anima(fn):fn();
 const copiar=async(texto,b,volta)=>{let ok=true;try{await navigator.clipboard.writeText(texto)}catch{const t=el('textarea',{value:texto});(b.closest('dialog')||document.body).append(t);t.select();ok=document.execCommand('copy');t.remove()}b.textContent=ok?tx('Copiado','Copied'):tx('Não deu para copiar','Could not copy');setTimeout(()=>b.textContent=volta(),1800)};
 // o código dos efeitos vem num arquivo por idioma, só quando precisa
 const pedidos={},codigos=()=>{const v=L?'CODIGO_EN':'CODIGO_PT';return pedidos[v]=pedidos[v]||new Promise((ok,no)=>{if(window[v])return ok(window[v]);document.head.append(el('script',{src:`dados/codigo-${L?'en':'pt'}.js`,onload:()=>ok(window[v]),onerror:no}))})};
@@ -58,6 +58,9 @@ const vive=(caixa,x)=>{if(calmo||!cursor||['arrasta','passa'].includes(x.uso))re
  q.onload=()=>setTimeout(()=>{q.classList.add('on');if(!x.slug)return;let t0=0;const desce=t=>{if(previa!==q)return;t0=t0||t;try{const j=q.contentWindow,m=j.document.documentElement.scrollHeight-j.innerHeight;j.scrollTo({top:Math.min(m,Math.max(0,(t-t0)/1000-1)*330),behavior:'instant'})}catch{return}anda=requestAnimationFrame(desce)};anda=requestAnimationFrame(desce)},x.slug?250:120);caixa.append(q)},x.slug?220:130)};
 const quadro=(x,texto,resumo)=>{const t=el('span',{className:'tela'},imagem(x)),b=el('button',{type:'button'},t,el('strong',{textContent:texto}),...(resumo?[el('small',{textContent:resumo})]:[]));b.onpointerenter=()=>vive(t,x);b.onpointerleave=solta;b.onclick=()=>{solta();abre(x,t)};return b};
 
+// animação de troca; em máquina lenta o navegador desiste dela, e isso não é erro
+const anima=f=>{const t=document.startViewTransition(f);t.ready.catch(()=>{});t.finished.catch(()=>{});return t};
+
 // ---------- grade ----------
 const grandes=['02','18','23','31','39','46','50','55','57','61'];let cartoes=[],grupo=-1;const GRUPOS=E.reduce((g,e)=>g.some(x=>x[0]===e.grupo[0])?g:[...g,e.grupo],[]);
 function desenhaEfeitos(){
@@ -88,8 +91,8 @@ async function mostra(x){
  $('sobre').replaceChildren(el('div',{},...bloco(tx('Quando usar','When to use'),par(x.quando[L])),el('div',{className:'acoes'},botao(()=>tx('Copiar código','Copy code'),async(b,t)=>copiar((await codigos())[x.id],b,t)),botaoCel(),botao(()=>tx('Tela cheia','Full screen'),()=>{modo(false);qd.requestFullscreen?.().catch(()=>{})}))),el('div',{},...bloco(tx('Como funciona','How it works'),par(x.como[L]))),lado);
  const c=await codigos().catch(()=>0);if(c&&atual===x)qd.srcdoc=comPiloto(x,c[x.id]);
 }
-function abre(x,de){solta();origem=de;fila=x.slug?(achados.includes(x)?achados:M):E;const vai=()=>{if(de)de.style.viewTransitionName='';mostra(x);if(!D.open)D.showModal();D.scrollTop=0;H.style.overflow='hidden';pl.style.viewTransitionName='palco'};if(de&&document.startViewTransition&&!calmo){de.style.viewTransitionName='palco';document.startViewTransition(vai)}else vai()}
-function sai(){if(!D.open)return;const volta=()=>{pl.style.viewTransitionName='';D.close()};const alvo=origem?.isConnected&&!origem.closest('[hidden]')&&!origem.closest('.esteira')?origem:null;if(alvo&&document.startViewTransition&&!calmo){const t=document.startViewTransition(()=>{volta();alvo.style.viewTransitionName='palco'});t.finished.finally(()=>alvo.style.viewTransitionName='')}else volta()}
+function abre(x,de){solta();origem=de;fila=x.slug?(achados.includes(x)?achados:M):E;const vai=()=>{if(de)de.style.viewTransitionName='';mostra(x);if(!D.open)D.showModal();D.scrollTop=0;H.style.overflow='hidden';pl.style.viewTransitionName='palco'};if(de&&document.startViewTransition&&!calmo){de.style.viewTransitionName='palco';anima(vai)}else vai()}
+function sai(){if(!D.open)return;const volta=()=>{pl.style.viewTransitionName='';D.close()};const alvo=origem?.isConnected&&!origem.closest('[hidden]')&&!origem.closest('.esteira')?origem:null;if(alvo&&document.startViewTransition&&!calmo){const t=anima(()=>{volta();alvo.style.viewTransitionName='palco'});t.finished.finally(()=>alvo.style.viewTransitionName='')}else volta()}
 D.addEventListener('close',()=>{qd.removeAttribute('src');qd.srcdoc='';H.style.overflow='';try{history.replaceState(null,'',location.pathname+location.search)}catch{}});
 D.addEventListener('cancel',ev=>{ev.preventDefault();sai()});$('fecha').onclick=sai;
 const vizinho=n=>{const v=fila[(fila.indexOf(atual)+n+fila.length)%fila.length];mostra(v);origem=v.slug?null:cartoes[E.indexOf(v)].querySelector('.tela')};$('antes').onclick=()=>vizinho(-1);$('depois').onclick=()=>vizinho(1);
@@ -166,7 +169,7 @@ function desenha(){H.lang=L?'en':'pt-BR';document.title=tx('Enrique Fernandes, c
  desenhaEsteira();desenhaEfeitos();desenhaRanking();desenhaSeq();desenhaRitmo();desenhaModelos();if(D.open)mostra(atual)}
 $('lingua').onclick=()=>{L=1-L;try{localStorage.setItem('lang',tx('pt','en'))}catch{}try{const u=new URL(location);if(u.searchParams.has('lang')){u.searchParams.set('lang',tx('pt','en'));history.replaceState(null,'',u)}}catch{}
  const r=$('lingua').getBoundingClientRect();H.style.setProperty('--px',r.left+r.width/2+'px');H.style.setProperty('--py',r.top+r.height/2+'px');if(!document.startViewTransition||calmo)return desenha();
- H.classList.add('troca');document.startViewTransition(desenha).finished.finally(()=>H.classList.remove('troca'))};
+ H.classList.add('troca');anima(desenha).finished.finally(()=>H.classList.remove('troca'))};
 desenha();
 
 // ---------- menu e links diretos ----------
